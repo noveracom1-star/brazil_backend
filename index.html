@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0f">
+<title>Admin · PrazerHub BR</title>
+<style>
+  :root{
+    --bg:#0b0b0f; --bg2:#15151d; --card:#1b1b25;
+    --border:#2a2a38; --text:#f2f2f5; --muted:#9a9aab;
+    --green:#00c853; --yellow:#ffd400; --pink:#ff2e63;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--text);
+    -webkit-font-smoothing:antialiased;min-height:100vh;
+  }
+  .hidden{display:none !important;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- LOGIN ---------- */
+  .login-screen{
+    position:fixed;inset:0;z-index:50;
+    display:flex;align-items:center;justify-content:center;padding:16px;
+    background:radial-gradient(circle at 50% 35%, #10261a 0%, #0b0b0f 65%);
+  }
+  .login-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:22px;padding:36px 28px;width:100%;max-width:380px;
+    text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55);
+  }
+  .login-card .logo{
+    font-size:26px;font-weight:900;letter-spacing:-1px;margin-bottom:6px;
+  }
+  .login-card .logo .y{color:var(--yellow);}
+  .login-card .logo .g{color:var(--green);}
+  .admin-tag{
+    display:inline-block;font-size:9px;font-weight:900;letter-spacing:1.5px;
+    padding:4px 8px;border-radius:6px;background:rgba(255,46,99,.15);
+    color:var(--pink);margin-left:6px;vertical-align:middle;
+  }
+  .login-card p{color:var(--muted);font-size:13px;margin:14px 0 22px;line-height:1.5;}
+  .login-card input{
+    width:100%;background:var(--bg2);border:1px solid var(--border);
+    color:var(--text);padding:14px 16px;border-radius:12px;
+    font-size:15px;outline:none;transition:.2s;margin-bottom:12px;
+  }
+  .login-card input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,.12);}
+  .login-card button{
+    width:100%;background:linear-gradient(90deg,var(--yellow),var(--green));
+    color:#000;border:none;padding:14px;border-radius:12px;
+    font-weight:800;font-size:15px;transition:.2s;
+  }
+  .login-card button:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .error{color:var(--pink);font-size:13px;margin-top:12px;font-weight:700;}
+
+  /* ---------- ADMIN APP ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(11,11,15,.9);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{font-weight:900;font-size:19px;letter-spacing:-.6px;}
+  .brand .y{color:var(--yellow);}
+  .brand .g{color:var(--green);}
+  .header-right{display:flex;gap:10px;align-items:center;}
+  .link-btn{
+    color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;
+    padding:9px 14px;border:1px solid var(--border);border-radius:99px;transition:.2s;
+  }
+  .link-btn:hover{color:var(--text);border-color:#3a3a4d;}
+  .logout-btn{
+    background:rgba(255,46,99,.1);border:1px solid rgba(255,46,99,.35);
+    color:var(--pink);padding:9px 16px;border-radius:99px;
+    font-size:13px;font-weight:800;transition:.2s;
+  }
+  .logout-btn:hover{background:rgba(255,46,99,.2);}
+
+  main{max-width:1100px;margin:0 auto;padding:24px 18px 60px;}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:12px;margin-bottom:28px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:20px 18px;
+  }
+  .stat-num{font-size:30px;font-weight:900;letter-spacing:-1px;
+    background:linear-gradient(90deg,var(--yellow),var(--green));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;
+    color:var(--muted);font-weight:800;margin-top:4px;}
+
+  /* ---------- SECTIONS ---------- */
+  section{margin-bottom:32px;}
+  section > h2{
+    font-size:16px;font-weight:900;letter-spacing:-.3px;
+    margin-bottom:14px;display:flex;align-items:center;gap:8px;
+  }
+
+  /* ---------- CREATE FORM ---------- */
+  .create-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:18px;padding:22px;
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr;}}
+  .field{margin-bottom:14px;}
+  .field.full{grid-column:1/-1;}
+  .field label{
+    display:block;font-size:11px;font-weight:900;
+    text-transform:uppercase;letter-spacing:1px;
+    color:var(--muted);margin-bottom:7px;
+  }
+  .field input,.field select,.field textarea{
+    width:100%;background:var(--bg2);border:1px solid var(--border);
+    color:var(--text);padding:12px 14px;border-radius:11px;
+    font-size:14px;outline:none;font-family:inherit;transition:.2s;
+  }
+  .field textarea{resize:vertical;min-height:70px;}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,.12);
+  }
+  .preview{
+    margin-top:14px;background:#000;border-radius:12px;overflow:hidden;
+    border:1px solid var(--border);min-height:0;
+  }
+  .preview:empty{display:none;}
+  .preview video,.preview img{width:100%;max-height:300px;display:block;object-fit:contain;}
+  .submit-row{display:flex;gap:10px;margin-top:16px;}
+  .btn-primary{
+    flex:1;background:linear-gradient(90deg,var(--yellow),var(--green));
+    color:#000;border:none;padding:14px;border-radius:12px;
+    font-weight:900;font-size:14px;transition:.2s;
+  }
+  .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+  .btn-clear{
+    background:transparent;border:1px solid var(--border);color:var(--muted);
+    padding:14px 22px;border-radius:12px;font-weight:800;font-size:14px;transition:.2s;
+  }
+  .btn-clear:hover{color:var(--text);border-color:#3a3a4d;}
+
+  /* ---------- POSTS LIST ---------- */
+  .post-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;overflow:hidden;margin-bottom:12px;
+  }
+  .post-top{display:flex;gap:14px;padding:14px;}
+  .post-thumb{
+    width:96px;height:96px;border-radius:10px;overflow:hidden;
+    background:#000;flex-shrink:0;position:relative;
+  }
+  .post-thumb video,.post-thumb img{width:100%;height:100%;object-fit:cover;}
+  .post-thumb .thumb-badge{
+    position:absolute;top:6px;left:6px;
+    font-size:8px;font-weight:900;letter-spacing:.6px;
+    padding:3px 6px;border-radius:5px;
+    background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+  }
+  .post-thumb .thumb-badge.v{color:var(--pink);}
+  .post-thumb .thumb-badge.i{color:var(--green);}
+  .post-info{flex:1;min-width:0;}
+  .post-title{
+    font-size:14px;font-weight:800;margin-bottom:4px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .post-title .uploader{color:var(--green);}
+  .post-caption{
+    font-size:13px;color:var(--muted);line-height:1.45;
+    margin-bottom:8px;word-break:break-word;
+  }
+  .post-meta{font-size:11px;color:var(--muted);margin-bottom:8px;}
+  .post-stats{display:flex;gap:14px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  .post-stats .s-like{color:var(--pink);}
+  .post-stats .s-comment{color:var(--muted);}
+  .post-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .post-actions button{
+    font-size:11.5px;font-weight:800;padding:7px 12px;
+    border-radius:99px;border:1px solid var(--border);
+    background:var(--bg2);color:var(--muted);transition:.2s;
+  }
+  .post-actions button:hover{color:var(--text);border-color:#3a3a4d;}
+  .post-actions .del-btn:hover{
+    color:var(--pink);border-color:rgba(255,46,99,.5);
+    background:rgba(255,46,99,.08);
+  }
+  .post-actions .open-btn:hover{color:var(--green);border-color:rgba(0,200,83,.5);}
+
+  /* ---------- COMMENTS PANEL ---------- */
+  .comments-panel{
+    border-top:1px solid var(--border);
+    background:var(--bg2);padding:14px 16px;
+  }
+  .ac-item{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:10px;padding:9px 12px;background:var(--card);
+    border-radius:10px;margin-bottom:7px;
+  }
+  .ac-item .ac-body{flex:1;min-width:0;}
+  .ac-item .ac-name{font-size:11.5px;font-weight:800;color:var(--green);margin-bottom:2px;}
+  .ac-item .ac-text{font-size:13px;line-height:1.4;word-break:break-word;}
+  .ac-del{
+    background:transparent;border:none;color:var(--muted);
+    font-size:16px;line-height:1;padding:4px 6px;border-radius:6px;
+    transition:.2s;flex-shrink:0;
+  }
+  .ac-del:hover{color:var(--pink);background:rgba(255,46,99,.12);}
+  .no-comments{font-size:12.5px;color:var(--muted);text-align:center;padding:14px;}
+
+  /* ---------- EMPTY ---------- */
+  .empty-state{
+    text-align:center;padding:60px 20px;color:var(--muted);
+    background:var(--card);border:1px dashed var(--border);
+    border-radius:16px;font-size:14px;line-height:1.6;
+  }
+  .empty-state .big{font-size:42px;margin-bottom:12px;}
+
+  /* ---------- TOAST ---------- */
+  #toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:var(--card);border:1px solid var(--green);
+    color:var(--text);padding:13px 22px;border-radius:12px;
+    font-size:14px;font-weight:700;z-index:100;
+    transition:transform .35s cubic-bezier(.2,.9,.3,1.3);
+    box-shadow:0 10px 40px rgba(0,0,0,.5);pointer-events:none;
+  }
+  #toast.show{transform:translateX(-50%) translateY(0);}
+  #toast.err{border-color:var(--pink);}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="login" class="login-screen">
+  <div class="login-card">
+    <div class="logo"><span class="y">Prazer</span><span class="g">Hub</span><span class="admin-tag">ADMIN</span></div>
+    <p>Restricted area. Enter the admin password to manage content.</p>
+    <input id="passInput" type="password" placeholder="Admin password" autocomplete="off">
+    <button id="loginBtn">Sign in</button>
+    <div id="loginError" class="error hidden">Incorrect password.</div>
+  </div>
+</div>
+
+<!-- ================= ADMIN APP ================= -->
+<div id="app" class="hidden">
+  <header>
+    <div class="brand"><span class="y">Prazer</span><span class="g">Hub</span> <span class="admin-tag">ADMIN</span></div>
+    <div class="header-right">
+      <a href="index.html" target="_blank" class="link-btn">View site ↗</a>
+      <button id="logoutBtn" class="logout-btn">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat"><div class="stat-num" id="statPosts">0</div><div class="stat-label">Posts</div></div>
+      <div class="stat"><div class="stat-num" id="statVideos">0</div><div class="stat-label">Videos</div></div>
+      <div class="stat"><div class="stat-num" id="statLikes">0</div><div class="stat-label">Likes</div></div>
+      <div class="stat"><div class="stat-num" id="statComments">0</div><div class="stat-label">Comments</div></div>
+    </section>
+
+    <!-- CREATE -->
+    <section>
+      <h2>➕ Create new post</h2>
+      <div class="create-card">
+        <form id="createForm">
+          <div class="form-grid">
+            <div class="field">
+              <label>Post type</label>
+              <select id="adType">
+                <option value="video">🎬 Video</option>
+                <option value="image">🖼 Photo</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Profile name</label>
+              <input id="adName" type="text" placeholder="e.g. Bruna_Souza" maxlength="40" autocomplete="off">
+            </div>
+
+            <div class="field full">
+              <label>Video / image link</label>
+              <input id="adUrl" type="url" placeholder="https://…/video.mp4  or  https://…/photo.jpg" autocomplete="off">
+            </div>
+
+            <div class="field full">
+              <label>Profile picture link (optional)</label>
+              <input id="adAvatar" type="url" placeholder="https://…/avatar.jpg" autocomplete="off">
+            </div>
+
+            <div class="field full">
+              <label>Short caption</label>
+              <textarea id="adCaption" placeholder="Write a short caption…" maxlength="220"></textarea>
+            </div>
+          </div>
+
+          <div class="preview" id="mediaPreview"></div>
+
+          <div class="submit-row">
+            <button type="button" class="btn-clear" id="clearBtn">Clear</button>
+            <button type="submit" class="btn-primary" id="publishBtn">Publish to feed</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- POSTS -->
+    <section>
+      <h2>📋 Published posts <span id="postCount" style="color:var(--muted);font-weight:700;font-size:12px;"></span></h2>
+      <div id="postsList"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<!-- ================= SCRIPT ================= -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getDatabase, ref, push, onValue, remove, update
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* ---------- Firebase ---------- */
+const firebaseConfig = {
+  apiKey: "AIzaSyDivFTAKUznc1xryU8marfMDZG3v1eYsl8",
+  authDomain: "englabet-ad1fe.firebaseapp.com",
+  databaseURL: "https://englabet-ad1fe-default-rtdb.firebaseio.com",
+  projectId: "englabet-ad1fe",
+  storageBucket: "englabet-ad1fe.firebasestorage.app",
+  messagingSenderId: "124544822433",
+  appId: "1:124544822433:web:c77c980f28c99364c214e0",
+  measurementId: "G-JMYYM433R7"
+};
+const db = getDatabase(initializeApp(firebaseConfig));
+
+/* ---------- Config ---------- */
+// SHA-256 of "admin123" — change by running sha256("yourNewPassword") in the console
+const ADMIN_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
+const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+     <rect width="100" height="100" fill="#2a2a38"/>
+     <circle cx="50" cy="36" r="17" fill="#00c853"/>
+     <path d="M16 92c5-19 19-29 34-29s29 10 34 29z" fill="#00c853"/>
+   </svg>`
+);
+
+/* ---------- Helpers ---------- */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+function escapeHtml(str = '') {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function timeAgo(ts) {
+  if (!ts) return 'just now';
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 60)  return 'just now';
+  const m = Math.floor(s / 60);
+  if (m < 60)  return `${m} min ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24)  return `${h} h ago`;
+  const d = Math.floor(h / 24);
+  if (d < 30)  return `${d} d ago`;
+  return new Date(ts).toLocaleDateString('en-US');
+}
+async function sha256(str) {
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function toast(msg, isErr = false) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'show' + (isErr ? ' err' : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.className = '', 2600);
+}
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+function showApp() {
+  $('#login').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  startListening();
+}
+
+$('#loginBtn').addEventListener('click', async () => {
+  const pass = $('#passInput').value;
+  const errEl = $('#loginError');
+  errEl.classList.add('hidden');
+
+  if (!pass) { errEl.textContent = 'Please enter the password.'; errEl.classList.remove('hidden'); return; }
+
+  const hash = await sha256(pass);
+  if (hash === ADMIN_HASH) {
+    sessionStorage.setItem('ph_admin', '1');
+    showApp();
+  } else {
+    errEl.textContent = 'Incorrect password.';
+    errEl.classList.remove('hidden');
+  }
+});
+
+$('#passInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') $('#loginBtn').click();
+});
+
+$('#logoutBtn').addEventListener('click', () => {
+  if (!confirm('Sign out of the admin panel?')) return;
+  sessionStorage.removeItem('ph_admin');
+  location.reload();
+});
+
+/* Auto-login if session active */
+if (sessionStorage.getItem('ph_admin') === '1') showApp();
+
+/* ============================================================
+   CREATE POST
+   ============================================================ */
+const adType    = $('#adType');
+const adUrl     = $('#adUrl');
+const adName    = $('#adName');
+const adAvatar  = $('#adAvatar');
+const adCaption = $('#adCaption');
+const preview   = $('#mediaPreview');
+
+function renderPreview() {
+  const url = adUrl.value.trim();
+  if (!/^https?:\/\//i.test(url)) { preview.innerHTML = ''; return; }
+
+  if (adType.value === 'video') {
+    preview.innerHTML = `<video src="${escapeHtml(url)}" controls muted playsinline preload="metadata"></video>`;
+  } else {
+    preview.innerHTML = `<img src="${escapeHtml(url)}" alt="">`;
+  }
+}
+adUrl.addEventListener('input', renderPreview);
+adType.addEventListener('change', renderPreview);
+
+$('#clearBtn').addEventListener('click', () => {
+  $('#createForm').reset();
+  preview.innerHTML = '';
+});
+
+$('#createForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const url = adUrl.value.trim();
+  if (!/^https?:\/\//i.test(url)) return toast('Paste a valid link starting with http(s)://', true);
+
+  const btn = $('#publishBtn');
+  btn.disabled = true;
+  btn.textContent = 'Publishing…';
+
+  try {
+    await push(ref(db, 'posts'), {
+      type: adType.value,
+      mediaUrl: url,
+      caption: adCaption.value.trim(),
+      uploaderName: adName.value.trim() || 'Anonymous',
+      uploaderAvatar: adAvatar.value.trim(),
+      createdAt: Date.now(),
+      likes: 0
+    });
+
+    toast('Post published! ✅');
+    $('#createForm').reset();
+    preview.innerHTML = '';
+  } catch (err) {
+    console.error('[create]', err);
+    toast('Error: ' + err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Publish to feed';
+  }
+});
+
+/* ============================================================
+   POSTS LIST + STATS
+   ============================================================ */
+let postsData = {};
+const rendered = new Map();
+
+function startListening() {
+  onValue(ref(db, 'posts'), (snap) => {
+    postsData = snap.val() || {};
+    renderPosts();
+    renderStats();
+  }, (err) => {
+    console.error('[posts]', err);
+    toast('Failed to load posts: ' + err.message, true);
+  });
+}
+
+function renderStats() {
+  const arr = Object.values(postsData);
+  let totalLikes = 0, totalComments = 0, videoCount = 0;
+
+  arr.forEach(p => {
+    totalLikes += p.likes || 0;
+    totalComments += p.comments ? Object.keys(p.comments).length : 0;
+    if (p.type === 'video') videoCount++;
+  });
+
+  $('#statPosts').textContent    = arr.length;
+  $('#statVideos').textContent   = videoCount;
+  $('#statLikes').textContent    = totalLikes;
+  $('#statComments').textContent = totalComments;
+  $('#postCount').textContent    = arr.length ? `(${arr.length})` : '';
+}
+
+function renderPosts() {
+  const list = $('#postsList');
+  const arr = Object.entries(postsData)
+    .map(([id, v]) => ({ id, ...v }))
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  if (arr.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="big">📭</div>No posts published yet.<br>Use the form above to create your first one.</div>`;
+    rendered.clear();
+    return;
+  }
+
+  /* remove posts that no longer exist */
+  [...rendered.keys()].forEach(id => {
+    if (!postsData[id]) { rendered.get(id).remove(); rendered.delete(id); }
+  });
+
+  /* create new cards */
+  arr.forEach(p => {
+    if (!rendered.has(p.id)) rendered.set(p.id, buildPostCard(p));
+  });
+
+  /* reorder */
+  arr.forEach((p, i) => {
+    const el = rendered.get(p.id);
+    const cur = list.children[i];
+    if (cur !== el) list.insertBefore(el, cur || null);
+  });
+
+  /* refresh dynamic parts (likes / comments / caption) */
+  arr.forEach(p => updateCard(rendered.get(p.id), p));
+}
+
+function buildPostCard(p) {
+  const el = document.createElement('div');
+  el.className = 'post-card';
+  el.dataset.id = p.id;
+
+  const isVideo = p.type === 'video';
+  const avatar  = p.uploaderAvatar || DEFAULT_AVATAR;
+
+  el.innerHTML = `
+    <div class="post-top">
+      <div class="post-thumb">
+        ${isVideo
+          ? `<video src="${escapeHtml(p.mediaUrl)}" muted preload="metadata" playsinline></video>`
+          : `<img src="${escapeHtml(p.mediaUrl)}" alt="">`}
+        <span class="thumb-badge ${isVideo ? 'v' : 'i'}">${isVideo ? 'VIDEO' : 'PHOTO'}</span>
+      </div>
+      <div class="post-info">
+        <div class="post-title">
+          <img src="${escapeHtml(avatar)}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;" alt="">
+          <span class="uploader">${escapeHtml(p.uploaderName || 'Anonymous')}</span>
+        </div>
+        <div class="post-caption"></div>
+        <div class="post-meta"></div>
+        <div class="post-stats">
+          <span class="s-like">❤️ <span class="like-n">0</span></span>
+          <span class="s-comment">💬 <span class="comment-n">0</span></span>
+        </div>
+        <div class="post-actions">
+          <button class="open-btn" type="button">🔗 Open on site</button>
+          <button class="edit-btn" type="button">✏️ Edit caption</button>
+          <button class="comments-btn" type="button">💬 Comments</button>
+          <button class="del-btn" type="button">🗑 Delete</button>
+        </div>
+      </div>
+    </div>
+    <div class="comments-panel hidden"></div>
+  `;
+
+  /* open on site */
+  el.querySelector('.open-btn').addEventListener('click', () => {
+    window.open('index.html', '_blank');
+  });
+
+  /* edit caption (inline) */
+  el.querySelector('.edit-btn').addEventListener('click', () => {
+    const capEl = el.querySelector('.post-caption');
+    const current = (postsData[p.id]?.caption || '');
+    capEl.innerHTML = `
+      <textarea style="width:100%;background:var(--bg2);border:1px solid var(--green);color:var(--text);padding:8px 10px;border-radius:8px;font-size:13px;font-family:inherit;outline:none;resize:vertical;min-height:60px;" maxlength="220"></textarea>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button type="button" class="save-cap" style="background:var(--green);color:#000;border:none;padding:6px 12px;border-radius:8px;font-weight:800;font-size:12px;">Save</button>
+        <button type="button" class="cancel-cap" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;font-weight:800;font-size:12px;">Cancel</button>
+      </div>
+    `;
+    const ta = capEl.querySelector('textarea');
+    ta.value = current;
+    ta.focus();
+
+    capEl.querySelector('.save-cap').addEventListener('click', async () => {
+      try {
+        await update(ref(db, `posts/${p.id}`), { caption: ta.value.trim() });
+        toast('Caption updated! ✅');
+      } catch (err) {
+        toast('Error: ' + err.message, true);
+      }
+    });
+    capEl.querySelector('.cancel-cap').addEventListener('click', () => {
+      capEl.textContent = current;
+    });
+  });
+
+  /* toggle comments panel */
+  const panel = el.querySelector('.comments-panel');
+  el.querySelector('.comments-btn').addEventListener('click', () => {
+    panel.classList.toggle('hidden');
+  });
+
+  /* delete post */
+  el.querySelector('.del-btn').addEventListener('click', async () => {
+    if (!confirm('Delete this post permanently?')) return;
+    try {
+      await remove(ref(db, `posts/${p.id}`));
+      toast('Post deleted.');
+    } catch (err) {
+      toast('Error: ' + err.message, true);
+    }
+  });
+
+  return el;
+}
+
+function updateCard(el, p) {
+  if (!el) return;
+  el.querySelector('.post-caption').textContent = p.caption || '(no caption)';
+  el.querySelector('.post-meta').textContent =
+    `${timeAgo(p.createdAt)} · ${p.type === 'video' ? 'Video' : 'Photo'}`;
+  el.querySelector('.like-n').textContent = p.likes || 0;
+
+  const comments = p.comments || {};
+  const commentCount = Object.keys(comments).length;
+  el.querySelector('.comment-n').textContent = commentCount;
+
+  /* render comments list */
+  const panel = el.querySelector('.comments-panel');
+  const arr = Object.entries(comments)
+    .map(([id, c]) => ({ id, ...c }))
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+  if (arr.length === 0) {
+    panel.innerHTML = '<div class="no-comments">No comments yet.</div>';
+  } else {
+    panel.innerHTML = arr.map(c => `
+      <div class="ac-item">
+        <div class="ac-body">
+          <div class="ac-name">${escapeHtml(c.name || 'Anonymous')} · ${timeAgo(c.createdAt)}</div>
+          <div class="ac-text">${escapeHtml(c.text || '')}</div>
+        </div>
+        <button class="ac-del" data-cid="${escapeHtml(c.id)}" title="Delete comment">✕</button>
+      </div>
+    `).join('');
+
+    panel.querySelectorAll('.ac-del').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this comment?')) return;
+        try {
+          await remove(ref(db, `posts/${p.id}/comments/${btn.dataset.cid}`));
+          toast('Comment deleted.');
+        } catch (err) {
+          toast('Error: ' + err.message, true);
+        }
+      });
+    });
+  }
+}
+</script>
+</body>
+</html>
