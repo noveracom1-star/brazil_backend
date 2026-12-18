@@ -1,692 +1,1236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b0f">
-<title>Admin · PrazerHub BR</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<title>Admin — Video.</title>
 <style>
   :root{
-    --bg:#0b0b0f; --bg2:#15151d; --card:#1b1b25;
-    --border:#2a2a38; --text:#f2f2f5; --muted:#9a9aab;
-    --green:#00c853; --yellow:#ffd400; --pink:#ff2e63;
+    --bg:#0b0d12; --panel:#131722; --panel-2:#1a1f2d; --line:#242b3c;
+    --text:#eef1f7; --muted:#8a92a6; --accent:#4f8cff; --accent-2:#2b5ce0;
+    --heart:#ff4d8d; --ok:#25d366; --danger:#ef4444; --warn:#f59e0b;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;padding:0}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    background:var(--bg);color:var(--text);
-    -webkit-font-smoothing:antialiased;min-height:100vh;
+    background:#05060a;color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overflow:hidden;overscroll-behavior:none;
+    display:flex;justify-content:center;
+    height:100vh;height:100dvh;
   }
-  .hidden{display:none !important;}
-  button{font-family:inherit;cursor:pointer;}
+  #app{
+    width:100%;max-width:520px;height:100%;
+    background:var(--bg);display:flex;flex-direction:column;
+    position:relative;overflow:hidden;
+    box-shadow:0 0 80px rgba(0,0,0,.9);
+  }
+  @media(max-width:520px){ #app{box-shadow:none} }
 
-  /* ---------- LOGIN ---------- */
-  .login-screen{
-    position:fixed;inset:0;z-index:50;
-    display:flex;align-items:center;justify-content:center;padding:16px;
-    background:radial-gradient(circle at 50% 35%, #10261a 0%, #0b0b0f 65%);
-  }
-  .login-card{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:22px;padding:36px 28px;width:100%;max-width:380px;
-    text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55);
-  }
-  .login-card .logo{
-    font-size:26px;font-weight:900;letter-spacing:-1px;margin-bottom:6px;
-  }
-  .login-card .logo .y{color:var(--yellow);}
-  .login-card .logo .g{color:var(--green);}
-  .admin-tag{
-    display:inline-block;font-size:9px;font-weight:900;letter-spacing:1.5px;
-    padding:4px 8px;border-radius:6px;background:rgba(255,46,99,.15);
-    color:var(--pink);margin-left:6px;vertical-align:middle;
-  }
-  .login-card p{color:var(--muted);font-size:13px;margin:14px 0 22px;line-height:1.5;}
-  .login-card input{
-    width:100%;background:var(--bg2);border:1px solid var(--border);
-    color:var(--text);padding:14px 16px;border-radius:12px;
-    font-size:15px;outline:none;transition:.2s;margin-bottom:12px;
-  }
-  .login-card input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,.12);}
-  .login-card button{
-    width:100%;background:linear-gradient(90deg,var(--yellow),var(--green));
-    color:#000;border:none;padding:14px;border-radius:12px;
-    font-weight:800;font-size:15px;transition:.2s;
-  }
-  .login-card button:hover{filter:brightness(1.08);transform:translateY(-1px);}
-  .error{color:var(--pink);font-size:13px;margin-top:12px;font-weight:700;}
-
-  /* ---------- ADMIN APP ---------- */
+  /* ---------- HEADER ---------- */
   header{
-    position:sticky;top:0;z-index:40;
-    background:rgba(11,11,15,.9);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border);
-    padding:12px 20px;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    flex:0 0 auto;display:flex;align-items:center;gap:10px;
+    padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));
+    background:var(--panel);border-bottom:1px solid var(--line);z-index:10;
   }
-  .brand{font-weight:900;font-size:19px;letter-spacing:-.6px;}
-  .brand .y{color:var(--yellow);}
-  .brand .g{color:var(--green);}
-  .header-right{display:flex;gap:10px;align-items:center;}
-  .link-btn{
-    color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;
-    padding:9px 14px;border:1px solid var(--border);border-radius:99px;transition:.2s;
+  .brand{font-size:18px;font-weight:800;letter-spacing:.4px}
+  .brand span{color:var(--accent)}
+  .admin-badge{
+    margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.5px;
+    text-transform:uppercase;color:var(--warn);
+    background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);
+    border-radius:999px;padding:4px 10px;
   }
-  .link-btn:hover{color:var(--text);border-color:#3a3a4d;}
   .logout-btn{
-    background:rgba(255,46,99,.1);border:1px solid rgba(255,46,99,.35);
-    color:var(--pink);padding:9px 16px;border-radius:99px;
-    font-size:13px;font-weight:800;transition:.2s;
+    background:transparent;border:1px solid var(--line);color:var(--muted);
+    font-size:11px;font-weight:700;border-radius:8px;padding:5px 10px;
+    cursor:pointer;font-family:inherit;transition:.15s;margin-left:6px;
   }
-  .logout-btn:hover{background:rgba(255,46,99,.2);}
+  .logout-btn:hover{border-color:var(--danger);color:var(--danger)}
 
-  main{max-width:1100px;margin:0 auto;padding:24px 18px 60px;}
+  /* ---------- MAIN / PANELS ---------- */
+  main{flex:1;min-height:0;position:relative;overflow:hidden}
+  .panel{position:absolute;inset:0;display:none;flex-direction:column;min-height:0}
+  .panel.active{display:flex}
 
-  /* ---------- STATS ---------- */
-  .stats{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-    gap:12px;margin-bottom:28px;
+  .panel-head{
+    flex:0 0 auto;padding:14px 14px 12px;
+    border-bottom:1px solid var(--line);background:var(--panel);
   }
-  .stat{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:16px;padding:20px 18px;
-  }
-  .stat-num{font-size:30px;font-weight:900;letter-spacing:-1px;
-    background:linear-gradient(90deg,var(--yellow),var(--green));
-    -webkit-background-clip:text;background-clip:text;color:transparent;}
-  .stat-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;
-    color:var(--muted);font-weight:800;margin-top:4px;}
+  .panel-head h2{margin:0 0 3px;font-size:17px;font-weight:800}
+  .panel-head p{margin:0;font-size:12.5px;color:var(--muted)}
+  .panel-head .count{color:var(--accent);font-weight:800}
 
-  /* ---------- SECTIONS ---------- */
-  section{margin-bottom:32px;}
-  section > h2{
-    font-size:16px;font-weight:900;letter-spacing:-.3px;
-    margin-bottom:14px;display:flex;align-items:center;gap:8px;
+  .panel-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 80px}
+
+  /* ---------- ADD FORM ---------- */
+  .add-form{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;
+  }
+  .add-form .field{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted);font-weight:700}
+  .add-form input{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:10px 12px;font-size:13px;outline:none;font-family:inherit;font-weight:400;
+    transition:border-color .15s;
+  }
+  .add-form input:focus{border-color:var(--accent)}
+
+  .btn{
+    width:100%;background:linear-gradient(135deg,#3d7bff,#2b5ce0);border:0;color:#fff;
+    font-weight:700;padding:12px;border-radius:10px;cursor:pointer;font-size:13px;
+    font-family:inherit;transition:.15s ease;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .btn.sm{padding:9px 12px;font-size:12px;border-radius:9px}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn.danger{background:linear-gradient(135deg,#ff5a5a,#e02020)}
+  .btn.ok{background:linear-gradient(135deg,#25d366,#1da851)}
+  .btn.warn{background:linear-gradient(135deg,#f59e0b,#d97706)}
+
+  /* ---------- LIST ITEMS ---------- */
+  .list{display:flex;flex-direction:column;gap:8px}
+
+  .item{
+    display:flex;align-items:center;gap:12px;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:11px;transition:.15s ease;
+    animation:fadeIn .18s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .item:hover{border-color:rgba(79,140,255,.45)}
+
+  .item .thumb{
+    width:48px;height:48px;border-radius:50%;object-fit:cover;background:#000;
+    flex:0 0 auto;border:1px solid rgba(255,255,255,.08);
+  }
+  .item .thumb.sq{border-radius:12px}
+
+  .item .body{flex:1;min-width:0}
+  .item .title{
+    font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .item .sub{
+    font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    margin-top:2px;
+  }
+  .item .sub.ok{color:var(--ok)}
+  .item .sub.warn{color:var(--warn)}
+  .item .sub.danger{color:var(--danger)}
+
+  .item .actions{display:flex;gap:6px;flex:0 0 auto}
+  .item .icon-act{
+    width:34px;height:34px;border-radius:9px;border:0;background:var(--panel-2);
+    color:var(--muted);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:.15s;
+  }
+  .item .icon-act:hover{background:var(--line);color:var(--text)}
+  .item .icon-act.danger:hover{background:rgba(239,68,68,.18);color:var(--danger)}
+  .item .icon-act svg{width:16px;height:16px}
+
+  .pill{
+    display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;
+    padding:2px 8px;border-radius:999px;text-transform:uppercase;
+  }
+  .pill.pending{background:rgba(245,158,11,.15);color:var(--warn);border:1px solid rgba(245,158,11,.3)}
+  .pill.live{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
+  .pill.ended{background:rgba(138,146,166,.15);color:var(--muted);border:1px solid rgba(138,146,166,.3)}
+  .pill.approved{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
+  .pill.premium{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
+
+  .empty{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;color:var(--muted);font-size:13px;padding:40px 20px;text-align:center;
+  }
+  .empty svg{width:48px;height:48px;opacity:.25;margin-bottom:4px}
+  .empty strong{color:var(--text);font-size:15px;font-weight:700}
+
+  /* ---------- SUBVIEWS (Users panel) ---------- */
+  .subview{position:absolute;inset:0;display:none;flex-direction:column;min-height:0;background:var(--bg)}
+  .subview.active{display:flex}
+  .sub-head{
+    flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 10px;
+    border-bottom:1px solid var(--line);background:var(--panel);z-index:5;
+  }
+  .sub-head .back-btn{
+    background:transparent;border:0;color:var(--text);cursor:pointer;
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    transition:background .15s;flex:0 0 auto;
+  }
+  .sub-head .back-btn:hover{background:var(--panel-2)}
+  .sub-head .back-btn svg{width:20px;height:20px}
+  .sub-head .sub-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#000;flex:0 0 auto}
+  .sub-head .sub-info{flex:1;min-width:0}
+  .sub-head .sub-title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub-head .sub-subtitle{font-size:11px;color:var(--muted);margin-top:1px}
+
+  /* ---------- MESSAGES (admin chat) ---------- */
+  .messages{
+    flex:1;min-height:0;overflow-y:auto;padding:14px 10px 6px;
+    display:flex;flex-direction:column;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(79,140,255,.07), transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(255,77,141,.05), transparent 45%),
+      var(--bg);
+    scroll-behavior:smooth;
+  }
+  .msg{display:flex;width:100%;margin-bottom:3px}
+  .msg.me{justify-content:flex-end}
+  .msg.them{justify-content:flex-start}
+  .bubble{
+    max-width:78%;padding:8px 12px;border-radius:18px;
+    font-size:14px;line-height:1.42;position:relative;
+    word-break:break-word;overflow-wrap:anywhere;
+    animation:msgIn .16s ease;
+  }
+  @keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .msg.them .bubble{
+    background:var(--panel-2);border:1px solid rgba(255,255,255,.06);
+    border-bottom-left-radius:5px;color:var(--text);
+  }
+  .msg.me .bubble{
+    background:linear-gradient(135deg,#3d7bff,#2b5ce0);color:#fff;
+    border-bottom-right-radius:5px;box-shadow:0 2px 12px rgba(43,92,224,.3);
+  }
+  .bubble .meta{
+    float:right;margin:5px 0 0 8px;font-size:10px;line-height:1;opacity:.65;
+    white-space:nowrap;display:inline-flex;align-items:center;gap:3px;
+  }
+  .bubble::after{content:"";display:block;clear:both}
+  .bubble .media{border-radius:12px;overflow:hidden;background:#000;max-width:240px;margin-bottom:4px}
+  .bubble .media img{display:block;width:100%;max-height:280px;object-fit:cover}
+  .bubble .media video{display:block;width:100%;max-height:280px;background:#000}
+
+  /* ---------- COMPOSER (admin chat) ---------- */
+  .composer{
+    flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;
+    padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));
+    background:var(--panel);border-top:1px solid var(--line);
+  }
+  .composer .input-wrap{
+    flex:1;background:var(--panel-2);border:1px solid var(--line);
+    border-radius:22px;padding:0 14px;display:flex;align-items:center;min-width:0;
+    transition:border-color .15s;
+  }
+  .composer .input-wrap:focus-within{border-color:var(--accent)}
+  .composer input{
+    flex:1;background:transparent;border:0;outline:none;color:var(--text);
+    font-size:14px;padding:11px 0;font-family:inherit;min-width:0;
+  }
+  .composer input::placeholder{color:var(--muted)}
+  .composer .send-btn{
+    width:42px;height:42px;border-radius:50%;border:0;
+    background:linear-gradient(135deg,#3d7bff,#2b5ce0);color:#fff;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    flex:0 0 auto;transition:.15s ease;box-shadow:0 2px 10px rgba(43,92,224,.4);
+  }
+  .composer .send-btn:active{transform:scale(.9)}
+  .composer .send-btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+  .composer .send-btn svg{width:18px;height:18px}
+
+  /* ---------- BOTTOM NAV ---------- */
+  .bottom-nav{
+    display:flex;flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);
+    padding:5px 4px;padding-bottom:calc(5px + env(safe-area-inset-bottom));gap:2px;z-index:20;
+  }
+  .bottom-nav .nav-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    border:0;background:transparent;color:var(--muted);font-family:inherit;
+    font-size:10px;font-weight:700;padding:8px 2px;border-radius:12px;cursor:pointer;
+    transition:.15s ease;white-space:nowrap;position:relative;
+  }
+  .bottom-nav .nav-item svg{width:20px;height:20px}
+  .bottom-nav .nav-item.active{color:var(--accent);background:rgba(79,140,255,.12)}
+  .bottom-nav .nav-item .badge{
+    position:absolute;top:4px;right:calc(50% - 20px);
+    min-width:16px;height:16px;border-radius:999px;
+    background:var(--danger);color:#fff;font-size:9px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;padding:0 4px;
+    box-shadow:0 0 0 2px var(--panel);
   }
 
-  /* ---------- CREATE FORM ---------- */
-  .create-card{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:18px;padding:22px;
+  /* ---------- OVERLAYS ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(5,6,10,.86);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:18px;z-index:100;overflow-y:auto;
   }
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  @media(max-width:640px){.form-grid{grid-template-columns:1fr;}}
-  .field{margin-bottom:14px;}
-  .field.full{grid-column:1/-1;}
-  .field label{
-    display:block;font-size:11px;font-weight:900;
-    text-transform:uppercase;letter-spacing:1px;
-    color:var(--muted);margin-bottom:7px;
+  .overlay.show{display:flex}
+  .card{
+    width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;padding:24px;animation:msgIn .2s ease;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
   }
-  .field input,.field select,.field textarea{
-    width:100%;background:var(--bg2);border:1px solid var(--border);
-    color:var(--text);padding:12px 14px;border-radius:11px;
-    font-size:14px;outline:none;font-family:inherit;transition:.2s;
+  .card h2{margin:0 0 6px;font-size:18px;font-weight:800}
+  .card .sub{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.45}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:12px;color:var(--muted);font-weight:700}
+  .field input{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:12px 13px;font-size:14px;outline:none;font-family:inherit;font-weight:400;
+    transition:border-color .15s;
   }
-  .field textarea{resize:vertical;min-height:70px;}
-  .field input:focus,.field select:focus,.field textarea:focus{
-    border-color:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,.12);
-  }
-  .preview{
-    margin-top:14px;background:#000;border-radius:12px;overflow:hidden;
-    border:1px solid var(--border);min-height:0;
-  }
-  .preview:empty{display:none;}
-  .preview video,.preview img{width:100%;max-height:300px;display:block;object-fit:contain;}
-  .submit-row{display:flex;gap:10px;margin-top:16px;}
-  .btn-primary{
-    flex:1;background:linear-gradient(90deg,var(--yellow),var(--green));
-    color:#000;border:none;padding:14px;border-radius:12px;
-    font-weight:900;font-size:14px;transition:.2s;
-  }
-  .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
-  .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;}
-  .btn-clear{
-    background:transparent;border:1px solid var(--border);color:var(--muted);
-    padding:14px 22px;border-radius:12px;font-weight:800;font-size:14px;transition:.2s;
-  }
-  .btn-clear:hover{color:var(--text);border-color:#3a3a4d;}
+  .field input:focus{border-color:var(--accent)}
 
-  /* ---------- POSTS LIST ---------- */
-  .post-card{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:16px;overflow:hidden;margin-bottom:12px;
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:720px){
+    .bottom-nav{display:flex}
   }
-  .post-top{display:flex;gap:14px;padding:14px;}
-  .post-thumb{
-    width:96px;height:96px;border-radius:10px;overflow:hidden;
-    background:#000;flex-shrink:0;position:relative;
+  @media(min-width:721px){
+    .bottom-nav{display:flex}
   }
-  .post-thumb video,.post-thumb img{width:100%;height:100%;object-fit:cover;}
-  .post-thumb .thumb-badge{
-    position:absolute;top:6px;left:6px;
-    font-size:8px;font-weight:900;letter-spacing:.6px;
-    padding:3px 6px;border-radius:5px;
-    background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
-  }
-  .post-thumb .thumb-badge.v{color:var(--pink);}
-  .post-thumb .thumb-badge.i{color:var(--green);}
-  .post-info{flex:1;min-width:0;}
-  .post-title{
-    font-size:14px;font-weight:800;margin-bottom:4px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .post-title .uploader{color:var(--green);}
-  .post-caption{
-    font-size:13px;color:var(--muted);line-height:1.45;
-    margin-bottom:8px;word-break:break-word;
-  }
-  .post-meta{font-size:11px;color:var(--muted);margin-bottom:8px;}
-  .post-stats{display:flex;gap:14px;font-size:12px;font-weight:700;margin-bottom:10px;}
-  .post-stats .s-like{color:var(--pink);}
-  .post-stats .s-comment{color:var(--muted);}
-  .post-actions{display:flex;gap:6px;flex-wrap:wrap;}
-  .post-actions button{
-    font-size:11.5px;font-weight:800;padding:7px 12px;
-    border-radius:99px;border:1px solid var(--border);
-    background:var(--bg2);color:var(--muted);transition:.2s;
-  }
-  .post-actions button:hover{color:var(--text);border-color:#3a3a4d;}
-  .post-actions .del-btn:hover{
-    color:var(--pink);border-color:rgba(255,46,99,.5);
-    background:rgba(255,46,99,.08);
-  }
-  .post-actions .open-btn:hover{color:var(--green);border-color:rgba(0,200,83,.5);}
-
-  /* ---------- COMMENTS PANEL ---------- */
-  .comments-panel{
-    border-top:1px solid var(--border);
-    background:var(--bg2);padding:14px 16px;
-  }
-  .ac-item{
-    display:flex;justify-content:space-between;align-items:flex-start;
-    gap:10px;padding:9px 12px;background:var(--card);
-    border-radius:10px;margin-bottom:7px;
-  }
-  .ac-item .ac-body{flex:1;min-width:0;}
-  .ac-item .ac-name{font-size:11.5px;font-weight:800;color:var(--green);margin-bottom:2px;}
-  .ac-item .ac-text{font-size:13px;line-height:1.4;word-break:break-word;}
-  .ac-del{
-    background:transparent;border:none;color:var(--muted);
-    font-size:16px;line-height:1;padding:4px 6px;border-radius:6px;
-    transition:.2s;flex-shrink:0;
-  }
-  .ac-del:hover{color:var(--pink);background:rgba(255,46,99,.12);}
-  .no-comments{font-size:12.5px;color:var(--muted);text-align:center;padding:14px;}
-
-  /* ---------- EMPTY ---------- */
-  .empty-state{
-    text-align:center;padding:60px 20px;color:var(--muted);
-    background:var(--card);border:1px dashed var(--border);
-    border-radius:16px;font-size:14px;line-height:1.6;
-  }
-  .empty-state .big{font-size:42px;margin-bottom:12px;}
-
-  /* ---------- TOAST ---------- */
-  #toast{
-    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
-    background:var(--card);border:1px solid var(--green);
-    color:var(--text);padding:13px 22px;border-radius:12px;
-    font-size:14px;font-weight:700;z-index:100;
-    transition:transform .35s cubic-bezier(.2,.9,.3,1.3);
-    box-shadow:0 10px 40px rgba(0,0,0,.5);pointer-events:none;
-  }
-  #toast.show{transform:translateX(-50%) translateY(0);}
-  #toast.err{border-color:var(--pink);}
 </style>
 </head>
 <body>
 
-<!-- ================= LOGIN ================= -->
-<div id="login" class="login-screen">
-  <div class="login-card">
-    <div class="logo"><span class="y">Prazer</span><span class="g">Hub</span><span class="admin-tag">ADMIN</span></div>
-    <p>Restricted area. Enter the admin password to manage content.</p>
-    <input id="passInput" type="password" placeholder="Admin password" autocomplete="off">
-    <button id="loginBtn">Sign in</button>
-    <div id="loginError" class="error hidden">Incorrect password.</div>
-  </div>
-</div>
+<div id="app">
 
-<!-- ================= ADMIN APP ================= -->
-<div id="app" class="hidden">
-  <header>
-    <div class="brand"><span class="y">Prazer</span><span class="g">Hub</span> <span class="admin-tag">ADMIN</span></div>
-    <div class="header-right">
-      <a href="index.html" target="_blank" class="link-btn">View site ↗</a>
-      <button id="logoutBtn" class="logout-btn">Sign out</button>
+  <!-- ================= ADMIN LOGIN ================= -->
+  <div class="overlay show" id="loginOverlay">
+    <div class="card">
+      <h2>Admin Access</h2>
+      <p class="sub">Enter the admin password to open the control panel.</p>
+      <form id="loginForm">
+        <div class="field">Password
+          <input id="adminPass" type="password" placeholder="••••••" autocomplete="off">
+        </div>
+        <button class="btn" type="submit">Unlock</button>
+      </form>
     </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="brand">Admin<span>.</span></div>
+    <div class="admin-badge">Control Panel</div>
+    <button class="logout-btn" id="btnAdminLogout" type="button">Log out</button>
   </header>
 
+  <!-- ================= MAIN ================= -->
   <main>
-    <!-- STATS -->
-    <section class="stats">
-      <div class="stat"><div class="stat-num" id="statPosts">0</div><div class="stat-label">Posts</div></div>
-      <div class="stat"><div class="stat-num" id="statVideos">0</div><div class="stat-label">Videos</div></div>
-      <div class="stat"><div class="stat-num" id="statLikes">0</div><div class="stat-label">Likes</div></div>
-      <div class="stat"><div class="stat-num" id="statComments">0</div><div class="stat-label">Comments</div></div>
+
+    <!-- ============ PARTNERS ============ -->
+    <section id="partnersPanel" class="panel active">
+      <div class="panel-head">
+        <h2>Partners</h2>
+        <p><span class="count" id="partnersCount">0</span> in directory</p>
+      </div>
+      <div class="panel-scroll">
+        <form id="addPartnerForm" class="add-form">
+          <div class="field">Name
+            <input id="apName" type="text" placeholder="Ana Clara" autocomplete="off">
+          </div>
+          <div class="field">Location / subtitle
+            <input id="apSub" type="text" placeholder="São Paulo" autocomplete="off">
+          </div>
+          <div class="field">Photo URL
+            <input id="apImg" type="url" placeholder="https://example.com/photo.jpg" autocomplete="off">
+          </div>
+          <button class="btn" type="submit">Add partner</button>
+        </form>
+        <div class="list" id="partnersList"></div>
+      </div>
     </section>
 
-    <!-- CREATE -->
-    <section>
-      <h2>➕ Create new post</h2>
-      <div class="create-card">
-        <form id="createForm">
-          <div class="form-grid">
-            <div class="field">
-              <label>Post type</label>
-              <select id="adType">
-                <option value="video">🎬 Video</option>
-                <option value="image">🖼 Photo</option>
-              </select>
-            </div>
+    <!-- ============ USERS ============ -->
+    <section id="usersPanel" class="panel">
+      <div id="usersListView" class="subview active">
+        <div class="panel-head">
+          <h2>Users</h2>
+          <p><span class="count" id="usersCount">0</span> registered</p>
+        </div>
+        <div class="panel-scroll">
+          <div class="list" id="usersList"></div>
+        </div>
+      </div>
 
-            <div class="field">
-              <label>Profile name</label>
-              <input id="adName" type="text" placeholder="e.g. Bruna_Souza" maxlength="40" autocomplete="off">
-            </div>
-
-            <div class="field full">
-              <label>Video / image link</label>
-              <input id="adUrl" type="url" placeholder="https://…/video.mp4  or  https://…/photo.jpg" autocomplete="off">
-            </div>
-
-            <div class="field full">
-              <label>Profile picture link (optional)</label>
-              <input id="adAvatar" type="url" placeholder="https://…/avatar.jpg" autocomplete="off">
-            </div>
-
-            <div class="field full">
-              <label>Short caption</label>
-              <textarea id="adCaption" placeholder="Write a short caption…" maxlength="220"></textarea>
-            </div>
+      <div id="userChatsView" class="subview">
+        <div class="sub-head">
+          <button class="back-btn" id="backToUsers" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="sub-info">
+            <div class="sub-title" id="ucTitle">User</div>
+            <div class="sub-subtitle" id="ucSubtitle">Chats</div>
           </div>
+        </div>
+        <div class="panel-scroll">
+          <div class="list" id="userChatsList"></div>
+        </div>
+      </div>
 
-          <div class="preview" id="mediaPreview"></div>
-
-          <div class="submit-row">
-            <button type="button" class="btn-clear" id="clearBtn">Clear</button>
-            <button type="submit" class="btn-primary" id="publishBtn">Publish to feed</button>
+      <div id="adminChatView" class="subview">
+        <div class="sub-head">
+          <button class="back-btn" id="backToChats" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <img class="sub-avatar" id="acAvatar" alt="">
+          <div class="sub-info">
+            <div class="sub-title" id="acTitle">Partner</div>
+            <div class="sub-subtitle" id="acSubtitle">Reply as partner</div>
           </div>
+        </div>
+        <div class="messages" id="adminMsgList"></div>
+        <form class="composer" id="adminComposer">
+          <div class="input-wrap">
+            <input id="adminInput" type="text" placeholder="Reply as partner…" autocomplete="off">
+          </div>
+          <button class="send-btn" id="adminSendBtn" type="submit" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
         </form>
       </div>
     </section>
 
-    <!-- POSTS -->
-    <section>
-      <h2>📋 Published posts <span id="postCount" style="color:var(--muted);font-weight:700;font-size:12px;"></span></h2>
-      <div id="postsList"></div>
+    <!-- ============ CALLS ============ -->
+    <section id="callsPanel" class="panel">
+      <div class="panel-head">
+        <h2>Call Requests</h2>
+        <p><span class="count" id="callsCount">0</span> total</p>
+      </div>
+      <div class="panel-scroll">
+        <div class="list" id="callsList"></div>
+      </div>
     </section>
+
+    <!-- ============ PAYMENTS ============ -->
+    <section id="paymentsPanel" class="panel">
+      <div class="panel-head">
+        <h2>Payments</h2>
+        <p><span class="count" id="paymentsCount">0</span> requests</p>
+      </div>
+      <div class="panel-scroll">
+        <div class="list" id="paymentsList"></div>
+      </div>
+    </section>
+
   </main>
-</div>
 
-<div id="toast"></div>
+  <!-- ================= BOTTOM NAV ================= -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-panel="partnersPanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Partners
+    </button>
+    <button class="nav-item" data-panel="usersPanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Users
+    </button>
+    <button class="nav-item" data-panel="callsPanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Calls
+      <span class="badge" id="callsBadge" style="display:none">0</span>
+    </button>
+    <button class="nav-item" data-panel="paymentsPanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Payments
+      <span class="badge" id="paymentsBadge" style="display:none">0</span>
+    </button>
+  </nav>
 
-<!-- ================= SCRIPT ================= -->
+</div><!-- /#app -->
+
 <script type="module">
+/* =========================================================
+   ⚠️ ADMIN PASSWORD
+   ---------------------------------------------------------
+   This is a client-side gate only — it is NOT real security.
+   For production, use Firebase Authentication with an admin
+   custom claim. Change the password below as you like.
+   ========================================================= */
+const ADMIN_PASSWORD = 'admin123';
+const LS_ADMIN = 'admin_session';
+
+/* =========================================================
+   FIREBASE
+   ========================================================= */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getDatabase, ref, push, onValue, remove, update
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  getFirestore, doc, addDoc, updateDoc, deleteDoc, getDoc,
+  collection, query, orderBy, onSnapshot, serverTimestamp, getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
-/* ---------- Firebase ---------- */
 const firebaseConfig = {
-  apiKey: "AIzaSyDivFTAKUznc1xryU8marfMDZG3v1eYsl8",
-  authDomain: "englabet-ad1fe.firebaseapp.com",
-  databaseURL: "https://englabet-ad1fe-default-rtdb.firebaseio.com",
-  projectId: "englabet-ad1fe",
-  storageBucket: "englabet-ad1fe.firebasestorage.app",
-  messagingSenderId: "124544822433",
-  appId: "1:124544822433:web:c77c980f28c99364c214e0",
-  measurementId: "G-JMYYM433R7"
+  apiKey: "AIzaSyDAJew76o5XbVXSYL8jYFuBdtF_MetOwgU",
+  authDomain: "brazil-29099.firebaseapp.com",
+  projectId: "brazil-29099",
+  storageBucket: "brazil-29099.firebasestorage.app",
+  messagingSenderId: "36976540868",
+  appId: "1:36976540868:web:2412bc16976884af809d91",
+  measurementId: "G-S9FWCZB58K"
 };
-const db = getDatabase(initializeApp(firebaseConfig));
 
-/* ---------- Config ---------- */
-// SHA-256 of "admin123" — change by running sha256("yourNewPassword") in the console
-const ADMIN_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
-const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-     <rect width="100" height="100" fill="#2a2a38"/>
-     <circle cx="50" cy="36" r="17" fill="#00c853"/>
-     <path d="M16 92c5-19 19-29 34-29s29 10 34 29z" fill="#00c853"/>
-   </svg>`
-);
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+try { getAnalytics(app); } catch (e) {}
 
-/* ---------- Helpers ---------- */
-const $  = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const $ = id => document.getElementById(id);
 
-function escapeHtml(str = '') {
-  return String(str).replace(/[&<>"']/g, c => ({
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
-function timeAgo(ts) {
-  if (!ts) return 'just now';
-  const s = Math.floor((Date.now() - ts) / 1000);
-  if (s < 60)  return 'just now';
-  const m = Math.floor(s / 60);
-  if (m < 60)  return `${m} min ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24)  return `${h} h ago`;
-  const d = Math.floor(h / 24);
-  if (d < 30)  return `${d} d ago`;
-  return new Date(ts).toLocaleDateString('en-US');
-}
-async function sha256(str) {
-  const buf = new TextEncoder().encode(str);
-  const hash = await crypto.subtle.digest('SHA-256', buf);
-  return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-function toast(msg, isErr = false) {
-  const t = $('#toast');
-  t.textContent = msg;
-  t.className = 'show' + (isErr ? ' err' : '');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.className = '', 2600);
+
+function formatTime(ts){
+  try {
+    const d = ts && ts.toDate ? ts.toDate() : new Date();
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch (e){ return ''; }
 }
 
-/* ============================================================
-   LOGIN
-   ============================================================ */
-function showApp() {
-  $('#login').classList.add('hidden');
-  $('#app').classList.remove('hidden');
-  startListening();
+function formatDate(ts){
+  try {
+    const d = ts && ts.toDate ? ts.toDate() : new Date();
+    return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + formatTime(ts);
+  } catch (e){ return ''; }
 }
 
-$('#loginBtn').addEventListener('click', async () => {
-  const pass = $('#passInput').value;
-  const errEl = $('#loginError');
-  errEl.classList.add('hidden');
+function avatarFallback(name){
+  return 'https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
+       + encodeURIComponent(name || '?');
+}
 
-  if (!pass) { errEl.textContent = 'Please enter the password.'; errEl.classList.remove('hidden'); return; }
+/* =========================================================
+   ADMIN AUTH
+   ========================================================= */
+const loginOverlay = $('loginOverlay');
 
-  const hash = await sha256(pass);
-  if (hash === ADMIN_HASH) {
-    sessionStorage.setItem('ph_admin', '1');
-    showApp();
+function isAdminLoggedIn(){
+  return localStorage.getItem(LS_ADMIN) === '1';
+}
+
+function showLogin(){
+  loginOverlay.classList.add('show');
+}
+
+function hideLogin(){
+  loginOverlay.classList.remove('show');
+}
+
+$('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const pass = $('adminPass').value.trim();
+  if (pass === ADMIN_PASSWORD){
+    localStorage.setItem(LS_ADMIN, '1');
+    hideLogin();
+    boot();
   } else {
-    errEl.textContent = 'Incorrect password.';
-    errEl.classList.remove('hidden');
+    alert('Wrong password.');
   }
 });
 
-$('#passInput').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') $('#loginBtn').click();
-});
-
-$('#logoutBtn').addEventListener('click', () => {
-  if (!confirm('Sign out of the admin panel?')) return;
-  sessionStorage.removeItem('ph_admin');
+$('btnAdminLogout').addEventListener('click', () => {
+  localStorage.removeItem(LS_ADMIN);
   location.reload();
 });
 
-/* Auto-login if session active */
-if (sessionStorage.getItem('ph_admin') === '1') showApp();
+/* =========================================================
+   PANEL SWITCHING
+   ========================================================= */
+function showPanel(panelId){
+  document.querySelectorAll('.panel').forEach(p =>
+    p.classList.toggle('active', p.id === panelId));
 
-/* ============================================================
-   CREATE POST
-   ============================================================ */
-const adType    = $('#adType');
-const adUrl     = $('#adUrl');
-const adName    = $('#adName');
-const adAvatar  = $('#adAvatar');
-const adCaption = $('#adCaption');
-const preview   = $('#mediaPreview');
-
-function renderPreview() {
-  const url = adUrl.value.trim();
-  if (!/^https?:\/\//i.test(url)) { preview.innerHTML = ''; return; }
-
-  if (adType.value === 'video') {
-    preview.innerHTML = `<video src="${escapeHtml(url)}" controls muted playsinline preload="metadata"></video>`;
-  } else {
-    preview.innerHTML = `<img src="${escapeHtml(url)}" alt="">`;
-  }
-}
-adUrl.addEventListener('input', renderPreview);
-adType.addEventListener('change', renderPreview);
-
-$('#clearBtn').addEventListener('click', () => {
-  $('#createForm').reset();
-  preview.innerHTML = '';
-});
-
-$('#createForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-
-  const url = adUrl.value.trim();
-  if (!/^https?:\/\//i.test(url)) return toast('Paste a valid link starting with http(s)://', true);
-
-  const btn = $('#publishBtn');
-  btn.disabled = true;
-  btn.textContent = 'Publishing…';
-
-  try {
-    await push(ref(db, 'posts'), {
-      type: adType.value,
-      mediaUrl: url,
-      caption: adCaption.value.trim(),
-      uploaderName: adName.value.trim() || 'Anonymous',
-      uploaderAvatar: adAvatar.value.trim(),
-      createdAt: Date.now(),
-      likes: 0
-    });
-
-    toast('Post published! ✅');
-    $('#createForm').reset();
-    preview.innerHTML = '';
-  } catch (err) {
-    console.error('[create]', err);
-    toast('Error: ' + err.message, true);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Publish to feed';
-  }
-});
-
-/* ============================================================
-   POSTS LIST + STATS
-   ============================================================ */
-let postsData = {};
-const rendered = new Map();
-
-function startListening() {
-  onValue(ref(db, 'posts'), (snap) => {
-    postsData = snap.val() || {};
-    renderPosts();
-    renderStats();
-  }, (err) => {
-    console.error('[posts]', err);
-    toast('Failed to load posts: ' + err.message, true);
-  });
+  document.querySelectorAll('.nav-item[data-panel]').forEach(b =>
+    b.classList.toggle('active', b.dataset.panel === panelId));
 }
 
-function renderStats() {
-  const arr = Object.values(postsData);
-  let totalLikes = 0, totalComments = 0, videoCount = 0;
+document.querySelectorAll('.nav-item[data-panel]').forEach(btn =>
+  btn.addEventListener('click', () => showPanel(btn.dataset.panel)));
 
-  arr.forEach(p => {
-    totalLikes += p.likes || 0;
-    totalComments += p.comments ? Object.keys(p.comments).length : 0;
-    if (p.type === 'video') videoCount++;
-  });
-
-  $('#statPosts').textContent    = arr.length;
-  $('#statVideos').textContent   = videoCount;
-  $('#statLikes').textContent    = totalLikes;
-  $('#statComments').textContent = totalComments;
-  $('#postCount').textContent    = arr.length ? `(${arr.length})` : '';
+/* =========================================================
+   SUBVIEWS (inside Users panel)
+   ========================================================= */
+function showUsersSubView(view){
+  $('usersListView').classList.toggle('active', view === 'list');
+  $('userChatsView').classList.toggle('active', view === 'chats');
+  $('adminChatView').classList.toggle('active', view === 'chat');
 }
 
-function renderPosts() {
-  const list = $('#postsList');
-  const arr = Object.entries(postsData)
-    .map(([id, v]) => ({ id, ...v }))
-    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+/* =========================================================
+   PARTNERS  (add / delete / list)
+   ========================================================= */
+let partners = [];
+let unsubPartners = null;
 
-  if (arr.length === 0) {
-    list.innerHTML = `<div class="empty-state"><div class="big">📭</div>No posts published yet.<br>Use the form above to create your first one.</div>`;
-    rendered.clear();
+function listenPartners(){
+  if (unsubPartners) unsubPartners();
+
+  unsubPartners = onSnapshot(
+    query(collection(db, 'partners'), orderBy('createdAt', 'desc')),
+    (snap) => {
+      partners = [];
+      snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
+      renderPartners();
+    },
+    (err) => {
+      console.error(err);
+      partners = [];
+      renderPartners();
+    }
+  );
+}
+
+function renderPartners(){
+  const list = $('partnersList');
+  list.innerHTML = '';
+  $('partnersCount').textContent = partners.length;
+
+  if (!partners.length){
+    list.innerHTML =
+      '<div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' +
+        '<strong>No partners yet</strong>' +
+        '<span>Use the form above to add your first partner.</span>' +
+      '</div>';
     return;
   }
 
-  /* remove posts that no longer exist */
-  [...rendered.keys()].forEach(id => {
-    if (!postsData[id]) { rendered.get(id).remove(); rendered.delete(id); }
-  });
+  partners.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'item';
 
-  /* create new cards */
-  arr.forEach(p => {
-    if (!rendered.has(p.id)) rendered.set(p.id, buildPostCard(p));
-  });
+    const img = document.createElement('img');
+    img.className = 'thumb sq';
+    img.src = p.imageUrl || '';
+    img.alt = '';
+    img.onerror = () => { img.onerror = null; img.src = avatarFallback(p.name); };
 
-  /* reorder */
-  arr.forEach((p, i) => {
-    const el = rendered.get(p.id);
-    const cur = list.children[i];
-    if (cur !== el) list.insertBefore(el, cur || null);
-  });
+    const body = document.createElement('div');
+    body.className = 'body';
 
-  /* refresh dynamic parts (likes / comments / caption) */
-  arr.forEach(p => updateCard(rendered.get(p.id), p));
-}
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = p.name || 'Unknown';
 
-function buildPostCard(p) {
-  const el = document.createElement('div');
-  el.className = 'post-card';
-  el.dataset.id = p.id;
+    const sub = document.createElement('div');
+    sub.className = 'sub';
+    sub.textContent = p.subtitle || 'No location';
 
-  const isVideo = p.type === 'video';
-  const avatar  = p.uploaderAvatar || DEFAULT_AVATAR;
+    body.append(title, sub);
 
-  el.innerHTML = `
-    <div class="post-top">
-      <div class="post-thumb">
-        ${isVideo
-          ? `<video src="${escapeHtml(p.mediaUrl)}" muted preload="metadata" playsinline></video>`
-          : `<img src="${escapeHtml(p.mediaUrl)}" alt="">`}
-        <span class="thumb-badge ${isVideo ? 'v' : 'i'}">${isVideo ? 'VIDEO' : 'PHOTO'}</span>
-      </div>
-      <div class="post-info">
-        <div class="post-title">
-          <img src="${escapeHtml(avatar)}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;" alt="">
-          <span class="uploader">${escapeHtml(p.uploaderName || 'Anonymous')}</span>
-        </div>
-        <div class="post-caption"></div>
-        <div class="post-meta"></div>
-        <div class="post-stats">
-          <span class="s-like">❤️ <span class="like-n">0</span></span>
-          <span class="s-comment">💬 <span class="comment-n">0</span></span>
-        </div>
-        <div class="post-actions">
-          <button class="open-btn" type="button">🔗 Open on site</button>
-          <button class="edit-btn" type="button">✏️ Edit caption</button>
-          <button class="comments-btn" type="button">💬 Comments</button>
-          <button class="del-btn" type="button">🗑 Delete</button>
-        </div>
-      </div>
-    </div>
-    <div class="comments-panel hidden"></div>
-  `;
+    const actions = document.createElement('div');
+    actions.className = 'actions';
 
-  /* open on site */
-  el.querySelector('.open-btn').addEventListener('click', () => {
-    window.open('index.html', '_blank');
-  });
-
-  /* edit caption (inline) */
-  el.querySelector('.edit-btn').addEventListener('click', () => {
-    const capEl = el.querySelector('.post-caption');
-    const current = (postsData[p.id]?.caption || '');
-    capEl.innerHTML = `
-      <textarea style="width:100%;background:var(--bg2);border:1px solid var(--green);color:var(--text);padding:8px 10px;border-radius:8px;font-size:13px;font-family:inherit;outline:none;resize:vertical;min-height:60px;" maxlength="220"></textarea>
-      <div style="display:flex;gap:6px;margin-top:8px;">
-        <button type="button" class="save-cap" style="background:var(--green);color:#000;border:none;padding:6px 12px;border-radius:8px;font-weight:800;font-size:12px;">Save</button>
-        <button type="button" class="cancel-cap" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;font-weight:800;font-size:12px;">Cancel</button>
-      </div>
-    `;
-    const ta = capEl.querySelector('textarea');
-    ta.value = current;
-    ta.focus();
-
-    capEl.querySelector('.save-cap').addEventListener('click', async () => {
+    const del = document.createElement('button');
+    del.className = 'icon-act danger';
+    del.type = 'button';
+    del.title = 'Delete partner';
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+    del.addEventListener('click', async () => {
+      if (!confirm('Delete partner "' + (p.name || '') + '"?\nThis will remove them from the Partners page.')) return;
       try {
-        await update(ref(db, `posts/${p.id}`), { caption: ta.value.trim() });
-        toast('Caption updated! ✅');
-      } catch (err) {
-        toast('Error: ' + err.message, true);
+        await deleteDoc(doc(db, 'partners', p.id));
+      } catch (err){
+        alert('Delete failed: ' + err.message);
       }
     });
-    capEl.querySelector('.cancel-cap').addEventListener('click', () => {
-      capEl.textContent = current;
-    });
-  });
 
-  /* toggle comments panel */
-  const panel = el.querySelector('.comments-panel');
-  el.querySelector('.comments-btn').addEventListener('click', () => {
-    panel.classList.toggle('hidden');
+    actions.appendChild(del);
+    item.append(img, body, actions);
+    list.appendChild(item);
   });
-
-  /* delete post */
-  el.querySelector('.del-btn').addEventListener('click', async () => {
-    if (!confirm('Delete this post permanently?')) return;
-    try {
-      await remove(ref(db, `posts/${p.id}`));
-      toast('Post deleted.');
-    } catch (err) {
-      toast('Error: ' + err.message, true);
-    }
-  });
-
-  return el;
 }
 
-function updateCard(el, p) {
-  if (!el) return;
-  el.querySelector('.post-caption').textContent = p.caption || '(no caption)';
-  el.querySelector('.post-meta').textContent =
-    `${timeAgo(p.createdAt)} · ${p.type === 'video' ? 'Video' : 'Photo'}`;
-  el.querySelector('.like-n').textContent = p.likes || 0;
+$('addPartnerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $('apName').value.trim();
+  const subtitle = $('apSub').value.trim();
+  const imageUrl = $('apImg').value.trim();
 
-  const comments = p.comments || {};
-  const commentCount = Object.keys(comments).length;
-  el.querySelector('.comment-n').textContent = commentCount;
+  if (!name) return alert('Please enter a name.');
+  if (!imageUrl) return alert('Please paste a photo link.');
+  try { new URL(imageUrl); } catch { return alert('That photo link is not a valid URL.'); }
 
-  /* render comments list */
-  const panel = el.querySelector('.comments-panel');
-  const arr = Object.entries(comments)
-    .map(([id, c]) => ({ id, ...c }))
-    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Adding…';
 
-  if (arr.length === 0) {
-    panel.innerHTML = '<div class="no-comments">No comments yet.</div>';
-  } else {
-    panel.innerHTML = arr.map(c => `
-      <div class="ac-item">
-        <div class="ac-body">
-          <div class="ac-name">${escapeHtml(c.name || 'Anonymous')} · ${timeAgo(c.createdAt)}</div>
-          <div class="ac-text">${escapeHtml(c.text || '')}</div>
-        </div>
-        <button class="ac-del" data-cid="${escapeHtml(c.id)}" title="Delete comment">✕</button>
-      </div>
-    `).join('');
+  try {
+    await addDoc(collection(db, 'partners'), {
+      name, subtitle, imageUrl,
+      createdAt: serverTimestamp()
+    });
+    $('addPartnerForm').reset();
+  } catch (err){
+    alert('Could not add partner: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Add partner';
+  }
+});
 
-    panel.querySelectorAll('.ac-del').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (!confirm('Delete this comment?')) return;
+/* =========================================================
+   USERS  (list)
+   ========================================================= */
+let users = [];
+let unsubUsers = null;
+
+function listenUsers(){
+  if (unsubUsers) unsubUsers();
+
+  unsubUsers = onSnapshot(
+    query(collection(db, 'users'), orderBy('createdAt', 'desc')),
+    (snap) => {
+      users = [];
+      snap.forEach(d => users.push({ uid: d.id, ...d.data() }));
+      renderUsers();
+    },
+    (err) => {
+      console.error(err);
+      users = [];
+      renderUsers();
+    }
+  );
+}
+
+function renderUsers(){
+  const list = $('usersList');
+  list.innerHTML = '';
+  $('usersCount').textContent = users.length;
+
+  if (!users.length){
+    list.innerHTML =
+      '<div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>' +
+        '<strong>No users yet</strong>' +
+        '<span>Users will appear here as soon as they create a profile.</span>' +
+      '</div>';
+    return;
+  }
+
+  users.forEach(u => {
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.style.cursor = 'pointer';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'thumb';
+    avatar.style.display = 'flex';
+    avatar.style.alignItems = 'center';
+    avatar.style.justifyContent = 'center';
+    avatar.style.fontWeight = '800';
+    avatar.style.fontSize = '18px';
+    avatar.style.background = 'linear-gradient(135deg,#4f8cff,#ff4d8d)';
+    avatar.style.color = '#fff';
+    avatar.textContent = (u.name || '?').charAt(0).toUpperCase();
+
+    const body = document.createElement('div');
+    body.className = 'body';
+
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = u.name || 'Unnamed';
+
+    const sub = document.createElement('div');
+    sub.className = 'sub';
+
+    const premium = u.premiumUntil && u.premiumUntil > Date.now();
+    sub.innerHTML = 'Age ' + (u.age || '?') +
+      (premium ? ' · <span class="pill premium">Premium</span>' : '');
+
+    body.append(title, sub);
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    actions.innerHTML =
+      '<button class="icon-act" type="button" title="View chats">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+      '</button>';
+
+    item.append(avatar, body, actions);
+    item.addEventListener('click', () => openUserChats(u));
+    list.appendChild(item);
+  });
+}
+
+/* =========================================================
+   USER CHATS
+   ========================================================= */
+let currentAdminUser = null;
+let unsubUserChats = null;
+
+function openUserChats(user){
+  currentAdminUser = user;
+  $('ucTitle').textContent = user.name || 'User';
+  $('ucSubtitle').textContent = 'Age ' + (user.age || '?') + ' · Tap a chat to reply';
+
+  showUsersSubView('chats');
+  $('userChatsList').innerHTML =
+    '<div class="empty"><strong>Loading chats…</strong></div>';
+
+  if (unsubUserChats) unsubUserChats();
+
+  unsubUserChats = onSnapshot(
+    query(
+      collection(db, 'users', user.uid, 'chats'),
+      orderBy('updatedAt', 'desc')
+    ),
+    (snap) => {
+      const list = $('userChatsList');
+      list.innerHTML = '';
+
+      if (snap.empty){
+        list.innerHTML =
+          '<div class="empty">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+            '<strong>No chats yet</strong>' +
+            '<span>This user hasn\'t messaged any partner yet.</span>' +
+          '</div>';
+        return;
+      }
+
+      snap.forEach(d => {
+        const c = d.data();
+        list.appendChild(adminChatRow(d.id, c, user));
+      });
+    },
+    (err) => {
+      console.error(err);
+      $('userChatsList').innerHTML =
+        '<div class="empty"><strong>Could not load chats</strong><span>' + escapeHtml(err.message) + '</span></div>';
+    }
+  );
+}
+
+function adminChatRow(partnerId, c, user){
+  const item = document.createElement('div');
+  item.className = 'item';
+  item.style.cursor = 'pointer';
+
+  const img = document.createElement('img');
+  img.className = 'thumb';
+  img.src = c.partnerImage || avatarFallback(c.partnerName);
+  img.alt = '';
+  img.onerror = () => { img.onerror = null; img.src = avatarFallback(c.partnerName); };
+
+  const body = document.createElement('div');
+  body.className = 'body';
+
+  const title = document.createElement('div');
+  title.className = 'title';
+  title.textContent = c.partnerName || 'Partner';
+
+  const sub = document.createElement('div');
+  sub.className = 'sub';
+  sub.textContent = c.lastMessage || 'No messages yet';
+
+  body.append(title, sub);
+
+  const time = document.createElement('div');
+  time.style.fontSize = '10px';
+  time.style.color = 'var(--muted)';
+  time.style.flex = '0 0 auto';
+  time.textContent = formatTime(c.updatedAt);
+
+  item.append(img, body, time);
+  item.addEventListener('click', () =>
+    openAdminChat(user, partnerId, c.partnerName || 'Partner', c.partnerImage || ''));
+  return item;
+}
+
+$('backToUsers').addEventListener('click', () => {
+  if (unsubUserChats) { unsubUserChats(); unsubUserChats = null; }
+  currentAdminUser = null;
+  showUsersSubView('list');
+});
+
+/* =========================================================
+   ADMIN CHAT  (reply as partner)
+   ========================================================= */
+let currentAdminChat = null; // { user, partnerId, partnerName, partnerImage }
+let unsubAdminChat = null;
+let renderedAdminIds = new Set();
+let firstAdminSnapshot = true;
+
+function openAdminChat(user, partnerId, partnerName, partnerImage){
+  currentAdminChat = { user, partnerId, partnerName, partnerImage };
+
+  $('acTitle').textContent = partnerName;
+  $('acSubtitle').textContent = 'Replying to ' + (user.name || 'User') + ' as ' + partnerName;
+
+  const av = $('acAvatar');
+  av.src = partnerImage || avatarFallback(partnerName);
+  av.onerror = () => { av.onerror = null; av.src = avatarFallback(partnerName); };
+
+  $('adminMsgList').innerHTML = '';
+  renderedAdminIds = new Set();
+  firstAdminSnapshot = true;
+
+  showUsersSubView('chat');
+
+  if (unsubAdminChat) unsubAdminChat();
+
+  unsubAdminChat = onSnapshot(
+    query(
+      collection(db, 'users', user.uid, 'chats', partnerId, 'messages'),
+      orderBy('createdAt', 'asc')
+    ),
+    (snap) => {
+      const list = $('adminMsgList');
+      const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 160;
+      let addedAny = false;
+
+      snap.docChanges().forEach(ch => {
+        if (ch.type !== 'added') return;
+        if (renderedAdminIds.has(ch.doc.id)) return;
+        renderedAdminIds.add(ch.doc.id);
+
+        const m = ch.doc.data();
+        list.appendChild(buildAdminMessage(m));
+        addedAny = true;
+      });
+
+      if (addedAny && (firstAdminSnapshot || nearBottom)){
+        requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+      }
+      firstAdminSnapshot = false;
+    },
+    (err) => console.error(err)
+  );
+}
+
+function buildAdminMessage(m){
+  // In admin view: partner's messages (from: 'partner') are "mine" (right/blue)
+  // User's messages (from: 'user') are "theirs" (left/dark)
+  const isMine = m.from === 'partner';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + (isMine ? 'me' : 'them');
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+
+  if (m.mediaUrl){
+    const media = document.createElement('div');
+    media.className = 'media';
+    if (m.mediaType === 'video'){
+      const v = document.createElement('video');
+      v.src = m.mediaUrl;
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = 'metadata';
+      media.appendChild(v);
+    } else {
+      const img = document.createElement('img');
+      img.src = m.mediaUrl;
+      img.loading = 'lazy';
+      img.alt = '';
+      media.appendChild(img);
+    }
+    bubble.appendChild(media);
+  }
+
+  if (m.text){
+    const txt = document.createElement('span');
+    txt.textContent = m.text;
+    bubble.appendChild(txt);
+  }
+
+  const meta = document.createElement('span');
+  meta.className = 'meta';
+  meta.textContent = formatTime(m.createdAt);
+  bubble.appendChild(meta);
+
+  wrap.appendChild(bubble);
+  return wrap;
+}
+
+$('adminInput').addEventListener('input', () => {
+  $('adminSendBtn').disabled = $('adminInput').value.trim().length === 0;
+});
+
+$('adminComposer').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = $('adminInput').value.trim();
+  if (!text || !currentAdminChat) return;
+
+  $('adminInput').value = '';
+  $('adminSendBtn').disabled = true;
+
+  try {
+    await sendAdminReply(text);
+  } catch (err){
+    alert('Reply failed: ' + err.message);
+  }
+});
+
+async function sendAdminReply(text){
+  const { user, partnerId } = currentAdminChat;
+
+  await addDoc(
+    collection(db, 'users', user.uid, 'chats', partnerId, 'messages'),
+    {
+      from: 'partner',
+      text,
+      mediaUrl: '',
+      mediaType: '',
+      createdAt: serverTimestamp()
+    }
+  );
+
+  await updateDoc(
+    doc(db, 'users', user.uid, 'chats', partnerId),
+    { lastMessage: text, updatedAt: serverTimestamp() }
+  );
+}
+
+$('backToChats').addEventListener('click', () => {
+  if (unsubAdminChat) { unsubAdminChat(); unsubAdminChat = null; }
+  currentAdminChat = null;
+  showUsersSubView('chats');
+});
+
+/* =========================================================
+   CALL REQUESTS
+   ========================================================= */
+let calls = [];
+let unsubCalls = null;
+
+function listenCalls(){
+  if (unsubCalls) unsubCalls();
+
+  unsubCalls = onSnapshot(
+    query(collection(db, 'callRequests'), orderBy('createdAt', 'desc')),
+    (snap) => {
+      calls = [];
+      snap.forEach(d => calls.push({ id: d.id, ...d.data() }));
+      renderCalls();
+      updateCallsBadge();
+    },
+    (err) => {
+      console.error(err);
+      calls = [];
+      renderCalls();
+      updateCallsBadge();
+    }
+  );
+}
+
+function renderCalls(){
+  const list = $('callsList');
+  list.innerHTML = '';
+  $('callsCount').textContent = calls.length;
+
+  if (!calls.length){
+    list.innerHTML =
+      '<div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
+        '<strong>No call requests</strong>' +
+        '<span>Calls started by users will appear here.</span>' +
+      '</div>';
+    return;
+  }
+
+  calls.forEach(c => {
+    const item = document.createElement('div');
+    item.className = 'item';
+
+    const body = document.createElement('div');
+    body.className = 'body';
+
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = (c.userName || 'User') + ' → ' + (c.partnerName || 'Partner');
+
+    const sub = document.createElement('div');
+    sub.className = 'sub';
+    const typeLabel = c.type === 'audio' ? '🎤 Audio' : '📹 Video';
+    sub.innerHTML = typeLabel + ' · ' + formatDate(c.createdAt) +
+      ' · <span class="pill ' + (c.status || 'pending') + '">' + (c.status || 'pending') + '</span>';
+
+    body.append(title, sub);
+    item.appendChild(body);
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+
+    if (c.status === 'pending'){
+      const goLive = document.createElement('button');
+      goLive.className = 'icon-act';
+      goLive.type = 'button';
+      goLive.title = 'Go live with a video URL';
+      goLive.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>';
+      goLive.addEventListener('click', async () => {
+        const url = prompt('Paste a video URL for this call (Cloudinary, etc.):', '');
+        if (!url) return;
+        try { new URL(url); } catch { return alert('Not a valid URL.'); }
         try {
-          await remove(ref(db, `posts/${p.id}/comments/${btn.dataset.cid}`));
-          toast('Comment deleted.');
-        } catch (err) {
-          toast('Error: ' + err.message, true);
+          await updateDoc(doc(db, 'callRequests', c.id), {
+            status: 'live',
+            videoUrl: url
+          });
+        } catch (err){
+          alert('Failed: ' + err.message);
         }
       });
-    });
+      actions.appendChild(goLive);
+    }
+
+    if (c.status !== 'ended'){
+      const end = document.createElement('button');
+      end.className = 'icon-act danger';
+      end.type = 'button';
+      end.title = 'End call';
+      end.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      end.addEventListener('click', async () => {
+        try {
+          await updateDoc(doc(db, 'callRequests', c.id), { status: 'ended' });
+        } catch (err){
+          alert('Failed: ' + err.message);
+        }
+      });
+      actions.appendChild(end);
+    }
+
+    item.appendChild(actions);
+    list.appendChild(item);
+  });
+}
+
+function updateCallsBadge(){
+  const pending = calls.filter(c => c.status === 'pending').length;
+  const badge = $('callsBadge');
+  if (pending > 0){
+    badge.textContent = pending;
+    badge.style.display = 'flex';
+  } else {
+    badge.style.display = 'none';
   }
+}
+
+/* =========================================================
+   PAYMENTS
+   ========================================================= */
+let payments = [];
+let unsubPayments = null;
+
+function listenPayments(){
+  if (unsubPayments) unsubPayments();
+
+  unsubPayments = onSnapshot(
+    query(collection(db, 'payments'), orderBy('createdAt', 'desc')),
+    (snap) => {
+      payments = [];
+      snap.forEach(d => payments.push({ id: d.id, ...d.data() }));
+      renderPayments();
+      updatePaymentsBadge();
+    },
+    (err) => {
+      console.error(err);
+      payments = [];
+      renderPayments();
+      updatePaymentsBadge();
+    }
+  );
+}
+
+function renderPayments(){
+  const list = $('paymentsList');
+  list.innerHTML = '';
+  $('paymentsCount').textContent = payments.length;
+
+  if (!payments.length){
+    list.innerHTML =
+      '<div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>' +
+        '<strong>No payment requests</strong>' +
+        '<span>Upgrade requests will appear here.</span>' +
+      '</div>';
+    return;
+  }
+
+  payments.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'item';
+
+    const body = document.createElement('div');
+    body.className = 'body';
+
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = p.userName || 'User';
+
+    const sub = document.createElement('div');
+    sub.className = 'sub';
+    sub.innerHTML = (p.plan || '3 months') + ' · ₦' + (p.amount || 30) +
+      ' · ' + formatDate(p.createdAt) +
+      ' · <span class="pill ' + (p.status || 'pending') + '">' + (p.status || 'pending') + '</span>';
+
+    body.append(title, sub);
+    item.appendChild(body);
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+
+    if (p.status === 'pending' || !p.status){
+      const approve = document.createElement('button');
+      approve.className = 'icon-act';
+      approve.type = 'button';
+      approve.title = 'Approve & grant premium';
+      approve.style.background = 'rgba(37,211,102,.15)';
+      approve.style.color = 'var(--ok)';
+      approve.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>';
+      approve.addEventListener('click', async () => {
+        if (!confirm('Approve payment and grant 3 months of premium to ' + (p.userName || 'this user') + '?')) return;
+        try {
+          const threeMonths = 90 * 24 * 60 * 60 * 1000;
+          await updateDoc(doc(db, 'users', p.uid), {
+            premiumUntil: Date.now() + threeMonths
+          });
+          await updateDoc(doc(db, 'payments', p.id), {
+            status: 'approved'
+          });
+        } catch (err){
+          alert('Failed: ' + err.message);
+        }
+      });
+      actions.appendChild(approve);
+    }
+
+    item.appendChild(actions);
+    list.appendChild(item);
+  });
+}
+
+function updatePaymentsBadge(){
+  const pending = payments.filter(p => p.status === 'pending' || !p.status).length;
+  const badge = $('paymentsBadge');
+  if (pending > 0){
+    badge.textContent = pending;
+    badge.style.display = 'flex';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+let booted = false;
+
+function boot(){
+  if (booted) return;
+  booted = true;
+
+  listenPartners();
+  listenUsers();
+  listenCalls();
+  listenPayments();
+  showPanel('partnersPanel');
+}
+
+if (isAdminLoggedIn()){
+  hideLogin();
+  boot();
+} else {
+  showLogin();
 }
 </script>
 </body>
