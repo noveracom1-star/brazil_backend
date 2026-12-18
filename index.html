@@ -28,7 +28,17 @@
   }
   @media(max-width:520px){ #app{box-shadow:none} }
 
-  /* ---------- HEADER ---------- */
+  /* ---------- OFFLINE BANNER ---------- */
+  .offline-banner{
+    position:fixed;top:0;left:50%;transform:translate(-50%,-100%);
+    width:100%;max-width:520px;z-index:9999;
+    background:linear-gradient(135deg,#ff5a5a,#e02020);color:#fff;
+    text-align:center;padding:8px 12px;font-size:12.5px;font-weight:800;
+    letter-spacing:.3px;transition:transform .3s ease;
+    box-shadow:0 4px 16px rgba(224,32,32,.4);
+  }
+  .offline-banner.show{transform:translate(-50%,0)}
+
   header{
     flex:0 0 auto;display:flex;align-items:center;gap:10px;
     padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));
@@ -49,7 +59,6 @@
   }
   .logout-btn:hover{border-color:var(--danger);color:var(--danger)}
 
-  /* ---------- MAIN / PANELS ---------- */
   main{flex:1;min-height:0;position:relative;overflow:hidden}
   .panel{position:absolute;inset:0;display:none;flex-direction:column;min-height:0}
   .panel.active{display:flex}
@@ -64,7 +73,6 @@
 
   .panel-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 80px}
 
-  /* ---------- ADD FORM ---------- */
   .add-form{
     background:var(--panel);border:1px solid var(--line);border-radius:16px;
     padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;
@@ -91,7 +99,6 @@
   .btn.ok{background:linear-gradient(135deg,#25d366,#1da851)}
   .btn.warn{background:linear-gradient(135deg,#f59e0b,#d97706)}
 
-  /* ---------- LIST ITEMS ---------- */
   .list{display:flex;flex-direction:column;gap:8px}
 
   .item{
@@ -148,7 +155,6 @@
   .empty svg{width:48px;height:48px;opacity:.25;margin-bottom:4px}
   .empty strong{color:var(--text);font-size:15px;font-weight:700}
 
-  /* ---------- SUBVIEWS (Users panel) ---------- */
   .subview{position:absolute;inset:0;display:none;flex-direction:column;min-height:0;background:var(--bg)}
   .subview.active{display:flex}
   .sub-head{
@@ -166,8 +172,36 @@
   .sub-head .sub-info{flex:1;min-width:0}
   .sub-head .sub-title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sub-head .sub-subtitle{font-size:11px;color:var(--muted);margin-top:1px}
+  .sub-head .call-header-btn{
+    width:38px;height:38px;border-radius:50%;border:0;background:rgba(79,140,255,.12);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:.15s;flex:0 0 auto;
+  }
+  .sub-head .call-header-btn:hover{background:rgba(79,140,255,.25)}
+  .sub-head .call-header-btn svg{width:18px;height:18px}
 
-  /* ---------- MESSAGES (admin chat) ---------- */
+  /* incoming call banner */
+  .admin-call-banner{
+    display:none;align-items:center;gap:10px;padding:10px 14px;
+    background:rgba(245,158,11,.15);border-bottom:1px solid rgba(245,158,11,.3);
+    animation:pulseBg 1.5s infinite;
+  }
+  .admin-call-banner.show{display:flex}
+  @keyframes pulseBg{
+    0%,100%{background:rgba(245,158,11,.15)}
+    50%{background:rgba(245,158,11,.28)}
+  }
+  .admin-call-banner .banner-info{flex:1;min-width:0}
+  .admin-call-banner .banner-title{font-size:13px;font-weight:800;color:var(--warn)}
+  .admin-call-banner .banner-sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .admin-call-banner .banner-btn{
+    border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:800;
+    cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#25d366,#1da851);
+    color:#fff;flex:0 0 auto;transition:.15s;
+  }
+  .admin-call-banner .banner-btn:active{transform:scale(.95)}
+
+  /* messages */
   .messages{
     flex:1;min-height:0;overflow-y:auto;padding:14px 10px 6px;
     display:flex;flex-direction:column;
@@ -204,7 +238,6 @@
   .bubble .media img{display:block;width:100%;max-height:280px;object-fit:cover}
   .bubble .media video{display:block;width:100%;max-height:280px;background:#000}
 
-  /* ---------- COMPOSER (admin chat) ---------- */
   .composer{
     flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;
     padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));
@@ -231,7 +264,6 @@
   .composer .send-btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
   .composer .send-btn svg{width:18px;height:18px}
 
-  /* ---------- BOTTOM NAV ---------- */
   .bottom-nav{
     display:flex;flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);
     padding:5px 4px;padding-bottom:calc(5px + env(safe-area-inset-bottom));gap:2px;z-index:20;
@@ -252,7 +284,6 @@
     box-shadow:0 0 0 2px var(--panel);
   }
 
-  /* ---------- OVERLAYS ---------- */
   .overlay{
     position:fixed;inset:0;background:rgba(5,6,10,.86);backdrop-filter:blur(8px);
     display:none;align-items:center;justify-content:center;padding:18px;z-index:100;overflow-y:auto;
@@ -273,16 +304,39 @@
   }
   .field input:focus{border-color:var(--accent)}
 
-  /* ---------- RESPONSIVE ---------- */
-  @media(max-width:720px){
-    .bottom-nav{display:flex}
+  /* call pickup overlay */
+  .call-pickup-overlay{
+    position:fixed;inset:0;background:rgba(5,6,10,.96);backdrop-filter:blur(10px);
+    display:none;align-items:center;justify-content:center;padding:18px;z-index:200;
   }
-  @media(min-width:721px){
-    .bottom-nav{display:flex}
+  .call-pickup-overlay.show{display:flex}
+  .call-pickup-card{
+    width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.7);
+    animation:msgIn .2s ease;
   }
+  .call-pickup-card h2{margin:0 0 4px;font-size:18px;font-weight:800}
+  .call-pickup-card .sub{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.45}
+  .call-pickup-card .call-info{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
+    padding:12px;margin-bottom:16px;font-size:12.5px;color:var(--muted);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .call-pickup-card .call-info strong{color:var(--text);font-weight:700}
+  .call-pickup-card .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:12px;color:var(--muted);font-weight:700}
+  .call-pickup-card input{
+    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:11px 12px;font-size:13px;outline:none;font-family:inherit;font-weight:400;
+  }
+  .call-pickup-card input:focus{border-color:var(--accent)}
+
+  @media(max-width:720px){ .bottom-nav{display:flex} }
+  @media(min-width:721px){ .bottom-nav{display:flex} }
 </style>
 </head>
 <body>
+
+<div class="offline-banner" id="offlineBanner">⚠️ No internet connection</div>
 
 <div id="app">
 
@@ -300,14 +354,12 @@
     </div>
   </div>
 
-  <!-- ================= HEADER ================= -->
   <header>
     <div class="brand">Admin<span>.</span></div>
     <div class="admin-badge">Control Panel</div>
     <button class="logout-btn" id="btnAdminLogout" type="button">Log out</button>
   </header>
 
-  <!-- ================= MAIN ================= -->
   <main>
 
     <!-- ============ PARTNERS ============ -->
@@ -370,8 +422,21 @@
             <div class="sub-title" id="acTitle">Partner</div>
             <div class="sub-subtitle" id="acSubtitle">Reply as partner</div>
           </div>
+          <button class="call-header-btn" id="acCallBtn" type="button" title="Call">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
         </div>
+
+        <div class="admin-call-banner" id="adminCallBanner">
+          <div class="banner-info">
+            <div class="banner-title" id="bannerTitle">📞 Incoming call…</div>
+            <div class="banner-sub" id="bannerSub">Tap pick up to answer</div>
+          </div>
+          <button class="banner-btn" id="bannerPickupBtn" type="button">Pick up</button>
+        </div>
+
         <div class="messages" id="adminMsgList"></div>
+
         <form class="composer" id="adminComposer">
           <div class="input-wrap">
             <input id="adminInput" type="text" placeholder="Reply as partner…" autocomplete="off">
@@ -407,7 +472,6 @@
 
   </main>
 
-  <!-- ================= BOTTOM NAV ================= -->
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-item active" data-panel="partnersPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -416,6 +480,7 @@
     <button class="nav-item" data-panel="usersPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       Users
+      <span class="badge" id="usersBadge" style="display:none">0</span>
     </button>
     <button class="nav-item" data-panel="callsPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -429,26 +494,42 @@
     </button>
   </nav>
 
-</div><!-- /#app -->
+</div>
+
+<!-- ================= ADMIN CALL PICKUP OVERLAY ================= -->
+<div class="call-pickup-overlay" id="callPickupOverlay">
+  <div class="call-pickup-card">
+    <div id="pickupStage">
+      <h2>Pick up call</h2>
+      <p class="sub">Add a video link and an optional sound link, then pick up the call.</p>
+      <div class="call-info" id="pickupInfo"></div>
+      <div class="field">Video URL
+        <input id="pickupVideo" type="url" placeholder="https://.../video.mp4">
+      </div>
+      <div class="field">Sound URL (optional)
+        <input id="pickupSound" type="url" placeholder="https://.../sound.mp3">
+      </div>
+      <button class="btn ok" id="pickupBtn" type="button">Pick up call</button>
+      <button class="btn ghost" id="pickupCancel" type="button" style="margin-top:8px">Cancel</button>
+    </div>
+
+    <div id="liveStage" style="display:none">
+      <h2>Call is live</h2>
+      <p class="sub" id="liveSub">The user is now connected to your video/sound.</p>
+      <div class="call-info" id="liveInfo"></div>
+      <button class="btn danger" id="liveEndBtn" type="button">End call</button>
+    </div>
+  </div>
+</div>
 
 <script type="module">
-/* =========================================================
-   ⚠️ ADMIN PASSWORD
-   ---------------------------------------------------------
-   This is a client-side gate only — it is NOT real security.
-   For production, use Firebase Authentication with an admin
-   custom claim. Change the password below as you like.
-   ========================================================= */
 const ADMIN_PASSWORD = 'admin123';
 const LS_ADMIN = 'admin_session';
 
-/* =========================================================
-   FIREBASE
-   ========================================================= */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, doc, addDoc, updateDoc, deleteDoc, getDoc,
-  collection, query, orderBy, onSnapshot, serverTimestamp, getDocs
+  collection, query, where, orderBy, onSnapshot, serverTimestamp, getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
@@ -467,6 +548,18 @@ const db  = getFirestore(app);
 try { getAnalytics(app); } catch (e) {}
 
 const $ = id => document.getElementById(id);
+
+/* =========================================================
+   OFFLINE DETECTION
+   ========================================================= */
+const offlineBanner = $('offlineBanner');
+function updateOfflineBanner(){
+  if (navigator.onLine) offlineBanner.classList.remove('show');
+  else offlineBanner.classList.add('show');
+}
+window.addEventListener('online', updateOfflineBanner);
+window.addEventListener('offline', updateOfflineBanner);
+updateOfflineBanner();
 
 /* =========================================================
    HELPERS
@@ -500,18 +593,9 @@ function avatarFallback(name){
    ADMIN AUTH
    ========================================================= */
 const loginOverlay = $('loginOverlay');
-
-function isAdminLoggedIn(){
-  return localStorage.getItem(LS_ADMIN) === '1';
-}
-
-function showLogin(){
-  loginOverlay.classList.add('show');
-}
-
-function hideLogin(){
-  loginOverlay.classList.remove('show');
-}
+function isAdminLoggedIn(){ return localStorage.getItem(LS_ADMIN) === '1'; }
+function showLogin(){ loginOverlay.classList.add('show'); }
+function hideLogin(){ loginOverlay.classList.remove('show'); }
 
 $('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -536,17 +620,12 @@ $('btnAdminLogout').addEventListener('click', () => {
 function showPanel(panelId){
   document.querySelectorAll('.panel').forEach(p =>
     p.classList.toggle('active', p.id === panelId));
-
   document.querySelectorAll('.nav-item[data-panel]').forEach(b =>
     b.classList.toggle('active', b.dataset.panel === panelId));
 }
-
 document.querySelectorAll('.nav-item[data-panel]').forEach(btn =>
   btn.addEventListener('click', () => showPanel(btn.dataset.panel)));
 
-/* =========================================================
-   SUBVIEWS (inside Users panel)
-   ========================================================= */
 function showUsersSubView(view){
   $('usersListView').classList.toggle('active', view === 'list');
   $('userChatsView').classList.toggle('active', view === 'chats');
@@ -554,14 +633,13 @@ function showUsersSubView(view){
 }
 
 /* =========================================================
-   PARTNERS  (add / delete / list)
+   PARTNERS
    ========================================================= */
 let partners = [];
 let unsubPartners = null;
 
 function listenPartners(){
   if (unsubPartners) unsubPartners();
-
   unsubPartners = onSnapshot(
     query(collection(db, 'partners'), orderBy('createdAt', 'desc')),
     (snap) => {
@@ -569,11 +647,7 @@ function listenPartners(){
       snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
       renderPartners();
     },
-    (err) => {
-      console.error(err);
-      partners = [];
-      renderPartners();
-    }
+    (err) => { console.error(err); partners = []; renderPartners(); }
   );
 }
 
@@ -604,20 +678,16 @@ function renderPartners(){
 
     const body = document.createElement('div');
     body.className = 'body';
-
     const title = document.createElement('div');
     title.className = 'title';
     title.textContent = p.name || 'Unknown';
-
     const sub = document.createElement('div');
     sub.className = 'sub';
     sub.textContent = p.subtitle || 'No location';
-
     body.append(title, sub);
 
     const actions = document.createElement('div');
     actions.className = 'actions';
-
     const del = document.createElement('button');
     del.className = 'icon-act danger';
     del.type = 'button';
@@ -625,13 +695,9 @@ function renderPartners(){
     del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
     del.addEventListener('click', async () => {
       if (!confirm('Delete partner "' + (p.name || '') + '"?\nThis will remove them from the Partners page.')) return;
-      try {
-        await deleteDoc(doc(db, 'partners', p.id));
-      } catch (err){
-        alert('Delete failed: ' + err.message);
-      }
+      try { await deleteDoc(doc(db, 'partners', p.id)); }
+      catch (err){ alert('Delete failed: ' + err.message); }
     });
-
     actions.appendChild(del);
     item.append(img, body, actions);
     list.appendChild(item);
@@ -651,7 +717,6 @@ $('addPartnerForm').addEventListener('submit', async (e) => {
   const btn = e.target.querySelector('button[type="submit"]');
   btn.disabled = true;
   btn.textContent = 'Adding…';
-
   try {
     await addDoc(collection(db, 'partners'), {
       name, subtitle, imageUrl,
@@ -667,14 +732,14 @@ $('addPartnerForm').addEventListener('submit', async (e) => {
 });
 
 /* =========================================================
-   USERS  (list)
+   USERS
    ========================================================= */
 let users = [];
 let unsubUsers = null;
+let activeCallsByUser = {}; // uid -> count of active calls
 
 function listenUsers(){
   if (unsubUsers) unsubUsers();
-
   unsubUsers = onSnapshot(
     query(collection(db, 'users'), orderBy('createdAt', 'desc')),
     (snap) => {
@@ -682,11 +747,7 @@ function listenUsers(){
       snap.forEach(d => users.push({ uid: d.id, ...d.data() }));
       renderUsers();
     },
-    (err) => {
-      console.error(err);
-      users = [];
-      renderUsers();
-    }
+    (err) => { console.error(err); users = []; renderUsers(); }
   );
 }
 
@@ -723,18 +784,17 @@ function renderUsers(){
 
     const body = document.createElement('div');
     body.className = 'body';
-
     const title = document.createElement('div');
     title.className = 'title';
     title.textContent = u.name || 'Unnamed';
-
     const sub = document.createElement('div');
     sub.className = 'sub';
-
     const premium = u.premiumUntil && u.premiumUntil > Date.now();
-    sub.innerHTML = 'Age ' + (u.age || '?') +
-      (premium ? ' · <span class="pill premium">Premium</span>' : '');
-
+    const calling = activeCallsByUser[u.uid] > 0;
+    sub.innerHTML =
+      'Age ' + (u.age || '?') +
+      (premium ? ' · <span class="pill premium">Premium</span>' : '') +
+      (calling ? ' · <span class="pill pending">Calling</span>' : '');
     body.append(title, sub);
 
     const actions = document.createElement('div');
@@ -762,20 +822,14 @@ function openUserChats(user){
   $('ucSubtitle').textContent = 'Age ' + (user.age || '?') + ' · Tap a chat to reply';
 
   showUsersSubView('chats');
-  $('userChatsList').innerHTML =
-    '<div class="empty"><strong>Loading chats…</strong></div>';
+  $('userChatsList').innerHTML = '<div class="empty"><strong>Loading chats…</strong></div>';
 
   if (unsubUserChats) unsubUserChats();
-
   unsubUserChats = onSnapshot(
-    query(
-      collection(db, 'users', user.uid, 'chats'),
-      orderBy('updatedAt', 'desc')
-    ),
+    query(collection(db, 'users', user.uid, 'chats'), orderBy('updatedAt', 'desc')),
     (snap) => {
       const list = $('userChatsList');
       list.innerHTML = '';
-
       if (snap.empty){
         list.innerHTML =
           '<div class="empty">' +
@@ -785,7 +839,6 @@ function openUserChats(user){
           '</div>';
         return;
       }
-
       snap.forEach(d => {
         const c = d.data();
         list.appendChild(adminChatRow(d.id, c, user));
@@ -812,15 +865,12 @@ function adminChatRow(partnerId, c, user){
 
   const body = document.createElement('div');
   body.className = 'body';
-
   const title = document.createElement('div');
   title.className = 'title';
   title.textContent = c.partnerName || 'Partner';
-
   const sub = document.createElement('div');
   sub.className = 'sub';
   sub.textContent = c.lastMessage || 'No messages yet';
-
   body.append(title, sub);
 
   const time = document.createElement('div');
@@ -842,12 +892,16 @@ $('backToUsers').addEventListener('click', () => {
 });
 
 /* =========================================================
-   ADMIN CHAT  (reply as partner)
+   ADMIN CHAT + PRESENCE + CALL PICKUP
    ========================================================= */
-let currentAdminChat = null; // { user, partnerId, partnerName, partnerImage }
+let currentAdminChat = null;
 let unsubAdminChat = null;
+let unsubAdminCall = null;
+let unsubAdminPresence = null;
+let adminPresenceInterval = null;
 let renderedAdminIds = new Set();
 let firstAdminSnapshot = true;
+let currentAdminCall = null;
 
 function openAdminChat(user, partnerId, partnerName, partnerImage){
   currentAdminChat = { user, partnerId, partnerName, partnerImage };
@@ -865,8 +919,8 @@ function openAdminChat(user, partnerId, partnerName, partnerImage){
 
   showUsersSubView('chat');
 
+  // messages
   if (unsubAdminChat) unsubAdminChat();
-
   unsubAdminChat = onSnapshot(
     query(
       collection(db, 'users', user.uid, 'chats', partnerId, 'messages'),
@@ -876,17 +930,14 @@ function openAdminChat(user, partnerId, partnerName, partnerImage){
       const list = $('adminMsgList');
       const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 160;
       let addedAny = false;
-
       snap.docChanges().forEach(ch => {
         if (ch.type !== 'added') return;
         if (renderedAdminIds.has(ch.doc.id)) return;
         renderedAdminIds.add(ch.doc.id);
-
         const m = ch.doc.data();
         list.appendChild(buildAdminMessage(m));
         addedAny = true;
       });
-
       if (addedAny && (firstAdminSnapshot || nearBottom)){
         requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
       }
@@ -894,16 +945,166 @@ function openAdminChat(user, partnerId, partnerName, partnerImage){
     },
     (err) => console.error(err)
   );
+
+  // presence — update adminLastSeen every 10s
+  startAdminPresence(user.uid, partnerId);
+
+  // active call for this chat
+  listenAdminCallForChat(user.uid, partnerId);
 }
 
-function buildAdminMessage(m){
-  // In admin view: partner's messages (from: 'partner') are "mine" (right/blue)
-  // User's messages (from: 'user') are "theirs" (left/dark)
-  const isMine = m.from === 'partner';
+function startAdminPresence(userUid, partnerId){
+  stopAdminPresence();
+  const update = () => {
+    updateDoc(doc(db, 'users', userUid, 'chats', partnerId), {
+      adminLastSeen: serverTimestamp()
+    }).catch(() => {});
+  };
+  update();
+  adminPresenceInterval = setInterval(update, 10000);
+}
 
+function stopAdminPresence(){
+  if (adminPresenceInterval){
+    clearInterval(adminPresenceInterval);
+    adminPresenceInterval = null;
+  }
+}
+
+function listenAdminCallForChat(userUid, partnerId){
+  if (unsubAdminCall) unsubAdminCall();
+  currentAdminCall = null;
+  updateAdminCallUI();
+
+  unsubAdminCall = onSnapshot(
+    query(collection(db, 'callRequests'), where('uid', '==', userUid)),
+    (snap) => {
+      let active = null;
+      let latestTime = 0;
+      snap.forEach(d => {
+        const data = d.data();
+        if (data.partnerId !== partnerId) return;
+        if (data.status !== 'pending' && data.status !== 'live') return;
+        const t = data.createdAt && data.createdAt.toDate ? data.createdAt.toDate().getTime() : 0;
+        if (t > latestTime){
+          latestTime = t;
+          active = { id: d.id, ...data };
+        }
+      });
+      currentAdminCall = active;
+      updateAdminCallUI();
+    },
+    (err) => console.error(err)
+  );
+}
+
+function updateAdminCallUI(){
+  const banner = $('adminCallBanner');
+  if (currentAdminCall && currentAdminCall.status === 'pending'){
+    banner.classList.add('show');
+    $('bannerTitle').textContent = '📞 Incoming ' + (currentAdminCall.type === 'audio' ? 'audio' : 'video') + ' call…';
+    $('bannerSub').textContent = 'Tap "Pick up" to answer';
+  } else if (currentAdminCall && currentAdminCall.status === 'live'){
+    banner.classList.add('show');
+    $('bannerTitle').textContent = '📞 Call is live';
+    $('bannerSub').textContent = 'Tap "Pick up" to manage';
+  } else {
+    banner.classList.remove('show');
+  }
+}
+
+$('bannerPickupBtn').addEventListener('click', openPickupOverlay);
+$('acCallBtn').addEventListener('click', openPickupOverlay);
+
+function openPickupOverlay(){
+  if (!currentAdminChat) return;
+  if (!currentAdminCall){
+    alert('No active call for this chat. The user must start a call first.');
+    return;
+  }
+
+  const { user, partnerName } = currentAdminChat;
+  const c = currentAdminCall;
+
+  $('pickupInfo').innerHTML =
+    '<div><strong>From:</strong> ' + escapeHtml(user.name || 'User') + '</div>' +
+    '<div><strong>To:</strong> ' + escapeHtml(partnerName || 'Partner') + '</div>' +
+    '<div><strong>Type:</strong> ' + (c.type === 'audio' ? '🎤 Audio' : '📹 Video') + '</div>' +
+    '<div><strong>Status:</strong> ' + (c.status || 'pending') + '</div>';
+
+  if (c.status === 'live'){
+    $('pickupStage').style.display = 'none';
+    $('liveStage').style.display = 'block';
+    $('liveInfo').innerHTML =
+      '<div><strong>Video:</strong> ' + (c.videoUrl ? '✅ set' : '—') + '</div>' +
+      '<div><strong>Sound:</strong> ' + (c.soundUrl ? '✅ set' : '—') + '</div>';
+  } else {
+    $('pickupStage').style.display = 'block';
+    $('liveStage').style.display = 'none';
+    $('pickupVideo').value = c.videoUrl || '';
+    $('pickupSound').value = c.soundUrl || '';
+  }
+
+  $('callPickupOverlay').classList.add('show');
+}
+
+$('pickupCancel').addEventListener('click', () => {
+  $('callPickupOverlay').classList.remove('show');
+});
+
+$('pickupBtn').addEventListener('click', async () => {
+  if (!currentAdminCall) return;
+  const videoUrl = $('pickupVideo').value.trim();
+  const soundUrl = $('pickupSound').value.trim();
+
+  if (!videoUrl && !soundUrl){
+    return alert('Please add at least a video URL or a sound URL.');
+  }
+  if (videoUrl){
+    try { new URL(videoUrl); } catch { return alert('Video URL is not valid.'); }
+  }
+  if (soundUrl){
+    try { new URL(soundUrl); } catch { return alert('Sound URL is not valid.'); }
+  }
+
+  const btn = $('pickupBtn');
+  btn.disabled = true;
+  btn.textContent = 'Starting…';
+
+  try {
+    await updateDoc(doc(db, 'callRequests', currentAdminCall.id), {
+      status: 'live',
+      videoUrl: videoUrl,
+      soundUrl: soundUrl
+    });
+
+    $('pickupStage').style.display = 'none';
+    $('liveStage').style.display = 'block';
+    $('liveInfo').innerHTML =
+      '<div><strong>Video:</strong> ' + (videoUrl ? '✅ set' : '—') + '</div>' +
+      '<div><strong>Sound:</strong> ' + (soundUrl ? '✅ set' : '—') + '</div>';
+  } catch (err){
+    alert('Failed to start call: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Pick up call';
+  }
+});
+
+$('liveEndBtn').addEventListener('click', async () => {
+  if (!currentAdminCall) return;
+  try {
+    await updateDoc(doc(db, 'callRequests', currentAdminCall.id), { status: 'ended' });
+    $('callPickupOverlay').classList.remove('show');
+  } catch (err){
+    alert('Failed: ' + err.message);
+  }
+});
+
+function buildAdminMessage(m){
+  const isMine = m.from === 'partner';
   const wrap = document.createElement('div');
   wrap.className = 'msg ' + (isMine ? 'me' : 'them');
-
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
 
@@ -950,20 +1151,14 @@ $('adminComposer').addEventListener('submit', async (e) => {
   e.preventDefault();
   const text = $('adminInput').value.trim();
   if (!text || !currentAdminChat) return;
-
   $('adminInput').value = '';
   $('adminSendBtn').disabled = true;
-
-  try {
-    await sendAdminReply(text);
-  } catch (err){
-    alert('Reply failed: ' + err.message);
-  }
+  try { await sendAdminReply(text); }
+  catch (err){ alert('Reply failed: ' + err.message); }
 });
 
 async function sendAdminReply(text){
   const { user, partnerId } = currentAdminChat;
-
   await addDoc(
     collection(db, 'users', user.uid, 'chats', partnerId, 'messages'),
     {
@@ -974,7 +1169,6 @@ async function sendAdminReply(text){
       createdAt: serverTimestamp()
     }
   );
-
   await updateDoc(
     doc(db, 'users', user.uid, 'chats', partnerId),
     { lastMessage: text, updatedAt: serverTimestamp() }
@@ -983,19 +1177,22 @@ async function sendAdminReply(text){
 
 $('backToChats').addEventListener('click', () => {
   if (unsubAdminChat) { unsubAdminChat(); unsubAdminChat = null; }
+  if (unsubAdminCall) { unsubAdminCall(); unsubAdminCall = null; }
+  stopAdminPresence();
   currentAdminChat = null;
+  currentAdminCall = null;
+  $('callPickupOverlay').classList.remove('show');
   showUsersSubView('chats');
 });
 
 /* =========================================================
-   CALL REQUESTS
+   CALL REQUESTS (Calls tab)
    ========================================================= */
 let calls = [];
 let unsubCalls = null;
 
 function listenCalls(){
   if (unsubCalls) unsubCalls();
-
   unsubCalls = onSnapshot(
     query(collection(db, 'callRequests'), orderBy('createdAt', 'desc')),
     (snap) => {
@@ -1003,14 +1200,37 @@ function listenCalls(){
       snap.forEach(d => calls.push({ id: d.id, ...d.data() }));
       renderCalls();
       updateCallsBadge();
+      updateActiveCallsByUser();
     },
     (err) => {
       console.error(err);
       calls = [];
       renderCalls();
       updateCallsBadge();
+      updateActiveCallsByUser();
     }
   );
+}
+
+function updateActiveCallsByUser(){
+  const map = {};
+  calls.forEach(c => {
+    if (c.status === 'pending' || c.status === 'live'){
+      map[c.uid] = (map[c.uid] || 0) + 1;
+    }
+  });
+  activeCallsByUser = map;
+
+  // badge on Users tab
+  const usersWithCalls = Object.keys(map).length;
+  const ub = $('usersBadge');
+  if (usersWithCalls > 0){
+    ub.textContent = usersWithCalls;
+    ub.style.display = 'flex';
+  } else {
+    ub.style.display = 'none';
+  }
+  renderUsers();
 }
 
 function renderCalls(){
@@ -1034,46 +1254,21 @@ function renderCalls(){
 
     const body = document.createElement('div');
     body.className = 'body';
-
     const title = document.createElement('div');
     title.className = 'title';
     title.textContent = (c.userName || 'User') + ' → ' + (c.partnerName || 'Partner');
-
     const sub = document.createElement('div');
     sub.className = 'sub';
     const typeLabel = c.type === 'audio' ? '🎤 Audio' : '📹 Video';
     sub.innerHTML = typeLabel + ' · ' + formatDate(c.createdAt) +
       ' · <span class="pill ' + (c.status || 'pending') + '">' + (c.status || 'pending') + '</span>';
-
     body.append(title, sub);
     item.appendChild(body);
 
     const actions = document.createElement('div');
     actions.className = 'actions';
 
-    if (c.status === 'pending'){
-      const goLive = document.createElement('button');
-      goLive.className = 'icon-act';
-      goLive.type = 'button';
-      goLive.title = 'Go live with a video URL';
-      goLive.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>';
-      goLive.addEventListener('click', async () => {
-        const url = prompt('Paste a video URL for this call (Cloudinary, etc.):', '');
-        if (!url) return;
-        try { new URL(url); } catch { return alert('Not a valid URL.'); }
-        try {
-          await updateDoc(doc(db, 'callRequests', c.id), {
-            status: 'live',
-            videoUrl: url
-          });
-        } catch (err){
-          alert('Failed: ' + err.message);
-        }
-      });
-      actions.appendChild(goLive);
-    }
-
-    if (c.status !== 'ended'){
+    if (c.status === 'pending' || c.status === 'live'){
       const end = document.createElement('button');
       end.className = 'icon-act danger';
       end.type = 'button';
@@ -1082,9 +1277,7 @@ function renderCalls(){
       end.addEventListener('click', async () => {
         try {
           await updateDoc(doc(db, 'callRequests', c.id), { status: 'ended' });
-        } catch (err){
-          alert('Failed: ' + err.message);
-        }
+        } catch (err){ alert('Failed: ' + err.message); }
       });
       actions.appendChild(end);
     }
@@ -1113,7 +1306,6 @@ let unsubPayments = null;
 
 function listenPayments(){
   if (unsubPayments) unsubPayments();
-
   unsubPayments = onSnapshot(
     query(collection(db, 'payments'), orderBy('createdAt', 'desc')),
     (snap) => {
@@ -1152,17 +1344,14 @@ function renderPayments(){
 
     const body = document.createElement('div');
     body.className = 'body';
-
     const title = document.createElement('div');
     title.className = 'title';
     title.textContent = p.userName || 'User';
-
     const sub = document.createElement('div');
     sub.className = 'sub';
     sub.innerHTML = (p.plan || '3 months') + ' · ₦' + (p.amount || 30) +
       ' · ' + formatDate(p.createdAt) +
       ' · <span class="pill ' + (p.status || 'pending') + '">' + (p.status || 'pending') + '</span>';
-
     body.append(title, sub);
     item.appendChild(body);
 
@@ -1181,15 +1370,9 @@ function renderPayments(){
         if (!confirm('Approve payment and grant 3 months of premium to ' + (p.userName || 'this user') + '?')) return;
         try {
           const threeMonths = 90 * 24 * 60 * 60 * 1000;
-          await updateDoc(doc(db, 'users', p.uid), {
-            premiumUntil: Date.now() + threeMonths
-          });
-          await updateDoc(doc(db, 'payments', p.id), {
-            status: 'approved'
-          });
-        } catch (err){
-          alert('Failed: ' + err.message);
-        }
+          await updateDoc(doc(db, 'users', p.uid), { premiumUntil: Date.now() + threeMonths });
+          await updateDoc(doc(db, 'payments', p.id), { status: 'approved' });
+        } catch (err){ alert('Failed: ' + err.message); }
       });
       actions.appendChild(approve);
     }
@@ -1214,11 +1397,9 @@ function updatePaymentsBadge(){
    BOOT
    ========================================================= */
 let booted = false;
-
 function boot(){
   if (booted) return;
   booted = true;
-
   listenPartners();
   listenUsers();
   listenCalls();
