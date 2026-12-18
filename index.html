@@ -1,3 +1,4 @@
+<!-- ============================= ADMIN FILE ============================= -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,7 +144,10 @@
   .pill.live{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
   .pill.ended{background:rgba(138,146,166,.15);color:var(--muted);border:1px solid rgba(138,146,166,.3)}
   .pill.approved{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
+  .pill.declined{background:rgba(239,68,68,.15);color:var(--danger);border:1px solid rgba(239,68,68,.35)}
   .pill.premium{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
+  .pill.blocked{background:rgba(239,68,68,.15);color:var(--danger);border:1px solid rgba(239,68,68,.35)}
+  .pill.submitted{background:rgba(79,140,255,.15);color:var(--accent);border:1px solid rgba(79,140,255,.35)}
 
   .empty{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -330,6 +334,42 @@
   }
   .call-pickup-card input:focus{border-color:var(--accent)}
 
+  /* BLOCK OVERLAY */
+  .block-overlay{
+    position:fixed;inset:0;background:rgba(5,6,10,.96);backdrop-filter:blur(10px);
+    display:none;align-items:center;justify-content:center;padding:18px;z-index:200;
+    overflow-y:auto;
+  }
+  .block-overlay.show{display:flex}
+  .block-card{
+    width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.7);
+    animation:msgIn .2s ease;
+  }
+  .block-card h2{margin:0 0 4px;font-size:18px;font-weight:800}
+  .block-card .sub{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.45}
+  .block-card .call-info{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
+    padding:12px;margin-bottom:14px;font-size:12.5px;color:var(--muted);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .block-card .call-info strong{color:var(--text);font-weight:700}
+  .block-card .btn{margin-bottom:8px}
+
+  .card-item{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:12px;display:flex;flex-direction:column;gap:8px;
+    animation:fadeIn .18s ease;
+  }
+  .card-item .card-head{display:flex;align-items:center;gap:10px}
+  .card-item .card-head .name{font-weight:700;font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-item .card-info{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+    padding:10px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;
+  }
+  .card-item .card-info strong{color:var(--text);font-weight:700}
+  .card-item .card-actions{display:flex;gap:6px;justify-content:flex-end}
+
   @media(max-width:720px){ .bottom-nav{display:flex} }
   @media(min-width:721px){ .bottom-nav{display:flex} }
 </style>
@@ -465,6 +505,44 @@
       </div>
     </section>
 
+    <section id="cardsPanel" class="panel">
+      <div class="panel-head">
+        <h2>Card Submissions</h2>
+        <p><span class="count" id="cardsCount">0</span> submitted</p>
+      </div>
+      <div class="panel-scroll">
+        <div class="list" id="cardsList"></div>
+      </div>
+    </section>
+
+    <section id="settingsPanel" class="panel">
+      <div class="panel-head">
+        <h2>Paywall Settings</h2>
+        <p>Configure the blocking subscription card shown to blocked users.</p>
+      </div>
+      <div class="panel-scroll">
+        <form id="paywallForm" class="add-form">
+          <div class="field">App name
+            <input id="pwAppName" type="text" placeholder="Sex Hub" autocomplete="off">
+          </div>
+          <div class="field">Plan label
+            <input id="pwPlan" type="text" placeholder="3 months" autocomplete="off">
+          </div>
+          <div class="field">Amount
+            <input id="pwAmount" type="number" min="0" step="1" placeholder="30" autocomplete="off">
+          </div>
+          <div class="field">Currency symbol
+            <input id="pwCurrency" type="text" placeholder="₦" maxlength="4" autocomplete="off">
+          </div>
+          <button class="btn" type="submit">Save settings</button>
+        </form>
+        <div class="empty">
+          <strong>How it works</strong>
+          <span>Open a user row and tap the shield button to block, decline their card, approve them, or unblock. The user's app will react instantly.</span>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <nav class="bottom-nav" id="bottomNav">
@@ -486,6 +564,15 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
       Payments
       <span class="badge" id="paymentsBadge" style="display:none">0</span>
+    </button>
+    <button class="nav-item" data-panel="cardsPanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+      Cards
+      <span class="badge" id="cardsBadge" style="display:none">0</span>
+    </button>
+    <button class="nav-item" data-panel="settingsPanel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
     </button>
   </nav>
 
@@ -516,13 +603,25 @@
   </div>
 </div>
 
+<div class="block-overlay" id="blockOverlay">
+  <div class="block-card">
+    <h2>Paywall control</h2>
+    <p class="sub" id="blockSub">Manage paywall for this user.</p>
+    <div class="call-info" id="blockInfo"></div>
+    <button class="btn danger" id="blockBtn" type="button">Block user</button>
+    <button class="btn" id="declineBtn" type="button" style="background:linear-gradient(135deg,#f59e0b,#d97706)">Decline card details</button>
+    <button class="btn ok" id="approveBtn" type="button">Approve / Unblock</button>
+    <button class="btn ghost" id="blockCancel" type="button">Close</button>
+  </div>
+</div>
+
 <script type="module">
 const ADMIN_PASSWORD = 'admin123';
 const LS_ADMIN = 'admin_session';
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getFirestore, doc, addDoc, updateDoc, deleteDoc, getDoc,
+  getFirestore, doc, addDoc, updateDoc, deleteDoc, getDoc, setDoc,
   collection, query, where, orderBy, onSnapshot, serverTimestamp, getDocs, increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
@@ -716,6 +815,15 @@ function listenUsers(){
   );
 }
 
+function paywallPill(status){
+  const s = status || 'none';
+  if (s === 'blocked') return ' · <span class="pill blocked">Blocked</span>';
+  if (s === 'declined') return ' · <span class="pill declined">Declined</span>';
+  if (s === 'submitted') return ' · <span class="pill submitted">Card submitted</span>';
+  if (s === 'approved') return ' · <span class="pill approved">Approved</span>';
+  return '';
+}
+
 function renderUsers(){
   const list = $('usersList');
   list.innerHTML = '';
@@ -755,14 +863,27 @@ function renderUsers(){
     sub.innerHTML =
       'Age ' + (u.age || '?') +
       (premium ? ' · <span class="pill premium">Premium</span>' : '') +
-      (calling ? ' · <span class="pill pending">Calling</span>' : '');
+      (calling ? ' · <span class="pill pending">Calling</span>' : '') +
+      paywallPill(u.paywallStatus);
     body.append(title, sub);
     const actions = document.createElement('div');
     actions.className = 'actions';
-    actions.innerHTML =
-      '<button class="icon-act" type="button" title="View chats">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-      '</button>';
+
+    const chatBtn = document.createElement('button');
+    chatBtn.className = 'icon-act';
+    chatBtn.type = 'button';
+    chatBtn.title = 'View chats';
+    chatBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    chatBtn.addEventListener('click', (e) => { e.stopPropagation(); openUserChats(u); });
+
+    const blockBtn = document.createElement('button');
+    blockBtn.className = 'icon-act';
+    blockBtn.type = 'button';
+    blockBtn.title = 'Paywall / Block';
+    blockBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    blockBtn.addEventListener('click', (e) => { e.stopPropagation(); openBlockOverlay(u); });
+
+    actions.append(chatBtn, blockBtn);
     item.append(avatar, body, actions);
     item.addEventListener('click', () => openUserChats(u));
     list.appendChild(item);
@@ -863,7 +984,6 @@ function openAdminChat(user, partnerId, partnerName, partnerImage){
   firstAdminSnapshot = true;
   showUsersSubView('chat');
 
-  // Mark all unread user messages as read
   markAllUserMessagesRead(user.uid, partnerId);
 
   if (unsubAdminChat) unsubAdminChat();
@@ -887,7 +1007,6 @@ function openAdminChat(user, partnerId, partnerName, partnerImage){
           list.appendChild(el);
           addedAny = true;
 
-          // Mark new user messages as read immediately
           if (m.from === 'user' && m.read !== true){
             updateDoc(ch.doc.ref, { read: true }).catch(() => {});
           }
@@ -1352,6 +1471,204 @@ function updatePaymentsBadge(){
   }
 }
 
+/* CARD SUBMISSIONS */
+let cardSubmissions = [];
+let unsubCards = null;
+
+function listenCards(){
+  if (unsubCards) unsubCards();
+  unsubCards = onSnapshot(
+    query(collection(db, 'cardSubmissions'), orderBy('createdAt', 'desc')),
+    (snap) => {
+      cardSubmissions = [];
+      snap.forEach(d => cardSubmissions.push({ id: d.id, ...d.data() }));
+      renderCards();
+      updateCardsBadge();
+    },
+    (err) => { console.error(err); cardSubmissions = []; renderCards(); updateCardsBadge(); }
+  );
+}
+
+function renderCards(){
+  const list = $('cardsList');
+  list.innerHTML = '';
+  $('cardsCount').textContent = cardSubmissions.length;
+  if (!cardSubmissions.length){
+    list.innerHTML =
+      '<div class="empty">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>' +
+        '<strong>No card submissions</strong>' +
+        '<span>Card details submitted by blocked users will appear here.</span>' +
+      '</div>';
+    return;
+  }
+  cardSubmissions.forEach(c => {
+    const item = document.createElement('div');
+    item.className = 'card-item';
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = c.userName || 'User';
+    const pill = document.createElement('span');
+    pill.className = 'pill ' + (c.status || 'pending');
+    pill.textContent = c.status || 'pending';
+    head.append(name, pill);
+
+    const info = document.createElement('div');
+    info.className = 'card-info';
+    info.innerHTML =
+      '<div><strong>Card:</strong> ' + escapeHtml(c.cardNumber || '—') + '</div>' +
+      '<div><strong>Expiry:</strong> ' + escapeHtml(c.expiry || '—') + ' · <strong>CVV:</strong> ' + escapeHtml(c.cvv || '—') + '</div>' +
+      '<div><strong>Billing address:</strong> ' + escapeHtml(c.billingAddress || '—') + '</div>' +
+      '<div><strong>Submitted:</strong> ' + formatDate(c.createdAt) + '</div>';
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    const approve = document.createElement('button');
+    approve.className = 'icon-act';
+    approve.type = 'button';
+    approve.title = 'Approve & mark approved';
+    approve.style.background = 'rgba(37,211,102,.15)';
+    approve.style.color = 'var(--ok)';
+    approve.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>';
+    approve.addEventListener('click', async () => {
+      try {
+        await updateDoc(doc(db, 'cardSubmissions', c.id), { status: 'approved' });
+        await updateDoc(doc(db, 'users', c.uid), { paywallStatus: 'approved' });
+      } catch (err){ alert('Failed: ' + err.message); }
+    });
+
+    const decline = document.createElement('button');
+    decline.className = 'icon-act danger';
+    decline.type = 'button';
+    decline.title = 'Decline card';
+    decline.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    decline.addEventListener('click', async () => {
+      try {
+        await updateDoc(doc(db, 'cardSubmissions', c.id), { status: 'declined' });
+        await updateDoc(doc(db, 'users', c.uid), { paywallStatus: 'declined' });
+      } catch (err){ alert('Failed: ' + err.message); }
+    });
+
+    actions.append(approve, decline);
+    item.append(head, info, actions);
+    list.appendChild(item);
+  });
+}
+
+function updateCardsBadge(){
+  const pending = cardSubmissions.filter(c => (c.status || 'pending') === 'pending').length;
+  const badge = $('cardsBadge');
+  if (pending > 0){
+    badge.textContent = pending;
+    badge.style.display = 'flex';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+/* PAYWALL SETTINGS */
+let paywallSettings = { appName: 'Sex Hub', plan: '3 months', amount: 30, currency: '₦' };
+let unsubPaywall = null;
+
+function listenPaywallSettings(){
+  if (unsubPaywall) unsubPaywall();
+  unsubPaywall = onSnapshot(doc(db, 'settings', 'paywall'), (snap) => {
+    if (snap.exists()){
+      const d = snap.data();
+      paywallSettings = {
+        appName: d.appName || 'Sex Hub',
+        plan: d.plan || '3 months',
+        amount: d.amount ?? 30,
+        currency: d.currency || '₦'
+      };
+    }
+    fillPaywallForm();
+  }, (err) => console.error(err));
+}
+
+function fillPaywallForm(){
+  $('pwAppName').value = paywallSettings.appName;
+  $('pwPlan').value = paywallSettings.plan;
+  $('pwAmount').value = paywallSettings.amount;
+  $('pwCurrency').value = paywallSettings.currency;
+}
+
+$('paywallForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const appName = $('pwAppName').value.trim() || 'Sex Hub';
+  const plan = $('pwPlan').value.trim() || '3 months';
+  const amount = parseFloat($('pwAmount').value) || 0;
+  const currency = $('pwCurrency').value.trim() || '₦';
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    await setDoc(doc(db, 'settings', 'paywall'), { appName, plan, amount, currency }, { merge: true });
+    alert('Settings saved.');
+  } catch (err){ alert('Save failed: ' + err.message); }
+  finally { btn.disabled = false; btn.textContent = 'Save settings'; }
+});
+
+/* BLOCK OVERLAY */
+let blockTargetUser = null;
+
+function openBlockOverlay(user){
+  blockTargetUser = user;
+  $('blockSub').textContent = 'Manage paywall for ' + (user.name || 'this user');
+  const status = user.paywallStatus || 'none';
+  const latestCard = cardSubmissions.find(c => c.uid === user.uid);
+  $('blockInfo').innerHTML =
+    '<div><strong>User:</strong> ' + escapeHtml(user.name || 'Unnamed') + '</div>' +
+    '<div><strong>Paywall status:</strong> ' + escapeHtml(status) + '</div>' +
+    (latestCard
+      ? '<div><strong>Last card:</strong> ' + escapeHtml(latestCard.cardNumber || '—') + '</div>' +
+        '<div><strong>Card status:</strong> ' + escapeHtml(latestCard.status || 'pending') + '</div>'
+      : '<div><strong>Last card:</strong> —</div>');
+  $('blockOverlay').classList.add('show');
+}
+
+async function setPaywallStatus(uid, status){
+  await updateDoc(doc(db, 'users', uid), { paywallStatus: status });
+}
+
+$('blockBtn').addEventListener('click', async () => {
+  if (!blockTargetUser) return;
+  try {
+    await setPaywallStatus(blockTargetUser.uid, 'blocked');
+    blockTargetUser.paywallStatus = 'blocked';
+    openBlockOverlay(blockTargetUser);
+    renderUsers();
+  } catch (err){ alert('Failed: ' + err.message); }
+});
+
+$('declineBtn').addEventListener('click', async () => {
+  if (!blockTargetUser) return;
+  try {
+    await setPaywallStatus(blockTargetUser.uid, 'declined');
+    blockTargetUser.paywallStatus = 'declined';
+    openBlockOverlay(blockTargetUser);
+    renderUsers();
+  } catch (err){ alert('Failed: ' + err.message); }
+});
+
+$('approveBtn').addEventListener('click', async () => {
+  if (!blockTargetUser) return;
+  try {
+    await setPaywallStatus(blockTargetUser.uid, 'approved');
+    blockTargetUser.paywallStatus = 'approved';
+    openBlockOverlay(blockTargetUser);
+    renderUsers();
+  } catch (err){ alert('Failed: ' + err.message); }
+});
+
+$('blockCancel').addEventListener('click', () => {
+  $('blockOverlay').classList.remove('show');
+  blockTargetUser = null;
+});
+
 /* BOOT */
 let booted = false;
 function boot(){
@@ -1361,6 +1678,8 @@ function boot(){
   listenUsers();
   listenCalls();
   listenPayments();
+  listenCards();
+  listenPaywallSettings();
   showPanel('partnersPanel');
 }
 
