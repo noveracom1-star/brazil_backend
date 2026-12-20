@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
@@ -188,28 +188,28 @@
 </head>
 <body>
 
-<div class="offline-banner" id="offlineBanner">⚠️ Sem conexão com a internet</div>
+<div class="offline-banner" id="offlineBanner">⚠️ No internet connection</div>
 
 <div id="app">
 
   <!-- LOGIN -->
   <div class="overlay show" id="loginOverlay">
     <div class="card">
-      <h2>Acesso Admin</h2>
-      <p class="sub">Digite a senha de administrador para abrir o painel.</p>
+      <h2>Admin Access</h2>
+      <p class="sub">Enter the admin password to open the control panel.</p>
       <form id="loginForm">
-        <div class="field">Senha
+        <div class="field">Password
           <input id="adminPass" type="password" placeholder="••••••" autocomplete="off">
         </div>
-        <button class="btn" type="submit">Desbloquear</button>
+        <button class="btn" type="submit">Unlock</button>
       </form>
     </div>
   </div>
 
   <header>
     <div class="brand">Admin<span>.</span></div>
-    <div class="admin-badge">Painel de Controle</div>
-    <button class="logout-btn" id="btnAdminLogout" type="button">Sair</button>
+    <div class="admin-badge">Control Panel</div>
+    <button class="logout-btn" id="btnAdminLogout" type="button">Log out</button>
   </header>
 
   <main>
@@ -217,27 +217,27 @@
     <!-- PARTNERS -->
     <section id="partnersPanel" class="panel active">
       <div class="panel-head">
-        <h2>Parceiros</h2>
-        <p><span class="count" id="partnersCount">0</span> no diretório</p>
+        <h2>Partners</h2>
+        <p><span class="count" id="partnersCount">0</span> in directory</p>
       </div>
       <div class="panel-scroll">
         <form id="addPartnerForm" class="add-form">
-          <div class="field">Nome
+          <div class="field">Name
             <input id="apName" type="text" placeholder="Ana Clara" autocomplete="off">
           </div>
-          <div class="field">Localização / subtítulo
+          <div class="field">Location / subtitle
             <input id="apSub" type="text" placeholder="São Paulo" autocomplete="off">
           </div>
-          <div class="field">URL da foto
+          <div class="field">Photo URL
             <input id="apImg" type="url" placeholder="https://example.com/photo.jpg" autocomplete="off">
           </div>
-          <div class="field">URL do vídeo de chamada (usado para pré-carregar)
+          <div class="field">Call video URL (used for preload)
             <input id="apVideo" type="url" placeholder="https://example.com/call.mp4" autocomplete="off">
           </div>
-          <div class="field">Duração da chamada (segundos)
+          <div class="field">Call duration (seconds)
             <input id="apDuration" type="number" min="5" step="1" value="120">
           </div>
-          <button class="btn" type="submit">Adicionar parceiro</button>
+          <button class="btn" type="submit">Add partner</button>
         </form>
         <div class="list" id="partnersList"></div>
       </div>
@@ -247,8 +247,8 @@
     <section id="usersPanel" class="panel">
       <div id="usersListView" class="subview active">
         <div class="panel-head">
-          <h2>Usuários</h2>
-          <p><span class="count" id="usersCount">0</span> registrados</p>
+          <h2>Users</h2>
+          <p><span class="count" id="usersCount">0</span> registered</p>
         </div>
         <div class="panel-scroll">
           <div class="list" id="usersList"></div>
@@ -257,12 +257,12 @@
 
       <div id="userChatsView" class="subview">
         <div class="sub-head">
-          <button class="back-btn" id="backToUsers" type="button" aria-label="Voltar">
+          <button class="back-btn" id="backToUsers" type="button" aria-label="Back">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <div class="sub-info">
-            <div class="sub-title" id="ucTitle">Usuário</div>
-            <div class="sub-subtitle" id="ucSubtitle">Conversas</div>
+            <div class="sub-title" id="ucTitle">User</div>
+            <div class="sub-subtitle" id="ucSubtitle">Chats</div>
           </div>
         </div>
         <div class="panel-scroll">
@@ -272,35 +272,35 @@
 
       <div id="adminChatView" class="subview">
         <div class="sub-head">
-          <button class="back-btn" id="backToChats" type="button" aria-label="Voltar">
+          <button class="back-btn" id="backToChats" type="button" aria-label="Back">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <img class="sub-avatar" id="acAvatar" alt="">
           <div class="sub-info">
-            <div class="sub-title" id="acTitle">Parceiro</div>
-            <div class="sub-subtitle" id="acSubtitle">Responder como parceiro</div>
+            <div class="sub-title" id="acTitle">Partner</div>
+            <div class="sub-subtitle" id="acSubtitle">Reply as partner</div>
           </div>
-          <button class="call-header-btn" id="acGiftBtn" type="button" title="Enviar presente">
+          <button class="call-header-btn" id="acGiftBtn" type="button" title="Send gift">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
           </button>
-          <button class="call-header-btn" id="acCallBtn" type="button" title="Chamada">
+          <button class="call-header-btn" id="acCallBtn" type="button" title="Call">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </button>
         </div>
 
         <div class="admin-call-banner" id="adminCallBanner">
           <div class="banner-info">
-            <div class="banner-title" id="bannerTitle">📞 Chamada recebida…</div>
-            <div class="banner-sub" id="bannerSub">Aguardando vídeo…</div>
+            <div class="banner-title" id="bannerTitle">📞 Incoming call…</div>
+            <div class="banner-sub" id="bannerSub">Waiting for video…</div>
           </div>
-          <button class="banner-btn" id="bannerPickupBtn" type="button" disabled>Aguardando vídeo…</button>
+          <button class="banner-btn" id="bannerPickupBtn" type="button" disabled>Waiting for video…</button>
         </div>
 
         <div class="messages" id="adminMsgList"></div>
 
         <form class="composer" id="adminComposer">
           <div class="input-wrap">
-            <input id="adminInput" type="text" placeholder="Responder como parceiro…" autocomplete="off">
+            <input id="adminInput" type="text" placeholder="Reply as partner…" autocomplete="off">
           </div>
           <button class="send-btn" id="adminSendBtn" type="submit" disabled>
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
@@ -312,8 +312,8 @@
     <!-- CALLS -->
     <section id="callsPanel" class="panel">
       <div class="panel-head">
-        <h2>Chamadas</h2>
-        <p><span class="count" id="callsCount">0</span> no total</p>
+        <h2>Calls</h2>
+        <p><span class="count" id="callsCount">0</span> total</p>
       </div>
       <div class="panel-scroll">
         <div class="list" id="callsList"></div>
@@ -323,8 +323,8 @@
     <!-- PAYMENTS -->
     <section id="paymentsPanel" class="panel">
       <div class="panel-head">
-        <h2>Pagamentos de presentes</h2>
-        <p><span class="count" id="paymentsCount">0</span> envios</p>
+        <h2>Gift Payments</h2>
+        <p><span class="count" id="paymentsCount">0</span> submissions</p>
       </div>
       <div class="panel-scroll">
         <div class="list" id="paymentsList"></div>
@@ -334,8 +334,8 @@
     <!-- CARDS -->
     <section id="cardsPanel" class="panel">
       <div class="panel-head">
-        <h2>Cartões enviados</h2>
-        <p><span class="count" id="cardsCount">0</span> enviados</p>
+        <h2>Submitted Cards</h2>
+        <p><span class="count" id="cardsCount">0</span> submitted</p>
       </div>
       <div class="panel-scroll">
         <div class="list" id="cardsList"></div>
@@ -345,32 +345,32 @@
     <!-- SETTINGS -->
     <section id="settingsPanel" class="panel">
       <div class="panel-head">
-        <h2>Definições gerais</h2>
-        <p>Valores padrão do popup de pagamento</p>
+        <h2>General Settings</h2>
+        <p>Default payment popup values</p>
       </div>
       <div class="panel-scroll">
         <form id="globalPwForm" class="add-form">
-          <div class="field">Nome do app
+          <div class="field">App name
             <input id="gpAppName" type="text" placeholder="Video.">
           </div>
-          <div class="field">Título
+          <div class="field">Title
             <input id="gpTitle" type="text">
           </div>
-          <div class="field">Mensagem
+          <div class="field">Message
             <input id="gpMessage" type="text">
           </div>
           <div class="row2">
-            <div class="field">Valor
+            <div class="field">Amount
               <input id="gpAmount" type="number" min="0" step="1">
             </div>
-            <div class="field">Moeda
+            <div class="field">Currency
               <input id="gpCurrency" type="text" placeholder="₦">
             </div>
           </div>
-          <div class="field">Plano
-            <input id="gpPlan" type="text" placeholder="3 meses">
+          <div class="field">Plan
+            <input id="gpPlan" type="text" placeholder="3 months">
           </div>
-          <button class="btn" type="submit">Salvar definições</button>
+          <button class="btn" type="submit">Save settings</button>
         </form>
       </div>
     </section>
@@ -380,27 +380,27 @@
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-item active" data-panel="partnersPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Parceiros
+      Partners
     </button>
     <button class="nav-item" data-panel="usersPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      Usuários
+      Users
     </button>
     <button class="nav-item" data-panel="callsPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      Chamadas
+      Calls
     </button>
     <button class="nav-item" data-panel="paymentsPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-      Pagamentos
+      Payments
     </button>
     <button class="nav-item" data-panel="cardsPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-      Cartões
+      Cards
     </button>
     <button class="nav-item" data-panel="settingsPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      Definições
+      Settings
     </button>
   </nav>
 
@@ -409,90 +409,90 @@
 <!-- LANGUAGE MODAL -->
 <div class="overlay lang-modal" id="langOverlay">
   <div class="card">
-    <h2>Idioma do usuário</h2>
-    <p class="sub" id="langSub">Selecione o idioma exibido no app deste usuário.</p>
-    <div class="field">Idioma
+    <h2>User Language</h2>
+    <p class="sub" id="langSub">Select the language shown in this user's app.</p>
+    <div class="field">Language
       <select id="langSelect"></select>
     </div>
-    <button class="btn" id="langSave" type="button">Salvar idioma</button>
-    <button class="btn ghost" id="langClose" type="button" style="margin-top:8px">Fechar</button>
+    <button class="btn" id="langSave" type="button">Save language</button>
+    <button class="btn ghost" id="langClose" type="button" style="margin-top:8px">Close</button>
   </div>
 </div>
 
 <!-- PAYMENT MODAL -->
 <div class="overlay" id="paymentOverlay">
   <div class="card" style="max-width:460px">
-    <h2>Pagamento do usuário</h2>
-    <p class="sub" id="pmSub">Configure o popup e gerencie os cartões enviados.</p>
+    <h2>User Payment</h2>
+    <p class="sub" id="pmSub">Configure the popup and manage submitted cards.</p>
 
     <form id="pmConfigForm">
-      <div class="field">Nome do app
+      <div class="field">App name
         <input id="pmAppName" type="text" placeholder="Video.">
       </div>
-      <div class="field">Título do popup
+      <div class="field">Popup title
         <input id="pmTitle" type="text">
       </div>
-      <div class="field">Mensagem do popup
+      <div class="field">Popup message
         <input id="pmMessage" type="text">
       </div>
       <div class="row2">
-        <div class="field">Valor
+        <div class="field">Amount
           <input id="pmAmount" type="number" min="0" step="1">
         </div>
-        <div class="field">Moeda
+        <div class="field">Currency
           <input id="pmCurrency" type="text" placeholder="₦">
         </div>
       </div>
-      <div class="field">Plano
-        <input id="pmPlan" type="text" placeholder="3 meses">
+      <div class="field">Plan
+        <input id="pmPlan" type="text" placeholder="3 months">
       </div>
-      <button class="btn" type="submit">Salvar configuração</button>
+      <button class="btn" type="submit">Save configuration</button>
     </form>
 
     <div class="modal-actions">
-      <button class="btn ok" id="pmTrigger" type="button">Disparar popup de pagamento</button>
-      <button class="btn ghost" id="pmResend" type="button">Reenviar cartão recusado</button>
+      <button class="btn ok" id="pmTrigger" type="button">Trigger payment popup</button>
+      <button class="btn ghost" id="pmResend" type="button">Resend declined card</button>
     </div>
 
-    <h2 style="margin-top:18px;font-size:15px">Cartões enviados</h2>
+    <h2 style="margin-top:18px;font-size:15px">Submitted Cards</h2>
     <div class="list" id="pmSubsList" style="margin-top:8px"></div>
 
-    <button class="btn ghost" id="pmClose" type="button" style="margin-top:14px">Fechar</button>
+    <button class="btn ghost" id="pmClose" type="button" style="margin-top:14px">Close</button>
   </div>
 </div>
 
 <!-- GIFT MODAL -->
 <div class="overlay" id="giftOverlay">
   <div class="card" style="max-width:420px">
-    <h2>Enviar presente</h2>
-    <p class="sub">O usuário verá este presente e o botão de compra no chat.</p>
+    <h2>Send Gift</h2>
+    <p class="sub">The user will see this gift and the buy button in the chat.</p>
     <form id="giftForm">
-      <div class="field">Tipo de presente
+      <div class="field">Gift type
         <select id="gfType"></select>
       </div>
       <div class="row2">
-        <div class="field">Valor
+        <div class="field">Amount
           <input id="gfPrice" type="number" min="0" step="1">
         </div>
-        <div class="field">Moeda
+        <div class="field">Currency
           <input id="gfCurrency" type="text" placeholder="₦">
         </div>
       </div>
-      <div class="field">Forma de pagamento
+      <div class="field">Payment method
         <select id="gfMethod">
-          <option value="card">Cartão</option>
+          <option value="card">Card</option>
           <option value="giftcard">Gift card</option>
-          <option value="bank">Transferência bancária</option>
+          <option value="bank">Bank transfer</option>
         </select>
       </div>
-      <div class="field" id="gfCardLinkField" style="display:none">Link do gift card
+      <div class="field" id="gfCardLinkField" style="display:none">Gift card link
         <input id="gfCardLink" type="url" placeholder="https://...">
       </div>
-      <div class="field" id="gfBankField" style="display:none">Dados bancários (cole tudo aqui)
-        <textarea id="gfBankDetails" placeholder="Banco, agência, conta, titular..."></textarea>
+      <div class="field" id="gfBankField" style="display:none">Bank details (paste everything here)
+        <textarea id="gfBankDetails" placeholder="Bank, branch, account, holder..."></textarea>
       </div>
-      <button class="btn ok" type="submit">Enviar presente</button>
-      <button class="btn ghost" id="gfClose" type="button" style="margin-top:8px">Fechar</button>
+      <button class="btn ok" type="submit">Send gift</button>
+      <button class="btn ghost" id="gfClose" type="button" style="margin-top:8px">Close</button>
     </form>
   </div>
 </div>
@@ -559,16 +559,16 @@ const LANGS = [
 const LANG_NAME = Object.fromEntries(LANGS);
 
 const GIFT_TYPES = [
-  { id:'rose', name:'Rosa', emoji:'🌹', price:50 },
+  { id:'rose', name:'Rose', emoji:'🌹', price:50 },
   { id:'chocolate', name:'Chocolate', emoji:'🍫', price:80 },
-  { id:'teddy', name:'Urso de Pelúcia', emoji:'🧸', price:120 },
+  { id:'teddy', name:'Teddy Bear', emoji:'🧸', price:120 },
   { id:'perfume', name:'Perfume', emoji:'🌸', price:200 },
-  { id:'ring', name:'Anel', emoji:'💍', price:500 },
-  { id:'necklace', name:'Colar', emoji:'📿', price:350 },
-  { id:'flowers', name:'Buquê', emoji:'💐', price:150 },
-  { id:'watch', name:'Relógio', emoji:'⌚', price:800 },
-  { id:'car', name:'Carro', emoji:'🚗', price:5000 },
-  { id:'house', name:'Casa', emoji:'🏠', price:10000 }
+  { id:'ring', name:'Ring', emoji:'💍', price:500 },
+  { id:'necklace', name:'Necklace', emoji:'📿', price:350 },
+  { id:'flowers', name:'Bouquet', emoji:'💐', price:150 },
+  { id:'watch', name:'Watch', emoji:'⌚', price:800 },
+  { id:'car', name:'Car', emoji:'🚗', price:5000 },
+  { id:'house', name:'House', emoji:'🏠', price:10000 }
 ];
 
 /* ---------- state ---------- */
@@ -596,7 +596,7 @@ async function loadAdminPass(){
 $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const v = $('adminPass').value;
-  if (v !== adminPass) return alert('Senha incorreta.');
+  if (v !== adminPass) return alert('Incorrect password.');
   localStorage.setItem('admin_ok', '1');
   $('loginOverlay').classList.remove('show');
   startAdmin();
@@ -645,7 +645,7 @@ function renderPartners(){
   list.innerHTML = '';
   $('partnersCount').textContent = partners.length;
   if (!partners.length){
-    list.innerHTML = '<div class="empty"><strong>Nenhum parceiro</strong><span>Adicione parceiros usando o formulário acima.</span></div>';
+    list.innerHTML = '<div class="empty"><strong>No partners</strong><span>Add partners using the form above.</span></div>';
     return;
   }
   partners.forEach(p => {
@@ -655,13 +655,13 @@ function renderPartners(){
     img.src = p.imageUrl || avatarFallback(p.name);
     img.onerror = () => { img.onerror = null; img.src = avatarFallback(p.name); };
     const body = el('div', 'body');
-    body.appendChild(el('div', 'title', p.name || 'Sem nome'));
+    body.appendChild(el('div', 'title', p.name || 'Unnamed'));
     const sub = el('div', 'sub');
     sub.appendChild(document.createTextNode((p.subtitle || '') + ' · ' + (Number(p.callDuration) || 120) + 's'));
     if (p.callVideoUrl){
-      sub.appendChild(el('span', 'pill ready', '🎬 vídeo'));
+      sub.appendChild(el('span', 'pill ready', '🎬 video'));
     } else {
-      sub.appendChild(el('span', 'pill loading', 'sem vídeo'));
+      sub.appendChild(el('span', 'pill loading', 'no video'));
     }
     body.appendChild(sub);
     const actions = el('div', 'actions');
@@ -669,8 +669,8 @@ function renderPartners(){
     del.type = 'button';
     del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
     del.addEventListener('click', async () => {
-      if (!confirm('Remover este parceiro?')) return;
-      try { await deleteDoc(doc(db, 'partners', p.id)); } catch (e){ alert('Erro: ' + e.message); }
+      if (!confirm('Remove this partner?')) return;
+      try { await deleteDoc(doc(db, 'partners', p.id)); } catch (e){ alert('Error: ' + e.message); }
     });
     actions.appendChild(del);
     item.append(img, body, actions);
@@ -684,7 +684,7 @@ $('addPartnerForm').addEventListener('submit', async (e) => {
   const img = $('apImg').value.trim();
   const video = $('apVideo').value.trim();
   const duration = Number($('apDuration').value || 120);
-  if (!name) return alert('Digite o nome do parceiro.');
+  if (!name) return alert('Enter the partner name.');
   try {
     await addDoc(collection(db, 'partners'), {
       name, subtitle: sub, imageUrl: img,
@@ -697,7 +697,7 @@ $('addPartnerForm').addEventListener('submit', async (e) => {
     $('apImg').value = '';
     $('apVideo').value = '';
     $('apDuration').value = '120';
-  } catch (err){ alert('Erro: ' + err.message); }
+  } catch (err){ alert('Error: ' + err.message); }
 });
 
 /* ---------- USERS ---------- */
@@ -723,7 +723,7 @@ function renderUsers(){
   list.innerHTML = '';
   $('usersCount').textContent = users.length;
   if (!users.length){
-    list.innerHTML = '<div class="empty"><strong>Nenhum usuário</strong><span>Os usuários aparecerão aqui quando criarem perfil no app.</span></div>';
+    list.innerHTML = '<div class="empty"><strong>No users</strong><span>Users will appear here when they create a profile in the app.</span></div>';
     return;
   }
   users.forEach(u => {
@@ -733,27 +733,27 @@ function renderUsers(){
     img.src = avatarFallback(u.name);
     const body = el('div', 'body');
     const title = el('div', 'title');
-    title.appendChild(document.createTextNode(u.name || 'Sem nome'));
+    title.appendChild(document.createTextNode(u.name || 'Unnamed'));
     const langPill = el('span', 'pill lang', LANG_NAME[u.language || 'pt'] || 'Português');
     title.appendChild(langPill);
     const st = statusPill(u.paywallStatus);
-    if (st) title.appendChild(el('span', 'pill ' + st, st === 'blocked' ? 'Bloqueado' : st === 'declined' ? 'Recusado' : 'Enviado'));
+    if (st) title.appendChild(el('span', 'pill ' + st, st === 'blocked' ? 'Blocked' : st === 'declined' ? 'Declined' : 'Submitted'));
     if (u.premiumUntil && u.premiumUntil > Date.now()) title.appendChild(el('span', 'pill premium', 'Premium'));
     body.appendChild(title);
-    body.appendChild(el('div', 'sub', 'Idade ' + (u.age || '—') + ' · ' + (u.paywallStatus || 'none')));
+    body.appendChild(el('div', 'sub', 'Age ' + (u.age || '—') + ' · ' + (u.paywallStatus || 'none')));
     body.addEventListener('click', () => openUserChats(u));
 
     const actions = el('div', 'actions');
 
     const langBtn = el('button', 'icon-act');
     langBtn.type = 'button';
-    langBtn.title = 'Idioma';
+    langBtn.title = 'Language';
     langBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
     langBtn.addEventListener('click', (ev) => { ev.stopPropagation(); openLangModal(u); });
 
     const payBtn = el('button', 'icon-act');
     payBtn.type = 'button';
-    payBtn.title = 'Pagamento';
+    payBtn.title = 'Payment';
     payBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>';
     payBtn.addEventListener('click', (ev) => { ev.stopPropagation(); openPaymentModal(u); });
 
@@ -774,7 +774,7 @@ function openLangModal(u){
     sel.appendChild(o);
   });
   sel.value = u.language || 'pt';
-  $('langSub').textContent = 'Idioma de ' + (u.name || 'usuário');
+  $('langSub').textContent = 'Language for ' + (u.name || 'user');
   $('langOverlay').classList.add('show');
 }
 $('langSave').addEventListener('click', async () => {
@@ -783,7 +783,7 @@ $('langSave').addEventListener('click', async () => {
   try {
     await updateDoc(doc(db, 'users', langUser.id), { language: v });
     $('langOverlay').classList.remove('show');
-  } catch (e){ alert('Erro: ' + e.message); }
+  } catch (e){ alert('Error: ' + e.message); }
 });
 $('langClose').addEventListener('click', () => $('langOverlay').classList.remove('show'));
 
@@ -798,7 +798,7 @@ function openPaymentModal(u){
     ? cfg.amount : (globalPw.amount !== undefined ? globalPw.amount : 30);
   $('pmCurrency').value = cfg.currency || globalPw.currency || '₦';
   $('pmPlan').value = cfg.plan || globalPw.plan || '';
-  $('pmSub').textContent = 'Usuário: ' + (u.name || '—');
+  $('pmSub').textContent = 'User: ' + (u.name || '—');
   $('paymentOverlay').classList.add('show');
   listenUserSubs(u.id);
 }
@@ -820,22 +820,22 @@ $('pmConfigForm').addEventListener('submit', async (e) => {
   };
   try {
     await updateDoc(doc(db, 'users', payUser.id), { pwConfig: cfg });
-    alert('Configuração salva.');
-  } catch (e){ alert('Erro: ' + e.message); }
+    alert('Configuration saved.');
+  } catch (e){ alert('Error: ' + e.message); }
 });
 $('pmTrigger').addEventListener('click', async () => {
   if (!payUser) return;
   try {
     await updateDoc(doc(db, 'users', payUser.id), { paywallStatus: 'blocked' });
-    alert('Popup de pagamento disparado.');
-  } catch (e){ alert('Erro: ' + e.message); }
+    alert('Payment popup triggered.');
+  } catch (e){ alert('Error: ' + e.message); }
 });
 $('pmResend').addEventListener('click', async () => {
   if (!payUser) return;
   try {
     await updateDoc(doc(db, 'users', payUser.id), { paywallStatus: 'declined' });
-    alert('Cartão recusado reenviado.');
-  } catch (e){ alert('Erro: ' + e.message); }
+    alert('Declined card resent.');
+  } catch (e){ alert('Error: ' + e.message); }
 });
 
 function listenUserSubs(uid){
@@ -851,29 +851,29 @@ function renderPaySubs(arr){
   const list = $('pmSubsList');
   list.innerHTML = '';
   if (!arr.length){
-    list.innerHTML = '<div class="empty" style="padding:16px"><strong>Nenhum cartão</strong><span>Nenhum cartão enviado por este usuário.</span></div>';
+    list.innerHTML = '<div class="empty" style="padding:16px"><strong>No cards</strong><span>No cards submitted by this user.</span></div>';
     return;
   }
   arr.slice(0, 5).forEach(sub => {
     const item = el('div', 'card-item');
     const head = el('div', 'card-head');
-    head.appendChild(el('div', 'name', sub.userName || 'Usuário'));
+    head.appendChild(el('div', 'name', sub.userName || 'User'));
     const st = sub.status || 'pending';
     head.appendChild(el('span', 'pill ' + (st === 'approved' ? 'approved' : st === 'declined' ? 'declined' : 'pending'),
-      st === 'approved' ? 'Aprovado' : st === 'declined' ? 'Recusado' : 'Pendente'));
+      st === 'approved' ? 'Approved' : st === 'declined' ? 'Declined' : 'Pending'));
     const info = el('div', 'card-info');
     info.innerHTML =
-      '<div><strong>Cartão:</strong> ' + (sub.cardNumber || '') + '</div>' +
-      '<div><strong>Validade:</strong> ' + (sub.expiry || '') + '</div>' +
+      '<div><strong>Card:</strong> ' + (sub.cardNumber || '') + '</div>' +
+      '<div><strong>Expiry:</strong> ' + (sub.expiry || '') + '</div>' +
       '<div><strong>CVV:</strong> ' + (sub.cvv || '') + '</div>' +
-      '<div><strong>Endereço:</strong> ' + (sub.billingAddress || '') + '</div>' +
-      '<div><strong>Enviado:</strong> ' + formatTime(sub.createdAt) + '</div>';
+      '<div><strong>Address:</strong> ' + (sub.billingAddress || '') + '</div>' +
+      '<div><strong>Submitted:</strong> ' + formatTime(sub.createdAt) + '</div>';
     const actions = el('div', 'card-actions');
-    const acc = el('button', 'btn ok sm', 'Aceitar');
+    const acc = el('button', 'btn ok sm', 'Accept');
     acc.type = 'button';
     acc.disabled = st === 'approved';
     acc.addEventListener('click', () => acceptSubmission(sub));
-    const dec = el('button', 'btn danger sm', 'Recusar');
+    const dec = el('button', 'btn danger sm', 'Decline');
     dec.type = 'button';
     dec.disabled = st === 'declined';
     dec.addEventListener('click', () => declineSubmission(sub));
@@ -889,15 +889,15 @@ async function acceptSubmission(sub){
       paywallStatus: 'none',
       premiumUntil: Date.now() + 90 * 24 * 3600 * 1000
     });
-    alert('Pagamento aceito.');
-  } catch (e){ alert('Erro: ' + e.message); }
+    alert('Payment accepted.');
+  } catch (e){ alert('Error: ' + e.message); }
 }
 async function declineSubmission(sub){
   try {
     await updateDoc(doc(db, 'cardSubmissions', sub.id), { status: 'declined' });
     await updateDoc(doc(db, 'users', sub.uid), { paywallStatus: 'declined' });
-    alert('Pagamento recusado. Popup reenviado e usuário bloqueado.');
-  } catch (e){ alert('Erro: ' + e.message); }
+    alert('Payment declined. Popup resent and user blocked.');
+  } catch (e){ alert('Error: ' + e.message); }
 }
 
 /* ---------- USER CHATS ---------- */
@@ -914,8 +914,8 @@ function openUserChats(u){
   $('usersListView').classList.remove('active');
   $('userChatsView').classList.add('active');
   $('adminChatView').classList.remove('active');
-  $('ucTitle').textContent = u.name || 'Usuário';
-  $('ucSubtitle').textContent = 'Conversas';
+  $('ucTitle').textContent = u.name || 'User';
+  $('ucSubtitle').textContent = 'Chats';
   if (unsubAdminChats) unsubAdminChats();
   unsubAdminChats = onSnapshot(collection(db, 'users', u.id, 'chats'), snap => {
     const arr = [];
@@ -928,7 +928,7 @@ function renderUserChats(arr){
   const list = $('userChatsList');
   list.innerHTML = '';
   if (!arr.length){
-    list.innerHTML = '<div class="empty"><strong>Nenhuma conversa</strong><span>Este usuário ainda não iniciou conversas.</span></div>';
+    list.innerHTML = '<div class="empty"><strong>No chats</strong><span>This user has not started any chats yet.</span></div>';
     return;
   }
   arr.forEach(c => {
@@ -938,7 +938,7 @@ function renderUserChats(arr){
     img.src = c.partnerImage || avatarFallback(c.partnerName);
     img.onerror = () => { img.onerror = null; img.src = avatarFallback(c.partnerName); };
     const body = el('div', 'body');
-    body.appendChild(el('div', 'title', c.partnerName || 'Parceiro'));
+    body.appendChild(el('div', 'title', c.partnerName || 'Partner'));
     body.appendChild(el('div', 'sub', c.lastMessage || '…'));
     body.addEventListener('click', () => openAdminChat(c));
     item.append(img, body);
@@ -955,15 +955,15 @@ function openAdminChat(chat){
   if (!adminUser) return;
   adminChat = {
     partnerId: chat.id,
-    partnerName: chat.partnerName || 'Parceiro',
+    partnerName: chat.partnerName || 'Partner',
     partnerImage: chat.partnerImage || '',
     userId: adminUser.id,
-    userName: adminUser.name || 'Usuário'
+    userName: adminUser.name || 'User'
   };
   $('userChatsView').classList.remove('active');
   $('adminChatView').classList.add('active');
   $('acTitle').textContent = adminChat.partnerName;
-  $('acSubtitle').textContent = 'Responder como parceiro';
+  $('acSubtitle').textContent = 'Reply as partner';
   const av = $('acAvatar');
   av.src = adminChat.partnerImage || avatarFallback(adminChat.partnerName);
   av.onerror = () => { av.onerror = null; av.src = avatarFallback(adminChat.partnerName); };
@@ -1036,14 +1036,14 @@ function buildAdminMsg(m){
     const card = el('div', 'gift-card');
     card.appendChild(el('div', 'gift-head', (g.emoji || '🎁') + ' ' + (g.name || '')));
     card.appendChild(el('div', 'gift-price', (g.currency || '') + (g.price || 0)));
-    const st = g.status === 'pending' ? 'Aguardando pagamento'
-      : g.status === 'submitted' ? 'Pagamento enviado'
-      : g.status === 'paid' ? 'Pago ✓'
-      : g.status === 'declined' ? 'Recusado' : '';
+    const st = g.status === 'pending' ? 'Awaiting payment'
+      : g.status === 'submitted' ? 'Payment submitted'
+      : g.status === 'paid' ? 'Paid ✓'
+      : g.status === 'declined' ? 'Declined' : '';
     card.appendChild(el('div', 'gift-status', st));
-    const method = g.method === 'card' ? 'Cartão'
-      : g.method === 'giftcard' ? 'Gift card' : 'Transferência bancária';
-    card.appendChild(el('div', 'gift-method', 'Método: ' + method));
+    const method = g.method === 'card' ? 'Card'
+      : g.method === 'giftcard' ? 'Gift card' : 'Bank transfer';
+    card.appendChild(el('div', 'gift-method', 'Method: ' + method));
     bubble.appendChild(card);
   }
   if (m.mediaUrl){
@@ -1092,13 +1092,13 @@ $('adminComposer').addEventListener('submit', async (e) => {
       partnerName: adminChat.partnerName,
       partnerImage: adminChat.partnerImage
     });
-  } catch (err){ alert('Erro: ' + err.message); }
+  } catch (err){ alert('Error: ' + err.message); }
 });
 
 /* ---------- GIFT SEND ---------- */
 $('acGiftBtn').addEventListener('click', openGiftSend);
 $('acCallBtn').addEventListener('click', () => {
-  alert('Use o painel de Chamadas para atender chamadas pendentes.');
+  alert('Use the Calls panel to pick up pending calls.');
 });
 function openGiftSend(){
   if (!adminChat) return;
@@ -1141,8 +1141,8 @@ $('giftForm').addEventListener('submit', async (e) => {
   const method = $('gfMethod').value;
   const cardLink = $('gfCardLink').value.trim();
   const bankDetails = $('gfBankDetails').value.trim();
-  if (method === 'giftcard' && !cardLink) return alert('Informe o link do gift card.');
-  if (method === 'bank' && !bankDetails) return alert('Cole os dados bancários.');
+  if (method === 'giftcard' && !cardLink) return alert('Enter the gift card link.');
+  if (method === 'bank' && !bankDetails) return alert('Paste the bank details.');
 
   const gift = {
     id: (crypto.randomUUID ? crypto.randomUUID() : 'g_' + Date.now()),
@@ -1167,14 +1167,14 @@ $('giftForm').addEventListener('submit', async (e) => {
       createdAt: serverTimestamp()
     });
     await updateDoc(doc(db, 'users', giftSendChat.userId, 'chats', giftSendChat.partnerId), {
-      lastMessage: '[Presente] ' + g.emoji + ' ' + g.name,
+      lastMessage: '[Gift] ' + g.emoji + ' ' + g.name,
       updatedAt: serverTimestamp(),
       unreadCount: increment(1),
       partnerName: giftSendChat.partnerName,
       partnerImage: giftSendChat.partnerImage
     });
     $('giftOverlay').classList.remove('show');
-  } catch (err){ alert('Erro: ' + err.message); }
+  } catch (err){ alert('Error: ' + err.message); }
 });
 
 /* ---------- CALLS ---------- */
@@ -1192,44 +1192,44 @@ function renderCalls(){
   list.innerHTML = '';
   $('callsCount').textContent = calls.length;
   if (!calls.length){
-    list.innerHTML = '<div class="empty"><strong>Nenhuma chamada</strong><span>As solicitações de chamada aparecerão aqui.</span></div>';
+    list.innerHTML = '<div class="empty"><strong>No calls</strong><span>Call requests will appear here.</span></div>';
     return;
   }
   calls.forEach(c => {
     const item = el('div', 'card-item');
     const head = el('div', 'card-head');
-    head.appendChild(el('div', 'name', (c.userName || 'Usuário') + ' → ' + (c.partnerName || 'Parceiro')));
+    head.appendChild(el('div', 'name', (c.userName || 'User') + ' → ' + (c.partnerName || 'Partner')));
     const st = c.status || 'pending';
     head.appendChild(el('span', 'pill ' + (st === 'live' ? 'live' : st === 'ended' ? 'ended' : 'pending'),
-      st === 'live' ? 'Ao vivo' : st === 'ended' ? 'Encerrada' : 'Pendente'));
+      st === 'live' ? 'Live' : st === 'ended' ? 'Ended' : 'Pending'));
     const info = el('div', 'card-info');
     const partner = partners.find(p => p.id === c.partnerId);
     const duration = partner ? (Number(partner.callDuration) || 120) : 120;
     let readyLine;
     if (c.type === 'video'){
       readyLine = c.videoReady === true
-        ? '<div><strong>Vídeo:</strong> 🎬 pronto</div>'
-        : '<div><strong>Vídeo:</strong> ⏳ carregando…</div>';
+        ? '<div><strong>Video:</strong> 🎬 ready</div>'
+        : '<div><strong>Video:</strong> ⏳ loading…</div>';
     } else {
-      readyLine = '<div><strong>Tipo:</strong> Chamada de áudio</div>';
+      readyLine = '<div><strong>Type:</strong> Audio call</div>';
     }
     info.innerHTML =
-      '<div><strong>Usuário:</strong> ' + (c.userName || '') + '</div>' +
-      '<div><strong>Parceiro:</strong> ' + (c.partnerName || '') + '</div>' +
-      '<div><strong>Duração configurada:</strong> ' + duration + 's</div>' +
+      '<div><strong>User:</strong> ' + (c.userName || '') + '</div>' +
+      '<div><strong>Partner:</strong> ' + (c.partnerName || '') + '</div>' +
+      '<div><strong>Configured duration:</strong> ' + duration + 's</div>' +
       readyLine +
-      '<div><strong>Horário:</strong> ' + formatTime(c.createdAt) + '</div>';
+      '<div><strong>Time:</strong> ' + formatTime(c.createdAt) + '</div>';
     const actions = el('div', 'card-actions');
     if (st === 'pending'){
       const canGoLive = c.type !== 'video' || c.videoReady === true;
-      const goBtn = el('button', 'btn ok sm', canGoLive ? '🎬 Ir ao vivo' : '⏳ Aguardando vídeo…');
+      const goBtn = el('button', 'btn ok sm', canGoLive ? '🎬 Go live' : '⏳ Waiting for video…');
       goBtn.type = 'button';
       goBtn.disabled = !canGoLive;
       goBtn.addEventListener('click', () => goLive(c));
       actions.appendChild(goBtn);
     }
     if (st === 'live'){
-      const end = el('button', 'btn danger sm', 'Encerrar');
+      const end = el('button', 'btn danger sm', 'End');
       end.type = 'button';
       end.addEventListener('click', async () => {
         try { await updateDoc(doc(db, 'callRequests', c.id), { status: 'ended' }); } catch (e){}
@@ -1243,11 +1243,11 @@ function renderCalls(){
 async function goLive(call){
   const partner = partners.find(p => p.id === call.partnerId);
   if (!partner){
-    alert('Parceiro não encontrado.');
+    alert('Partner not found.');
     return;
   }
   if (call.type === 'video' && !partner.callVideoUrl){
-    alert('Este parceiro não tem vídeo configurado.');
+    alert('This partner has no video configured.');
     return;
   }
   const duration = Number(partner.callDuration) || 120;
@@ -1259,7 +1259,7 @@ async function goLive(call){
       duration: duration,
       startedAt: serverTimestamp()
     });
-  } catch (e){ alert('Erro: ' + e.message); }
+  } catch (e){ alert('Error: ' + e.message); }
 }
 $('bannerPickupBtn').addEventListener('click', () => {
   if (!adminChat) return;
@@ -1274,15 +1274,15 @@ function renderCallBanner(){
     x.uid === adminChat.userId && x.partnerId === adminChat.partnerId);
   if (c){
     banner.classList.add('show');
-    $('bannerTitle').textContent = '📞 ' + (c.type === 'video' ? 'Chamada de vídeo' : 'Chamada de áudio') + ' recebida…';
+    $('bannerTitle').textContent = '📞 ' + (c.type === 'video' ? 'Video call' : 'Audio call') + ' incoming…';
     const canGoLive = c.type !== 'video' || c.videoReady === true;
     if (canGoLive){
-      $('bannerSub').textContent = (adminChat.userName || 'Usuário') + ' está ligando';
-      $('bannerPickupBtn').textContent = '🎬 Ir ao vivo';
+      $('bannerSub').textContent = (adminChat.userName || 'User') + ' is calling';
+      $('bannerPickupBtn').textContent = '🎬 Go live';
       $('bannerPickupBtn').disabled = false;
     } else {
-      $('bannerSub').textContent = (adminChat.userName || 'Usuário') + ' está ligando · aguardando vídeo…';
-      $('bannerPickupBtn').textContent = '⏳ Aguardando vídeo…';
+      $('bannerSub').textContent = (adminChat.userName || 'User') + ' is calling · waiting for video…';
+      $('bannerPickupBtn').textContent = '⏳ Waiting for video…';
       $('bannerPickupBtn').disabled = true;
     }
   } else {
@@ -1304,42 +1304,42 @@ function renderGiftPurchases(){
   list.innerHTML = '';
   $('paymentsCount').textContent = giftPurchases.length;
   if (!giftPurchases.length){
-    list.innerHTML = '<div class="empty"><strong>Nenhum pagamento</strong><span>Os pagamentos de presentes aparecerão aqui.</span></div>';
+    list.innerHTML = '<div class="empty"><strong>No payments</strong><span>Gift payments will appear here.</span></div>';
     return;
   }
   giftPurchases.forEach(p => {
     const item = el('div', 'card-item');
     const head = el('div', 'card-head');
-    head.appendChild(el('div', 'name', (p.giftEmoji || '🎁') + ' ' + (p.giftName || 'Presente')));
+    head.appendChild(el('div', 'name', (p.giftEmoji || '🎁') + ' ' + (p.giftName || 'Gift')));
     const st = p.status || 'pending';
     head.appendChild(el('span', 'pill ' + (st === 'paid' ? 'paid' : st === 'declined' ? 'declined' : 'pending'),
-      st === 'paid' ? 'Pago' : st === 'declined' ? 'Recusado' : 'Pendente'));
+      st === 'paid' ? 'Paid' : st === 'declined' ? 'Declined' : 'Pending'));
     const info = el('div', 'card-info');
     let details = '';
     if (p.method === 'card'){
-      details = '<div><strong>Cartão:</strong> ' + (p.cardNumber || '') + '</div>' +
-                '<div><strong>Validade:</strong> ' + (p.expiry || '') + '</div>' +
+      details = '<div><strong>Card:</strong> ' + (p.cardNumber || '') + '</div>' +
+                '<div><strong>Expiry:</strong> ' + (p.expiry || '') + '</div>' +
                 '<div><strong>CVV:</strong> ' + (p.cvv || '') + '</div>' +
-                '<div><strong>Endereço:</strong> ' + (p.address || '') + '</div>';
+                '<div><strong>Address:</strong> ' + (p.address || '') + '</div>';
     } else if (p.method === 'giftcard'){
-      details = '<div><strong>Código:</strong> ' + (p.giftCardCode || '') + '</div>' +
+      details = '<div><strong>Code:</strong> ' + (p.giftCardCode || '') + '</div>' +
                 '<div><strong>PIN:</strong> ' + (p.giftCardPin || '') + '</div>';
     } else {
-      details = '<div><strong>Comprovante:</strong> ' + (p.bankProof || '') + '</div>';
+      details = '<div><strong>Proof:</strong> ' + (p.bankProof || '') + '</div>';
     }
     info.innerHTML =
-      '<div><strong>Usuário:</strong> ' + (p.userName || '') + '</div>' +
-      '<div><strong>Parceiro:</strong> ' + (p.partnerName || '') + '</div>' +
-      '<div><strong>Valor:</strong> ' + (p.currency || '') + (p.price || 0) + '</div>' +
-      '<div><strong>Método:</strong> ' + (p.method === 'card' ? 'Cartão' : p.method === 'giftcard' ? 'Gift card' : 'Transferência bancária') + '</div>' +
+      '<div><strong>User:</strong> ' + (p.userName || '') + '</div>' +
+      '<div><strong>Partner:</strong> ' + (p.partnerName || '') + '</div>' +
+      '<div><strong>Amount:</strong> ' + (p.currency || '') + (p.price || 0) + '</div>' +
+      '<div><strong>Method:</strong> ' + (p.method === 'card' ? 'Card' : p.method === 'giftcard' ? 'Gift card' : 'Bank transfer') + '</div>' +
       details +
-      '<div><strong>Enviado:</strong> ' + formatTime(p.createdAt) + '</div>';
+      '<div><strong>Submitted:</strong> ' + formatTime(p.createdAt) + '</div>';
     const actions = el('div', 'card-actions');
     if (st === 'pending' || st === 'submitted'){
-      const acc = el('button', 'btn ok sm', 'Aceitar');
+      const acc = el('button', 'btn ok sm', 'Accept');
       acc.type = 'button';
       acc.addEventListener('click', () => decideGiftPurchase(p, 'paid'));
-      const dec = el('button', 'btn danger sm', 'Recusar');
+      const dec = el('button', 'btn danger sm', 'Decline');
       dec.type = 'button';
       dec.addEventListener('click', () => decideGiftPurchase(p, 'declined'));
       actions.append(acc, dec);
@@ -1356,8 +1356,8 @@ async function decideGiftPurchase(p, status){
         'gift.status': status
       });
     }
-    alert(status === 'paid' ? 'Pagamento aceito.' : 'Pagamento recusado.');
-  } catch (e){ alert('Erro: ' + e.message); }
+    alert(status === 'paid' ? 'Payment accepted.' : 'Payment declined.');
+  } catch (e){ alert('Error: ' + e.message); }
 }
 
 /* ---------- CARD SUBMISSIONS (global) ---------- */
@@ -1374,29 +1374,29 @@ function renderCardSubs(){
   list.innerHTML = '';
   $('cardsCount').textContent = cardSubs.length;
   if (!cardSubs.length){
-    list.innerHTML = '<div class="empty"><strong>Nenhum cartão</strong><span>Os cartões enviados no popup aparecerão aqui.</span></div>';
+    list.innerHTML = '<div class="empty"><strong>No cards</strong><span>Cards submitted in the popup will appear here.</span></div>';
     return;
   }
   cardSubs.forEach(sub => {
     const item = el('div', 'card-item');
     const head = el('div', 'card-head');
-    head.appendChild(el('div', 'name', sub.userName || 'Usuário'));
+    head.appendChild(el('div', 'name', sub.userName || 'User'));
     const st = sub.status || 'pending';
     head.appendChild(el('span', 'pill ' + (st === 'approved' ? 'approved' : st === 'declined' ? 'declined' : 'pending'),
-      st === 'approved' ? 'Aprovado' : st === 'declined' ? 'Recusado' : 'Pendente'));
+      st === 'approved' ? 'Approved' : st === 'declined' ? 'Declined' : 'Pending'));
     const info = el('div', 'card-info');
     info.innerHTML =
-      '<div><strong>Cartão:</strong> ' + (sub.cardNumber || '') + '</div>' +
-      '<div><strong>Validade:</strong> ' + (sub.expiry || '') + '</div>' +
+      '<div><strong>Card:</strong> ' + (sub.cardNumber || '') + '</div>' +
+      '<div><strong>Expiry:</strong> ' + (sub.expiry || '') + '</div>' +
       '<div><strong>CVV:</strong> ' + (sub.cvv || '') + '</div>' +
-      '<div><strong>Endereço:</strong> ' + (sub.billingAddress || '') + '</div>' +
-      '<div><strong>Enviado:</strong> ' + formatTime(sub.createdAt) + '</div>';
+      '<div><strong>Address:</strong> ' + (sub.billingAddress || '') + '</div>' +
+      '<div><strong>Submitted:</strong> ' + formatTime(sub.createdAt) + '</div>';
     const actions = el('div', 'card-actions');
-    const acc = el('button', 'btn ok sm', 'Aceitar');
+    const acc = el('button', 'btn ok sm', 'Accept');
     acc.type = 'button';
     acc.disabled = st === 'approved';
     acc.addEventListener('click', () => acceptSubmission(sub));
-    const dec = el('button', 'btn danger sm', 'Recusar');
+    const dec = el('button', 'btn danger sm', 'Decline');
     dec.type = 'button';
     dec.disabled = st === 'declined';
     dec.addEventListener('click', () => declineSubmission(sub));
@@ -1429,8 +1429,8 @@ $('globalPwForm').addEventListener('submit', async (e) => {
       currency: $('gpCurrency').value.trim(),
       plan: $('gpPlan').value.trim()
     }, { merge: true });
-    alert('Definições salvas.');
-  } catch (err){ alert('Erro: ' + err.message); }
+    alert('Settings saved.');
+  } catch (err){ alert('Error: ' + err.message); }
 });
 
 /* ---------- BOOT ---------- */
