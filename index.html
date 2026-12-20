@@ -1,6 +1,5 @@
-<!-- ============================= ADMIN FILE ============================= -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
@@ -21,125 +20,62 @@
     display:flex;justify-content:center;
     height:100vh;height:100dvh;
   }
-  #app{
-    width:100%;max-width:520px;height:100%;
-    background:var(--bg);display:flex;flex-direction:column;
-    position:relative;overflow:hidden;
-    box-shadow:0 0 80px rgba(0,0,0,.9);
-  }
+  #app{width:100%;max-width:520px;height:100%;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.9)}
   @media(max-width:520px){ #app{box-shadow:none} }
 
-  .offline-banner{
-    position:fixed;top:0;left:50%;transform:translate(-50%,-100%);
-    width:100%;max-width:520px;z-index:9999;
-    background:linear-gradient(135deg,#ff5a5a,#e02020);color:#fff;
-    text-align:center;padding:8px 12px;font-size:12.5px;font-weight:800;
-    letter-spacing:.3px;transition:transform .3s ease;
-    box-shadow:0 4px 16px rgba(224,32,32,.4);
-  }
+  .offline-banner{position:fixed;top:0;left:50%;transform:translate(-50%,-100%);width:100%;max-width:520px;z-index:9999;background:linear-gradient(135deg,#ff5a5a,#e02020);color:#fff;text-align:center;padding:8px 12px;font-size:12.5px;font-weight:800;letter-spacing:.3px;transition:transform .3s ease;box-shadow:0 4px 16px rgba(224,32,32,.4)}
   .offline-banner.show{transform:translate(-50%,0)}
 
-  header{
-    flex:0 0 auto;display:flex;align-items:center;gap:10px;
-    padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));
-    background:var(--panel);border-bottom:1px solid var(--line);z-index:10;
-  }
+  header{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--panel);border-bottom:1px solid var(--line);z-index:10}
   .brand{font-size:18px;font-weight:800;letter-spacing:.4px}
   .brand span{color:var(--accent)}
-  .admin-badge{
-    margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.5px;
-    text-transform:uppercase;color:var(--warn);
-    background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);
-    border-radius:999px;padding:4px 10px;
-  }
-  .logout-btn{
-    background:transparent;border:1px solid var(--line);color:var(--muted);
-    font-size:11px;font-weight:700;border-radius:8px;padding:5px 10px;
-    cursor:pointer;font-family:inherit;transition:.15s;margin-left:6px;
-  }
+  .admin-badge{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--warn);background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:4px 10px}
+  .logout-btn{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700;border-radius:8px;padding:5px 10px;cursor:pointer;font-family:inherit;transition:.15s;margin-left:6px}
   .logout-btn:hover{border-color:var(--danger);color:var(--danger)}
 
   main{flex:1;min-height:0;position:relative;overflow:hidden}
   .panel{position:absolute;inset:0;display:none;flex-direction:column;min-height:0}
   .panel.active{display:flex}
 
-  .panel-head{
-    flex:0 0 auto;padding:14px 14px 12px;
-    border-bottom:1px solid var(--line);background:var(--panel);
-  }
+  .panel-head{flex:0 0 auto;padding:14px 14px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
   .panel-head h2{margin:0 0 3px;font-size:17px;font-weight:800}
   .panel-head p{margin:0;font-size:12.5px;color:var(--muted)}
   .panel-head .count{color:var(--accent);font-weight:800}
 
-  .panel-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 80px}
+  .panel-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 90px}
 
-  .add-form{
-    background:var(--panel);border:1px solid var(--line);border-radius:16px;
-    padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;
-  }
+  .add-form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
   .add-form .field{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted);font-weight:700}
-  .add-form input{
-    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
-    border-radius:10px;padding:10px 12px;font-size:13px;outline:none;font-family:inherit;font-weight:400;
-    transition:border-color .15s;
-  }
+  .add-form input{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:13px;outline:none;font-family:inherit;font-weight:400;transition:border-color .15s}
   .add-form input:focus{border-color:var(--accent)}
 
-  .btn{
-    width:100%;background:linear-gradient(135deg,#3d7bff,#2b5ce0);border:0;color:#fff;
-    font-weight:700;padding:12px;border-radius:10px;cursor:pointer;font-size:13px;
-    font-family:inherit;transition:.15s ease;
-  }
+  .btn{width:100%;background:linear-gradient(135deg,#3d7bff,#2b5ce0);border:0;color:#fff;font-weight:700;padding:12px;border-radius:10px;cursor:pointer;font-size:13px;font-family:inherit;transition:.15s ease}
   .btn:hover{filter:brightness(1.08)}
   .btn:active{transform:scale(.98)}
   .btn:disabled{opacity:.6;cursor:not-allowed}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
   .btn.danger{background:linear-gradient(135deg,#ff5a5a,#e02020)}
   .btn.ok{background:linear-gradient(135deg,#25d366,#1da851)}
+  .btn.sm{padding:8px 10px;font-size:12px;border-radius:8px}
 
   .list{display:flex;flex-direction:column;gap:8px}
 
-  .item{
-    display:flex;align-items:center;gap:12px;
-    background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:11px;transition:.15s ease;
-    animation:fadeIn .18s ease;
-  }
+  .item{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;transition:.15s ease;animation:fadeIn .18s ease}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   .item:hover{border-color:rgba(79,140,255,.45)}
-
-  .item .thumb{
-    width:48px;height:48px;border-radius:50%;object-fit:cover;background:#000;
-    flex:0 0 auto;border:1px solid rgba(255,255,255,.08);
-  }
-  .item .thumb.sq{border-radius:12px}
-
-  .item .body{flex:1;min-width:0}
-  .item .title{
-    font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .item .sub{
-    font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    margin-top:2px;
-  }
-  .item .sub.ok{color:var(--ok)}
-  .item .sub.warn{color:var(--warn)}
-  .item .sub.danger{color:var(--danger)}
-
+  .item .thumb{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#000;flex:0 0 auto;border:1px solid rgba(255,255,255,.08)}
+  .item .body{flex:1;min-width:0;cursor:pointer}
+  .item .title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+  .item .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .item .sub.ok{color:var(--ok)} .item .sub.warn{color:var(--warn)} .item .sub.danger{color:var(--danger)}
   .item .actions{display:flex;gap:6px;flex:0 0 auto}
-  .item .icon-act{
-    width:34px;height:34px;border-radius:9px;border:0;background:var(--panel-2);
-    color:var(--muted);display:flex;align-items:center;justify-content:center;
-    cursor:pointer;transition:.15s;
-  }
+  .item .icon-act{width:34px;height:34px;border-radius:9px;border:0;background:var(--panel-2);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}
   .item .icon-act:hover{background:var(--line);color:var(--text)}
   .item .icon-act.danger:hover{background:rgba(239,68,68,.18);color:var(--danger)}
   .item .icon-act svg{width:16px;height:16px}
+  .unread-badge{min-width:20px;height:20px;border-radius:999px;background:var(--ok);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px;flex:0 0 auto}
 
-  .pill{
-    display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;
-    padding:2px 8px;border-radius:999px;text-transform:uppercase;
-  }
+  .pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;padding:2px 8px;border-radius:999px;text-transform:uppercase}
   .pill.pending{background:rgba(245,158,11,.15);color:var(--warn);border:1px solid rgba(245,158,11,.3)}
   .pill.live{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
   .pill.ended{background:rgba(138,146,166,.15);color:var(--muted);border:1px solid rgba(138,146,166,.3)}
@@ -148,286 +84,171 @@
   .pill.premium{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
   .pill.blocked{background:rgba(239,68,68,.15);color:var(--danger);border:1px solid rgba(239,68,68,.35)}
   .pill.submitted{background:rgba(79,140,255,.15);color:var(--accent);border:1px solid rgba(79,140,255,.35)}
+  .pill.lang{background:rgba(79,140,255,.12);color:var(--accent);border:1px solid rgba(79,140,255,.3)}
+  .pill.paid{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
+  .pill.ready{background:rgba(37,211,102,.15);color:var(--ok);border:1px solid rgba(37,211,102,.3)}
+  .pill.loading{background:rgba(245,158,11,.15);color:var(--warn);border:1px solid rgba(245,158,11,.3)}
 
-  .empty{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:8px;color:var(--muted);font-size:13px;padding:40px 20px;text-align:center;
-  }
+  .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;padding:40px 20px;text-align:center}
   .empty svg{width:48px;height:48px;opacity:.25;margin-bottom:4px}
   .empty strong{color:var(--text);font-size:15px;font-weight:700}
 
   .subview{position:absolute;inset:0;display:none;flex-direction:column;min-height:0;background:var(--bg)}
   .subview.active{display:flex}
-  .sub-head{
-    flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 10px;
-    border-bottom:1px solid var(--line);background:var(--panel);z-index:5;
-  }
-  .sub-head .back-btn{
-    background:transparent;border:0;color:var(--text);cursor:pointer;
-    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    transition:background .15s;flex:0 0 auto;
-  }
+  .sub-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel);z-index:5}
+  .sub-head .back-btn{background:transparent;border:0;color:var(--text);cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .15s;flex:0 0 auto}
   .sub-head .back-btn:hover{background:var(--panel-2)}
   .sub-head .back-btn svg{width:20px;height:20px}
   .sub-head .sub-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#000;flex:0 0 auto}
   .sub-head .sub-info{flex:1;min-width:0}
   .sub-head .sub-title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sub-head .sub-subtitle{font-size:11px;color:var(--muted);margin-top:1px}
-  .sub-head .call-header-btn{
-    width:38px;height:38px;border-radius:50%;border:0;background:rgba(79,140,255,.12);
-    color:var(--accent);display:flex;align-items:center;justify-content:center;
-    cursor:pointer;transition:.15s;flex:0 0 auto;
-  }
+  .sub-head .call-header-btn{width:38px;height:38px;border-radius:50%;border:0;background:rgba(79,140,255,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;flex:0 0 auto}
   .sub-head .call-header-btn:hover{background:rgba(79,140,255,.25)}
   .sub-head .call-header-btn svg{width:18px;height:18px}
 
-  .admin-call-banner{
-    display:none;align-items:center;gap:10px;padding:10px 14px;
-    background:rgba(245,158,11,.15);border-bottom:1px solid rgba(245,158,11,.3);
-    animation:pulseBg 1.5s infinite;
-  }
+  .admin-call-banner{display:none;align-items:center;gap:10px;padding:10px 14px;background:rgba(245,158,11,.15);border-bottom:1px solid rgba(245,158,11,.3);animation:pulseBg 1.5s infinite}
   .admin-call-banner.show{display:flex}
-  @keyframes pulseBg{
-    0%,100%{background:rgba(245,158,11,.15)}
-    50%{background:rgba(245,158,11,.28)}
-  }
+  @keyframes pulseBg{0%,100%{background:rgba(245,158,11,.15)}50%{background:rgba(245,158,11,.28)}}
   .admin-call-banner .banner-info{flex:1;min-width:0}
   .admin-call-banner .banner-title{font-size:13px;font-weight:800;color:var(--warn)}
   .admin-call-banner .banner-sub{font-size:11px;color:var(--muted);margin-top:2px}
-  .admin-call-banner .banner-btn{
-    border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:800;
-    cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#25d366,#1da851);
-    color:#fff;flex:0 0 auto;transition:.15s;
-  }
+  .admin-call-banner .banner-btn{border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#25d366,#1da851);color:#fff;flex:0 0 auto;transition:.15s}
+  .admin-call-banner .banner-btn:disabled{opacity:.55;cursor:not-allowed;background:linear-gradient(135deg,#8a92a6,#6b7280)}
   .admin-call-banner .banner-btn:active{transform:scale(.95)}
 
-  .messages{
-    flex:1;min-height:0;overflow-y:auto;padding:14px 10px 6px;
-    display:flex;flex-direction:column;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(79,140,255,.07), transparent 45%),
-      radial-gradient(circle at 85% 100%, rgba(255,77,141,.05), transparent 45%),
-      var(--bg);
-    scroll-behavior:smooth;
-  }
+  .messages{flex:1;min-height:0;overflow-y:auto;padding:14px 10px 6px;display:flex;flex-direction:column;background:radial-gradient(circle at 15% 0%, rgba(79,140,255,.07), transparent 45%),radial-gradient(circle at 85% 100%, rgba(255,77,141,.05), transparent 45%),var(--bg);scroll-behavior:smooth}
   .msg{display:flex;width:100%;margin-bottom:3px}
   .msg.me{justify-content:flex-end}
   .msg.them{justify-content:flex-start}
   .msg.system{justify-content:center}
-  .msg.system .bubble{
-    background:rgba(255,255,255,.07);color:var(--muted);
-    font-size:11.5px;font-weight:600;padding:6px 14px;border-radius:999px;
-    border:1px solid rgba(255,255,255,.06);max-width:none;box-shadow:none;
-  }
-  .bubble{
-    max-width:78%;padding:8px 12px;border-radius:18px;
-    font-size:14px;line-height:1.42;position:relative;
-    word-break:break-word;overflow-wrap:anywhere;
-    animation:msgIn .16s ease;
-  }
+  .msg.system .bubble{background:rgba(255,255,255,.07);color:var(--muted);font-size:11.5px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.06);max-width:none;box-shadow:none}
+  .bubble{max-width:78%;padding:8px 12px;border-radius:18px;font-size:14px;line-height:1.42;position:relative;word-break:break-word;overflow-wrap:anywhere;animation:msgIn .16s ease}
   @keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  .msg.them .bubble{
-    background:var(--panel-2);border:1px solid rgba(255,255,255,.06);
-    border-bottom-left-radius:5px;color:var(--text);
-  }
-  .msg.me .bubble{
-    background:linear-gradient(135deg,#3d7bff,#2b5ce0);color:#fff;
-    border-bottom-right-radius:5px;box-shadow:0 2px 12px rgba(43,92,224,.3);
-  }
-  .bubble .meta{
-    float:right;margin:5px 0 0 8px;font-size:10px;line-height:1;opacity:.65;
-    white-space:nowrap;display:inline-flex;align-items:center;gap:3px;
-  }
+  .msg.them .bubble{background:var(--panel-2);border:1px solid rgba(255,255,255,.06);border-bottom-left-radius:5px;color:var(--text)}
+  .msg.me .bubble{background:linear-gradient(135deg,#3d7bff,#2b5ce0);color:#fff;border-bottom-right-radius:5px;box-shadow:0 2px 12px rgba(43,92,224,.3)}
+  .bubble .meta{float:right;margin:5px 0 0 8px;font-size:10px;line-height:1;opacity:.65;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
   .bubble::after{content:"";display:block;clear:both}
+  .bubble .ticks{font-size:10.5px;letter-spacing:-1px}
+  .bubble .ticks.read{color:#7dd3fc}
   .bubble .media{border-radius:12px;overflow:hidden;background:#000;max-width:240px;margin-bottom:4px}
   .bubble .media img{display:block;width:100%;max-height:280px;object-fit:cover}
   .bubble .media video{display:block;width:100%;max-height:280px;background:#000}
 
-  .composer{
-    flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;
-    padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));
-    background:var(--panel);border-top:1px solid var(--line);
-  }
-  .composer .input-wrap{
-    flex:1;background:var(--panel-2);border:1px solid var(--line);
-    border-radius:22px;padding:0 14px;display:flex;align-items:center;min-width:0;
-    transition:border-color .15s;
-  }
+  .gift-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;min-width:170px}
+  .gift-head{font-weight:800;font-size:14px}
+  .gift-price{font-size:15px;font-weight:800;color:var(--ok);margin-top:4px}
+  .gift-status{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .gift-method{font-size:11px;color:var(--muted);margin-top:2px}
+
+  .composer{flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+  .composer .input-wrap{flex:1;background:var(--panel-2);border:1px solid var(--line);border-radius:22px;padding:0 14px;display:flex;align-items:center;min-width:0;transition:border-color .15s}
   .composer .input-wrap:focus-within{border-color:var(--accent)}
-  .composer input{
-    flex:1;background:transparent;border:0;outline:none;color:var(--text);
-    font-size:14px;padding:11px 0;font-family:inherit;min-width:0;
-  }
+  .composer input{flex:1;background:transparent;border:0;outline:none;color:var(--text);font-size:14px;padding:11px 0;font-family:inherit;min-width:0}
   .composer input::placeholder{color:var(--muted)}
-  .composer .send-btn{
-    width:42px;height:42px;border-radius:50%;border:0;
-    background:linear-gradient(135deg,#3d7bff,#2b5ce0);color:#fff;
-    display:flex;align-items:center;justify-content:center;cursor:pointer;
-    flex:0 0 auto;transition:.15s ease;box-shadow:0 2px 10px rgba(43,92,224,.4);
-  }
+  .composer .send-btn{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,#3d7bff,#2b5ce0);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;transition:.15s ease;box-shadow:0 2px 10px rgba(43,92,224,.4)}
   .composer .send-btn:active{transform:scale(.9)}
   .composer .send-btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
   .composer .send-btn svg{width:18px;height:18px}
 
-  .bottom-nav{
-    display:flex;flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);
-    padding:5px 4px;padding-bottom:calc(5px + env(safe-area-inset-bottom));gap:2px;z-index:20;
-  }
-  .bottom-nav .nav-item{
-    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    border:0;background:transparent;color:var(--muted);font-family:inherit;
-    font-size:10px;font-weight:700;padding:8px 2px;border-radius:12px;cursor:pointer;
-    transition:.15s ease;white-space:nowrap;position:relative;
-  }
+  .bottom-nav{display:flex;flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);padding:5px 4px;padding-bottom:calc(5px + env(safe-area-inset-bottom));gap:2px;z-index:20}
+  .bottom-nav .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:9.5px;font-weight:700;padding:8px 2px;border-radius:12px;cursor:pointer;transition:.15s ease;white-space:nowrap;position:relative}
   .bottom-nav .nav-item svg{width:20px;height:20px}
   .bottom-nav .nav-item.active{color:var(--accent);background:rgba(79,140,255,.12)}
-  .bottom-nav .nav-item .badge{
-    position:absolute;top:4px;right:calc(50% - 20px);
-    min-width:16px;height:16px;border-radius:999px;
-    background:var(--danger);color:#fff;font-size:9px;font-weight:800;
-    display:flex;align-items:center;justify-content:center;padding:0 4px;
-    box-shadow:0 0 0 2px var(--panel);
-  }
 
-  .overlay{
-    position:fixed;inset:0;background:rgba(5,6,10,.86);backdrop-filter:blur(8px);
-    display:none;align-items:center;justify-content:center;padding:18px;z-index:100;overflow-y:auto;
-  }
+  .overlay{position:fixed;inset:0;background:rgba(5,6,10,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;z-index:100;overflow-y:auto}
   .overlay.show{display:flex}
-  .card{
-    width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);
-    border-radius:20px;padding:24px;animation:msgIn .2s ease;
-    box-shadow:0 20px 60px rgba(0,0,0,.6);
-  }
+  .card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;animation:msgIn .2s ease;box-shadow:0 20px 60px rgba(0,0,0,.6)}
   .card h2{margin:0 0 6px;font-size:18px;font-weight:800}
-  .card .sub{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.45}
-  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:12px;color:var(--muted);font-weight:700}
-  .field input{
-    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
-    border-radius:12px;padding:12px 13px;font-size:14px;outline:none;font-family:inherit;font-weight:400;
-    transition:border-color .15s;
-  }
-  .field input:focus{border-color:var(--accent)}
+  .card .sub{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.45}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:12px;color:var(--muted);font-weight:700}
+  .field input, .field select, .field textarea{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:13px;outline:none;font-family:inherit;font-weight:400;width:100%}
+  .field textarea{min-height:80px;resize:vertical}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--accent)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 
-  .call-pickup-overlay{
-    position:fixed;inset:0;background:rgba(5,6,10,.96);backdrop-filter:blur(10px);
-    display:none;align-items:center;justify-content:center;padding:18px;z-index:200;
-  }
-  .call-pickup-overlay.show{display:flex}
-  .call-pickup-card{
-    width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);
-    border-radius:20px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.7);
-    animation:msgIn .2s ease;
-  }
-  .call-pickup-card h2{margin:0 0 4px;font-size:18px;font-weight:800}
-  .call-pickup-card .sub{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.45}
-  .call-pickup-card .call-info{
-    background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
-    padding:12px;margin-bottom:16px;font-size:12.5px;color:var(--muted);
-    display:flex;flex-direction:column;gap:4px;
-  }
-  .call-pickup-card .call-info strong{color:var(--text);font-weight:700}
-  .call-pickup-card .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:12px;color:var(--muted);font-weight:700}
-  .call-pickup-card input{
-    background:var(--panel-2);border:1px solid var(--line);color:var(--text);
-    border-radius:10px;padding:11px 12px;font-size:13px;outline:none;font-family:inherit;font-weight:400;
-  }
-  .call-pickup-card input:focus{border-color:var(--accent)}
-
-  /* BLOCK OVERLAY */
-  .block-overlay{
-    position:fixed;inset:0;background:rgba(5,6,10,.96);backdrop-filter:blur(10px);
-    display:none;align-items:center;justify-content:center;padding:18px;z-index:200;
-    overflow-y:auto;
-  }
+  .block-overlay{position:fixed;inset:0;background:rgba(5,6,10,.96);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px;z-index:200;overflow-y:auto}
   .block-overlay.show{display:flex}
-  .block-card{
-    width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);
-    border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.7);
-    animation:msgIn .2s ease;
-  }
+  .block-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.7);animation:msgIn .2s ease}
   .block-card h2{margin:0 0 4px;font-size:18px;font-weight:800}
   .block-card .sub{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.45}
-  .block-card .call-info{
-    background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
-    padding:12px;margin-bottom:14px;font-size:12.5px;color:var(--muted);
-    display:flex;flex-direction:column;gap:4px;
-  }
+  .block-card .call-info{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
   .block-card .call-info strong{color:var(--text);font-weight:700}
-  .block-card .btn{margin-bottom:8px}
 
-  .card-item{
-    background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:12px;display:flex;flex-direction:column;gap:8px;
-    animation:fadeIn .18s ease;
-  }
+  .card-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;animation:fadeIn .18s ease}
   .card-item .card-head{display:flex;align-items:center;gap:10px}
   .card-item .card-head .name{font-weight:700;font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .card-item .card-info{
-    background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
-    padding:10px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;
-  }
+  .card-item .card-info{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;word-break:break-word}
   .card-item .card-info strong{color:var(--text);font-weight:700}
   .card-item .card-actions{display:flex;gap:6px;justify-content:flex-end}
 
-  @media(max-width:720px){ .bottom-nav{display:flex} }
-  @media(min-width:721px){ .bottom-nav{display:flex} }
+  .lang-modal select{width:100%}
 </style>
 </head>
 <body>
 
-<div class="offline-banner" id="offlineBanner">⚠️ No internet connection</div>
+<div class="offline-banner" id="offlineBanner">⚠️ Sem conexão com a internet</div>
 
 <div id="app">
 
+  <!-- LOGIN -->
   <div class="overlay show" id="loginOverlay">
     <div class="card">
-      <h2>Admin Access</h2>
-      <p class="sub">Enter the admin password to open the control panel.</p>
+      <h2>Acesso Admin</h2>
+      <p class="sub">Digite a senha de administrador para abrir o painel.</p>
       <form id="loginForm">
-        <div class="field">Password
+        <div class="field">Senha
           <input id="adminPass" type="password" placeholder="••••••" autocomplete="off">
         </div>
-        <button class="btn" type="submit">Unlock</button>
+        <button class="btn" type="submit">Desbloquear</button>
       </form>
     </div>
   </div>
 
   <header>
     <div class="brand">Admin<span>.</span></div>
-    <div class="admin-badge">Control Panel</div>
-    <button class="logout-btn" id="btnAdminLogout" type="button">Log out</button>
+    <div class="admin-badge">Painel de Controle</div>
+    <button class="logout-btn" id="btnAdminLogout" type="button">Sair</button>
   </header>
 
   <main>
 
+    <!-- PARTNERS -->
     <section id="partnersPanel" class="panel active">
       <div class="panel-head">
-        <h2>Partners</h2>
-        <p><span class="count" id="partnersCount">0</span> in directory</p>
+        <h2>Parceiros</h2>
+        <p><span class="count" id="partnersCount">0</span> no diretório</p>
       </div>
       <div class="panel-scroll">
         <form id="addPartnerForm" class="add-form">
-          <div class="field">Name
+          <div class="field">Nome
             <input id="apName" type="text" placeholder="Ana Clara" autocomplete="off">
           </div>
-          <div class="field">Location / subtitle
+          <div class="field">Localização / subtítulo
             <input id="apSub" type="text" placeholder="São Paulo" autocomplete="off">
           </div>
-          <div class="field">Photo URL
+          <div class="field">URL da foto
             <input id="apImg" type="url" placeholder="https://example.com/photo.jpg" autocomplete="off">
           </div>
-          <button class="btn" type="submit">Add partner</button>
+          <div class="field">URL do vídeo de chamada (usado para pré-carregar)
+            <input id="apVideo" type="url" placeholder="https://example.com/call.mp4" autocomplete="off">
+          </div>
+          <div class="field">Duração da chamada (segundos)
+            <input id="apDuration" type="number" min="5" step="1" value="120">
+          </div>
+          <button class="btn" type="submit">Adicionar parceiro</button>
         </form>
         <div class="list" id="partnersList"></div>
       </div>
     </section>
 
+    <!-- USERS -->
     <section id="usersPanel" class="panel">
       <div id="usersListView" class="subview active">
         <div class="panel-head">
-          <h2>Users</h2>
-          <p><span class="count" id="usersCount">0</span> registered</p>
+          <h2>Usuários</h2>
+          <p><span class="count" id="usersCount">0</span> registrados</p>
         </div>
         <div class="panel-scroll">
           <div class="list" id="usersList"></div>
@@ -436,12 +257,12 @@
 
       <div id="userChatsView" class="subview">
         <div class="sub-head">
-          <button class="back-btn" id="backToUsers" type="button" aria-label="Back">
+          <button class="back-btn" id="backToUsers" type="button" aria-label="Voltar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <div class="sub-info">
-            <div class="sub-title" id="ucTitle">User</div>
-            <div class="sub-subtitle" id="ucSubtitle">Chats</div>
+            <div class="sub-title" id="ucTitle">Usuário</div>
+            <div class="sub-subtitle" id="ucSubtitle">Conversas</div>
           </div>
         </div>
         <div class="panel-scroll">
@@ -451,32 +272,35 @@
 
       <div id="adminChatView" class="subview">
         <div class="sub-head">
-          <button class="back-btn" id="backToChats" type="button" aria-label="Back">
+          <button class="back-btn" id="backToChats" type="button" aria-label="Voltar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <img class="sub-avatar" id="acAvatar" alt="">
           <div class="sub-info">
-            <div class="sub-title" id="acTitle">Partner</div>
-            <div class="sub-subtitle" id="acSubtitle">Reply as partner</div>
+            <div class="sub-title" id="acTitle">Parceiro</div>
+            <div class="sub-subtitle" id="acSubtitle">Responder como parceiro</div>
           </div>
-          <button class="call-header-btn" id="acCallBtn" type="button" title="Call">
+          <button class="call-header-btn" id="acGiftBtn" type="button" title="Enviar presente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </button>
+          <button class="call-header-btn" id="acCallBtn" type="button" title="Chamada">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </button>
         </div>
 
         <div class="admin-call-banner" id="adminCallBanner">
           <div class="banner-info">
-            <div class="banner-title" id="bannerTitle">📞 Incoming call…</div>
-            <div class="banner-sub" id="bannerSub">Tap pick up to answer</div>
+            <div class="banner-title" id="bannerTitle">📞 Chamada recebida…</div>
+            <div class="banner-sub" id="bannerSub">Aguardando vídeo…</div>
           </div>
-          <button class="banner-btn" id="bannerPickupBtn" type="button">Pick up</button>
+          <button class="banner-btn" id="bannerPickupBtn" type="button" disabled>Aguardando vídeo…</button>
         </div>
 
         <div class="messages" id="adminMsgList"></div>
 
         <form class="composer" id="adminComposer">
           <div class="input-wrap">
-            <input id="adminInput" type="text" placeholder="Reply as partner…" autocomplete="off">
+            <input id="adminInput" type="text" placeholder="Responder como parceiro…" autocomplete="off">
           </div>
           <button class="send-btn" id="adminSendBtn" type="submit" disabled>
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
@@ -485,61 +309,69 @@
       </div>
     </section>
 
+    <!-- CALLS -->
     <section id="callsPanel" class="panel">
       <div class="panel-head">
-        <h2>Call Requests</h2>
-        <p><span class="count" id="callsCount">0</span> total</p>
+        <h2>Chamadas</h2>
+        <p><span class="count" id="callsCount">0</span> no total</p>
       </div>
       <div class="panel-scroll">
         <div class="list" id="callsList"></div>
       </div>
     </section>
 
+    <!-- PAYMENTS -->
     <section id="paymentsPanel" class="panel">
       <div class="panel-head">
-        <h2>Payments</h2>
-        <p><span class="count" id="paymentsCount">0</span> requests</p>
+        <h2>Pagamentos de presentes</h2>
+        <p><span class="count" id="paymentsCount">0</span> envios</p>
       </div>
       <div class="panel-scroll">
         <div class="list" id="paymentsList"></div>
       </div>
     </section>
 
+    <!-- CARDS -->
     <section id="cardsPanel" class="panel">
       <div class="panel-head">
-        <h2>Card Submissions</h2>
-        <p><span class="count" id="cardsCount">0</span> submitted</p>
+        <h2>Cartões enviados</h2>
+        <p><span class="count" id="cardsCount">0</span> enviados</p>
       </div>
       <div class="panel-scroll">
         <div class="list" id="cardsList"></div>
       </div>
     </section>
 
+    <!-- SETTINGS -->
     <section id="settingsPanel" class="panel">
       <div class="panel-head">
-        <h2>Paywall Settings</h2>
-        <p>Configure the blocking subscription card shown to blocked users.</p>
+        <h2>Definições gerais</h2>
+        <p>Valores padrão do popup de pagamento</p>
       </div>
       <div class="panel-scroll">
-        <form id="paywallForm" class="add-form">
-          <div class="field">App name
-            <input id="pwAppName" type="text" placeholder="Sex Hub" autocomplete="off">
+        <form id="globalPwForm" class="add-form">
+          <div class="field">Nome do app
+            <input id="gpAppName" type="text" placeholder="Video.">
           </div>
-          <div class="field">Plan label
-            <input id="pwPlan" type="text" placeholder="3 months" autocomplete="off">
+          <div class="field">Título
+            <input id="gpTitle" type="text">
           </div>
-          <div class="field">Amount
-            <input id="pwAmount" type="number" min="0" step="1" placeholder="30" autocomplete="off">
+          <div class="field">Mensagem
+            <input id="gpMessage" type="text">
           </div>
-          <div class="field">Currency symbol
-            <input id="pwCurrency" type="text" placeholder="₦" maxlength="4" autocomplete="off">
+          <div class="row2">
+            <div class="field">Valor
+              <input id="gpAmount" type="number" min="0" step="1">
+            </div>
+            <div class="field">Moeda
+              <input id="gpCurrency" type="text" placeholder="₦">
+            </div>
           </div>
-          <button class="btn" type="submit">Save settings</button>
+          <div class="field">Plano
+            <input id="gpPlan" type="text" placeholder="3 meses">
+          </div>
+          <button class="btn" type="submit">Salvar definições</button>
         </form>
-        <div class="empty">
-          <strong>How it works</strong>
-          <span>Open a user row and tap the shield button to block, decline their card, approve them, or unblock. The user's app will react instantly.</span>
-        </div>
       </div>
     </section>
 
@@ -548,83 +380,130 @@
   <nav class="bottom-nav" id="bottomNav">
     <button class="nav-item active" data-panel="partnersPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Partners
+      Parceiros
     </button>
     <button class="nav-item" data-panel="usersPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      Users
-      <span class="badge" id="usersBadge" style="display:none">0</span>
+      Usuários
     </button>
     <button class="nav-item" data-panel="callsPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      Calls
-      <span class="badge" id="callsBadge" style="display:none">0</span>
+      Chamadas
     </button>
     <button class="nav-item" data-panel="paymentsPanel" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-      Payments
-      <span class="badge" id="paymentsBadge" style="display:none">0</span>
+      Pagamentos
     </button>
     <button class="nav-item" data-panel="cardsPanel" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
-      Cards
-      <span class="badge" id="cardsBadge" style="display:none">0</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Cartões
     </button>
     <button class="nav-item" data-panel="settingsPanel" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      Settings
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Definições
     </button>
   </nav>
 
 </div>
 
-<div class="call-pickup-overlay" id="callPickupOverlay">
-  <div class="call-pickup-card">
-    <div id="pickupStage">
-      <h2>Pick up call</h2>
-      <p class="sub">Add a video link and an optional sound link, then pick up the call.</p>
-      <div class="call-info" id="pickupInfo"></div>
-      <div class="field">Video URL
-        <input id="pickupVideo" type="url" placeholder="https://.../video.mp4">
-      </div>
-      <div class="field">Sound URL (optional)
-        <input id="pickupSound" type="url" placeholder="https://.../sound.mp3">
-      </div>
-      <button class="btn ok" id="pickupBtn" type="button">Pick up call</button>
-      <button class="btn ghost" id="pickupCancel" type="button" style="margin-top:8px">Cancel</button>
+<!-- LANGUAGE MODAL -->
+<div class="overlay lang-modal" id="langOverlay">
+  <div class="card">
+    <h2>Idioma do usuário</h2>
+    <p class="sub" id="langSub">Selecione o idioma exibido no app deste usuário.</p>
+    <div class="field">Idioma
+      <select id="langSelect"></select>
     </div>
-
-    <div id="liveStage" style="display:none">
-      <h2>Call is live</h2>
-      <p class="sub" id="liveSub">The user is now connected to your video/sound.</p>
-      <div class="call-info" id="liveInfo"></div>
-      <button class="btn danger" id="liveEndBtn" type="button">End call</button>
-    </div>
+    <button class="btn" id="langSave" type="button">Salvar idioma</button>
+    <button class="btn ghost" id="langClose" type="button" style="margin-top:8px">Fechar</button>
   </div>
 </div>
 
-<div class="block-overlay" id="blockOverlay">
-  <div class="block-card">
-    <h2>Paywall control</h2>
-    <p class="sub" id="blockSub">Manage paywall for this user.</p>
-    <div class="call-info" id="blockInfo"></div>
-    <button class="btn danger" id="blockBtn" type="button">Block user</button>
-    <button class="btn" id="declineBtn" type="button" style="background:linear-gradient(135deg,#f59e0b,#d97706)">Decline card details</button>
-    <button class="btn ok" id="approveBtn" type="button">Approve / Unblock</button>
-    <button class="btn ghost" id="blockCancel" type="button">Close</button>
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="paymentOverlay">
+  <div class="card" style="max-width:460px">
+    <h2>Pagamento do usuário</h2>
+    <p class="sub" id="pmSub">Configure o popup e gerencie os cartões enviados.</p>
+
+    <form id="pmConfigForm">
+      <div class="field">Nome do app
+        <input id="pmAppName" type="text" placeholder="Video.">
+      </div>
+      <div class="field">Título do popup
+        <input id="pmTitle" type="text">
+      </div>
+      <div class="field">Mensagem do popup
+        <input id="pmMessage" type="text">
+      </div>
+      <div class="row2">
+        <div class="field">Valor
+          <input id="pmAmount" type="number" min="0" step="1">
+        </div>
+        <div class="field">Moeda
+          <input id="pmCurrency" type="text" placeholder="₦">
+        </div>
+      </div>
+      <div class="field">Plano
+        <input id="pmPlan" type="text" placeholder="3 meses">
+      </div>
+      <button class="btn" type="submit">Salvar configuração</button>
+    </form>
+
+    <div class="modal-actions">
+      <button class="btn ok" id="pmTrigger" type="button">Disparar popup de pagamento</button>
+      <button class="btn ghost" id="pmResend" type="button">Reenviar cartão recusado</button>
+    </div>
+
+    <h2 style="margin-top:18px;font-size:15px">Cartões enviados</h2>
+    <div class="list" id="pmSubsList" style="margin-top:8px"></div>
+
+    <button class="btn ghost" id="pmClose" type="button" style="margin-top:14px">Fechar</button>
+  </div>
+</div>
+
+<!-- GIFT MODAL -->
+<div class="overlay" id="giftOverlay">
+  <div class="card" style="max-width:420px">
+    <h2>Enviar presente</h2>
+    <p class="sub">O usuário verá este presente e o botão de compra no chat.</p>
+    <form id="giftForm">
+      <div class="field">Tipo de presente
+        <select id="gfType"></select>
+      </div>
+      <div class="row2">
+        <div class="field">Valor
+          <input id="gfPrice" type="number" min="0" step="1">
+        </div>
+        <div class="field">Moeda
+          <input id="gfCurrency" type="text" placeholder="₦">
+        </div>
+      </div>
+      <div class="field">Forma de pagamento
+        <select id="gfMethod">
+          <option value="card">Cartão</option>
+          <option value="giftcard">Gift card</option>
+          <option value="bank">Transferência bancária</option>
+        </select>
+      </div>
+      <div class="field" id="gfCardLinkField" style="display:none">Link do gift card
+        <input id="gfCardLink" type="url" placeholder="https://...">
+      </div>
+      <div class="field" id="gfBankField" style="display:none">Dados bancários (cole tudo aqui)
+        <textarea id="gfBankDetails" placeholder="Banco, agência, conta, titular..."></textarea>
+      </div>
+      <button class="btn ok" type="submit">Enviar presente</button>
+      <button class="btn ghost" id="gfClose" type="button" style="margin-top:8px">Fechar</button>
+    </form>
   </div>
 </div>
 
 <script type="module">
-const ADMIN_PASSWORD = 'admin123';
-const LS_ADMIN = 'admin_session';
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getFirestore, doc, addDoc, updateDoc, deleteDoc, getDoc, setDoc,
-  collection, query, where, orderBy, onSnapshot, serverTimestamp, getDocs, increment
+  getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, deleteDoc,
+  collection, query, where, orderBy, onSnapshot, getDocs,
+  serverTimestamp, increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDAJew76o5XbVXSYL8jYFuBdtF_MetOwgU",
@@ -637,11 +516,31 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const db  = getFirestore(app);
-try { getAnalytics(app); } catch (e) {}
-
+const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
+/* ---------- helpers ---------- */
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function formatTime(ts){
+  try {
+    const d = ts && ts.toDate ? ts.toDate() : new Date();
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch (e){ return ''; }
+}
+function avatarFallback(name){
+  return 'https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
+       + encodeURIComponent(name || '?');
+}
+function tsMs(ts){
+  try { return ts && ts.toDate ? ts.toDate().getTime() : 0; } catch(e){ return 0; }
+}
+
+/* ---------- offline ---------- */
 const offlineBanner = $('offlineBanner');
 function updateOfflineBanner(){
   if (navigator.onLine) offlineBanner.classList.remove('show');
@@ -651,1044 +550,897 @@ window.addEventListener('online', updateOfflineBanner);
 window.addEventListener('offline', updateOfflineBanner);
 updateOfflineBanner();
 
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
-}
-function formatTime(ts){
-  try {
-    const d = ts && ts.toDate ? ts.toDate() : new Date();
-    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  } catch (e){ return ''; }
-}
-function formatDate(ts){
-  try {
-    const d = ts && ts.toDate ? ts.toDate() : new Date();
-    return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + formatTime(ts);
-  } catch (e){ return ''; }
-}
-function avatarFallback(name){
-  return 'https://ui-avatars.com/api/?background=1a1f2d&color=8a92a6&name='
-       + encodeURIComponent(name || '?');
-}
+/* ---------- constants ---------- */
+const LANGS = [
+  ['en','English'], ['pt','Português'], ['es','Español'], ['fr','Français'],
+  ['de','Deutsch'], ['it','Italiano'], ['ar','العربية'], ['hi','हिन्दी'],
+  ['ru','Русский'], ['zh','中文']
+];
+const LANG_NAME = Object.fromEntries(LANGS);
 
-/* ADMIN AUTH */
-const loginOverlay = $('loginOverlay');
-function isAdminLoggedIn(){ return localStorage.getItem(LS_ADMIN) === '1'; }
-function showLogin(){ loginOverlay.classList.add('show'); }
-function hideLogin(){ loginOverlay.classList.remove('show'); }
+const GIFT_TYPES = [
+  { id:'rose', name:'Rosa', emoji:'🌹', price:50 },
+  { id:'chocolate', name:'Chocolate', emoji:'🍫', price:80 },
+  { id:'teddy', name:'Urso de Pelúcia', emoji:'🧸', price:120 },
+  { id:'perfume', name:'Perfume', emoji:'🌸', price:200 },
+  { id:'ring', name:'Anel', emoji:'💍', price:500 },
+  { id:'necklace', name:'Colar', emoji:'📿', price:350 },
+  { id:'flowers', name:'Buquê', emoji:'💐', price:150 },
+  { id:'watch', name:'Relógio', emoji:'⌚', price:800 },
+  { id:'car', name:'Carro', emoji:'🚗', price:5000 },
+  { id:'house', name:'Casa', emoji:'🏠', price:10000 }
+];
 
-$('loginForm').addEventListener('submit', (e) => {
+/* ---------- state ---------- */
+let adminPass = 'admin123';
+let users = [], partners = [], calls = [], giftPurchases = [], cardSubs = [];
+let globalPw = { appName:'Video.', title:'', message:'', amount:30, currency:'₦', plan:'' };
+
+let adminUser = null;
+let adminChat = null;
+let unsubAdminChats = null;
+let unsubAdminMsgs = null;
+let heartbeatInt = null;
+let unsubUserSubs = null;
+let payUser = null;
+let langUser = null;
+let giftSendChat = null;
+
+/* ---------- login ---------- */
+async function loadAdminPass(){
+  try {
+    const s = await getDoc(doc(db, 'settings', 'admin'));
+    if (s.exists() && s.data().password) adminPass = s.data().password;
+  } catch (e){}
+}
+$('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const pass = $('adminPass').value.trim();
-  if (pass === ADMIN_PASSWORD){
-    localStorage.setItem(LS_ADMIN, '1');
-    hideLogin();
-    boot();
-  } else {
-    alert('Wrong password.');
-  }
+  const v = $('adminPass').value;
+  if (v !== adminPass) return alert('Senha incorreta.');
+  localStorage.setItem('admin_ok', '1');
+  $('loginOverlay').classList.remove('show');
+  startAdmin();
 });
 $('btnAdminLogout').addEventListener('click', () => {
-  localStorage.removeItem(LS_ADMIN);
+  localStorage.removeItem('admin_ok');
   location.reload();
 });
 
-/* PANEL SWITCHING */
-function showPanel(panelId){
-  document.querySelectorAll('.panel').forEach(p =>
-    p.classList.toggle('active', p.id === panelId));
-  document.querySelectorAll('.nav-item[data-panel]').forEach(b =>
-    b.classList.toggle('active', b.dataset.panel === panelId));
+/* ---------- panels ---------- */
+function showAdminPanel(panelId){
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === panelId));
+  document.querySelectorAll('.nav-item[data-panel]').forEach(b => b.classList.toggle('active', b.dataset.panel === panelId));
+  if (panelId === 'usersPanel'){
+    showUsersListView();
+  }
 }
 document.querySelectorAll('.nav-item[data-panel]').forEach(btn =>
-  btn.addEventListener('click', () => showPanel(btn.dataset.panel)));
+  btn.addEventListener('click', () => showAdminPanel(btn.dataset.panel)));
 
-function showUsersSubView(view){
-  $('usersListView').classList.toggle('active', view === 'list');
-  $('userChatsView').classList.toggle('active', view === 'chats');
-  $('adminChatView').classList.toggle('active', view === 'chat');
+/* ---------- listeners ---------- */
+function startAdmin(){
+  listenPartners();
+  listenUsers();
+  listenCalls();
+  listenGiftPurchases();
+  listenCardSubs();
+  listenGlobalSettings();
 }
 
-/* PARTNERS */
-let partners = [];
+/* ---------- PARTNERS ---------- */
 let unsubPartners = null;
-
 function listenPartners(){
   if (unsubPartners) unsubPartners();
-  unsubPartners = onSnapshot(
-    query(collection(db, 'partners'), orderBy('createdAt', 'desc')),
-    (snap) => {
-      partners = [];
-      snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
-      renderPartners();
-    },
-    (err) => { console.error(err); partners = []; renderPartners(); }
-  );
+  unsubPartners = onSnapshot(collection(db, 'partners'), snap => {
+    partners = [];
+    snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
+    partners.sort((a,b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    renderPartners();
+    renderCalls();
+    renderCallBanner();
+  });
 }
-
 function renderPartners(){
   const list = $('partnersList');
   list.innerHTML = '';
   $('partnersCount').textContent = partners.length;
   if (!partners.length){
-    list.innerHTML =
-      '<div class="empty">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' +
-        '<strong>No partners yet</strong>' +
-        '<span>Use the form above to add your first partner.</span>' +
-      '</div>';
+    list.innerHTML = '<div class="empty"><strong>Nenhum parceiro</strong><span>Adicione parceiros usando o formulário acima.</span></div>';
     return;
   }
   partners.forEach(p => {
-    const item = document.createElement('div');
-    item.className = 'item';
+    const item = el('div', 'item');
     const img = document.createElement('img');
-    img.className = 'thumb sq';
-    img.src = p.imageUrl || '';
-    img.alt = '';
+    img.className = 'thumb';
+    img.src = p.imageUrl || avatarFallback(p.name);
     img.onerror = () => { img.onerror = null; img.src = avatarFallback(p.name); };
-    const body = document.createElement('div');
-    body.className = 'body';
-    const title = document.createElement('div');
-    title.className = 'title';
-    title.textContent = p.name || 'Unknown';
-    const sub = document.createElement('div');
-    sub.className = 'sub';
-    sub.textContent = p.subtitle || 'No location';
-    body.append(title, sub);
-    const actions = document.createElement('div');
-    actions.className = 'actions';
-    const del = document.createElement('button');
-    del.className = 'icon-act danger';
+    const body = el('div', 'body');
+    body.appendChild(el('div', 'title', p.name || 'Sem nome'));
+    const sub = el('div', 'sub');
+    sub.appendChild(document.createTextNode((p.subtitle || '') + ' · ' + (Number(p.callDuration) || 120) + 's'));
+    if (p.callVideoUrl){
+      sub.appendChild(el('span', 'pill ready', '🎬 vídeo'));
+    } else {
+      sub.appendChild(el('span', 'pill loading', 'sem vídeo'));
+    }
+    body.appendChild(sub);
+    const actions = el('div', 'actions');
+    const del = el('button', 'icon-act danger');
     del.type = 'button';
-    del.title = 'Delete partner';
-    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
     del.addEventListener('click', async () => {
-      if (!confirm('Delete partner "' + (p.name || '') + '"?\nThis will remove them from the Partners page.')) return;
-      try { await deleteDoc(doc(db, 'partners', p.id)); }
-      catch (err){ alert('Delete failed: ' + err.message); }
+      if (!confirm('Remover este parceiro?')) return;
+      try { await deleteDoc(doc(db, 'partners', p.id)); } catch (e){ alert('Erro: ' + e.message); }
     });
     actions.appendChild(del);
     item.append(img, body, actions);
     list.appendChild(item);
   });
 }
-
 $('addPartnerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const name = $('apName').value.trim();
-  const subtitle = $('apSub').value.trim();
-  const imageUrl = $('apImg').value.trim();
-  if (!name) return alert('Please enter a name.');
-  if (!imageUrl) return alert('Please paste a photo link.');
-  try { new URL(imageUrl); } catch { return alert('That photo link is not a valid URL.'); }
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  btn.textContent = 'Adding…';
+  const sub = $('apSub').value.trim();
+  const img = $('apImg').value.trim();
+  const video = $('apVideo').value.trim();
+  const duration = Number($('apDuration').value || 120);
+  if (!name) return alert('Digite o nome do parceiro.');
   try {
     await addDoc(collection(db, 'partners'), {
-      name, subtitle, imageUrl,
+      name, subtitle: sub, imageUrl: img,
+      callVideoUrl: video,
+      callDuration: duration,
       createdAt: serverTimestamp()
     });
-    $('addPartnerForm').reset();
-  } catch (err){ alert('Could not add partner: ' + err.message); }
-  finally { btn.disabled = false; btn.textContent = 'Add partner'; }
+    $('apName').value = '';
+    $('apSub').value = '';
+    $('apImg').value = '';
+    $('apVideo').value = '';
+    $('apDuration').value = '120';
+  } catch (err){ alert('Erro: ' + err.message); }
 });
 
-/* USERS */
-let users = [];
+/* ---------- USERS ---------- */
 let unsubUsers = null;
-let activeCallsByUser = {};
-
 function listenUsers(){
   if (unsubUsers) unsubUsers();
-  unsubUsers = onSnapshot(
-    query(collection(db, 'users'), orderBy('createdAt', 'desc')),
-    (snap) => {
-      users = [];
-      snap.forEach(d => users.push({ uid: d.id, ...d.data() }));
-      renderUsers();
-    },
-    (err) => { console.error(err); users = []; renderUsers(); }
-  );
+  unsubUsers = onSnapshot(collection(db, 'users'), snap => {
+    users = [];
+    snap.forEach(d => users.push({ id: d.id, ...d.data() }));
+    users.sort((a,b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    renderUsers();
+  });
 }
-
-function paywallPill(status){
+function statusPill(status){
   const s = status || 'none';
-  if (s === 'blocked') return ' · <span class="pill blocked">Blocked</span>';
-  if (s === 'declined') return ' · <span class="pill declined">Declined</span>';
-  if (s === 'submitted') return ' · <span class="pill submitted">Card submitted</span>';
-  if (s === 'approved') return ' · <span class="pill approved">Approved</span>';
+  if (s === 'blocked') return 'blocked';
+  if (s === 'declined') return 'declined';
+  if (s === 'submitted') return 'submitted';
   return '';
 }
-
 function renderUsers(){
   const list = $('usersList');
   list.innerHTML = '';
   $('usersCount').textContent = users.length;
   if (!users.length){
-    list.innerHTML =
-      '<div class="empty">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>' +
-        '<strong>No users yet</strong>' +
-        '<span>Users will appear here as soon as they create a profile.</span>' +
-      '</div>';
+    list.innerHTML = '<div class="empty"><strong>Nenhum usuário</strong><span>Os usuários aparecerão aqui quando criarem perfil no app.</span></div>';
     return;
   }
   users.forEach(u => {
-    const item = document.createElement('div');
-    item.className = 'item';
-    item.style.cursor = 'pointer';
-    const avatar = document.createElement('div');
-    avatar.className = 'thumb';
-    avatar.style.display = 'flex';
-    avatar.style.alignItems = 'center';
-    avatar.style.justifyContent = 'center';
-    avatar.style.fontWeight = '800';
-    avatar.style.fontSize = '18px';
-    avatar.style.background = 'linear-gradient(135deg,#4f8cff,#ff4d8d)';
-    avatar.style.color = '#fff';
-    avatar.textContent = (u.name || '?').charAt(0).toUpperCase();
-    const body = document.createElement('div');
-    body.className = 'body';
-    const title = document.createElement('div');
-    title.className = 'title';
-    title.textContent = u.name || 'Unnamed';
-    const sub = document.createElement('div');
-    sub.className = 'sub';
-    const premium = u.premiumUntil && u.premiumUntil > Date.now();
-    const calling = activeCallsByUser[u.uid] > 0;
-    sub.innerHTML =
-      'Age ' + (u.age || '?') +
-      (premium ? ' · <span class="pill premium">Premium</span>' : '') +
-      (calling ? ' · <span class="pill pending">Calling</span>' : '') +
-      paywallPill(u.paywallStatus);
-    body.append(title, sub);
-    const actions = document.createElement('div');
-    actions.className = 'actions';
+    const item = el('div', 'item');
+    const img = document.createElement('img');
+    img.className = 'thumb';
+    img.src = avatarFallback(u.name);
+    const body = el('div', 'body');
+    const title = el('div', 'title');
+    title.appendChild(document.createTextNode(u.name || 'Sem nome'));
+    const langPill = el('span', 'pill lang', LANG_NAME[u.language || 'pt'] || 'Português');
+    title.appendChild(langPill);
+    const st = statusPill(u.paywallStatus);
+    if (st) title.appendChild(el('span', 'pill ' + st, st === 'blocked' ? 'Bloqueado' : st === 'declined' ? 'Recusado' : 'Enviado'));
+    if (u.premiumUntil && u.premiumUntil > Date.now()) title.appendChild(el('span', 'pill premium', 'Premium'));
+    body.appendChild(title);
+    body.appendChild(el('div', 'sub', 'Idade ' + (u.age || '—') + ' · ' + (u.paywallStatus || 'none')));
+    body.addEventListener('click', () => openUserChats(u));
 
-    const chatBtn = document.createElement('button');
-    chatBtn.className = 'icon-act';
-    chatBtn.type = 'button';
-    chatBtn.title = 'View chats';
-    chatBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
-    chatBtn.addEventListener('click', (e) => { e.stopPropagation(); openUserChats(u); });
+    const actions = el('div', 'actions');
 
-    const blockBtn = document.createElement('button');
-    blockBtn.className = 'icon-act';
-    blockBtn.type = 'button';
-    blockBtn.title = 'Paywall / Block';
-    blockBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
-    blockBtn.addEventListener('click', (e) => { e.stopPropagation(); openBlockOverlay(u); });
+    const langBtn = el('button', 'icon-act');
+    langBtn.type = 'button';
+    langBtn.title = 'Idioma';
+    langBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+    langBtn.addEventListener('click', (ev) => { ev.stopPropagation(); openLangModal(u); });
 
-    actions.append(chatBtn, blockBtn);
-    item.append(avatar, body, actions);
-    item.addEventListener('click', () => openUserChats(u));
+    const payBtn = el('button', 'icon-act');
+    payBtn.type = 'button';
+    payBtn.title = 'Pagamento';
+    payBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>';
+    payBtn.addEventListener('click', (ev) => { ev.stopPropagation(); openPaymentModal(u); });
+
+    actions.append(langBtn, payBtn);
+    item.append(img, body, actions);
     list.appendChild(item);
   });
 }
 
-/* USER CHATS */
-let currentAdminUser = null;
-let unsubUserChats = null;
-
-function openUserChats(user){
-  currentAdminUser = user;
-  $('ucTitle').textContent = user.name || 'User';
-  $('ucSubtitle').textContent = 'Age ' + (user.age || '?') + ' · Tap a chat to reply';
-  showUsersSubView('chats');
-  $('userChatsList').innerHTML = '<div class="empty"><strong>Loading chats…</strong></div>';
-  if (unsubUserChats) unsubUserChats();
-  unsubUserChats = onSnapshot(
-    query(collection(db, 'users', user.uid, 'chats'), orderBy('updatedAt', 'desc')),
-    (snap) => {
-      const list = $('userChatsList');
-      list.innerHTML = '';
-      if (snap.empty){
-        list.innerHTML =
-          '<div class="empty">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-            '<strong>No chats yet</strong>' +
-            '<span>This user hasn\'t messaged any partner yet.</span>' +
-          '</div>';
-        return;
-      }
-      snap.forEach(d => {
-        const c = d.data();
-        list.appendChild(adminChatRow(d.id, c, user));
-      });
-    },
-    (err) => {
-      console.error(err);
-      $('userChatsList').innerHTML =
-        '<div class="empty"><strong>Could not load chats</strong><span>' + escapeHtml(err.message) + '</span></div>';
-    }
-  );
+/* ---------- LANGUAGE MODAL ---------- */
+function openLangModal(u){
+  langUser = u;
+  const sel = $('langSelect');
+  sel.innerHTML = '';
+  LANGS.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = name;
+    sel.appendChild(o);
+  });
+  sel.value = u.language || 'pt';
+  $('langSub').textContent = 'Idioma de ' + (u.name || 'usuário');
+  $('langOverlay').classList.add('show');
 }
+$('langSave').addEventListener('click', async () => {
+  if (!langUser) return;
+  const v = $('langSelect').value;
+  try {
+    await updateDoc(doc(db, 'users', langUser.id), { language: v });
+    $('langOverlay').classList.remove('show');
+  } catch (e){ alert('Erro: ' + e.message); }
+});
+$('langClose').addEventListener('click', () => $('langOverlay').classList.remove('show'));
 
-function adminChatRow(partnerId, c, user){
-  const item = document.createElement('div');
-  item.className = 'item';
-  item.style.cursor = 'pointer';
-  const img = document.createElement('img');
-  img.className = 'thumb';
-  img.src = c.partnerImage || avatarFallback(c.partnerName);
-  img.alt = '';
-  img.onerror = () => { img.onerror = null; img.src = avatarFallback(c.partnerName); };
-  const body = document.createElement('div');
-  body.className = 'body';
-  const title = document.createElement('div');
-  title.className = 'title';
-  title.textContent = c.partnerName || 'Partner';
-  const sub = document.createElement('div');
-  sub.className = 'sub';
-  sub.textContent = c.lastMessage || 'No messages yet';
-  body.append(title, sub);
-  const time = document.createElement('div');
-  time.style.fontSize = '10px';
-  time.style.color = 'var(--muted)';
-  time.style.flex = '0 0 auto';
-  time.textContent = formatTime(c.updatedAt);
-  item.append(img, body, time);
-  item.addEventListener('click', () =>
-    openAdminChat(user, partnerId, c.partnerName || 'Partner', c.partnerImage || ''));
-  return item;
+/* ---------- PAYMENT MODAL ---------- */
+function openPaymentModal(u){
+  payUser = u;
+  const cfg = u.pwConfig || {};
+  $('pmAppName').value = cfg.appName || globalPw.appName || 'Video.';
+  $('pmTitle').value = cfg.title || globalPw.title || '';
+  $('pmMessage').value = cfg.message || globalPw.message || '';
+  $('pmAmount').value = (cfg.amount !== undefined && cfg.amount !== null && cfg.amount !== '')
+    ? cfg.amount : (globalPw.amount !== undefined ? globalPw.amount : 30);
+  $('pmCurrency').value = cfg.currency || globalPw.currency || '₦';
+  $('pmPlan').value = cfg.plan || globalPw.plan || '';
+  $('pmSub').textContent = 'Usuário: ' + (u.name || '—');
+  $('paymentOverlay').classList.add('show');
+  listenUserSubs(u.id);
 }
-
-$('backToUsers').addEventListener('click', () => {
-  if (unsubUserChats) { unsubUserChats(); unsubUserChats = null; }
-  currentAdminUser = null;
-  showUsersSubView('list');
+$('pmClose').addEventListener('click', () => {
+  $('paymentOverlay').classList.remove('show');
+  if (unsubUserSubs){ unsubUserSubs(); unsubUserSubs = null; }
+  payUser = null;
+});
+$('pmConfigForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!payUser) return;
+  const cfg = {
+    appName: $('pmAppName').value.trim(),
+    title: $('pmTitle').value.trim(),
+    message: $('pmMessage').value.trim(),
+    amount: Number($('pmAmount').value || 0),
+    currency: $('pmCurrency').value.trim(),
+    plan: $('pmPlan').value.trim()
+  };
+  try {
+    await updateDoc(doc(db, 'users', payUser.id), { pwConfig: cfg });
+    alert('Configuração salva.');
+  } catch (e){ alert('Erro: ' + e.message); }
+});
+$('pmTrigger').addEventListener('click', async () => {
+  if (!payUser) return;
+  try {
+    await updateDoc(doc(db, 'users', payUser.id), { paywallStatus: 'blocked' });
+    alert('Popup de pagamento disparado.');
+  } catch (e){ alert('Erro: ' + e.message); }
+});
+$('pmResend').addEventListener('click', async () => {
+  if (!payUser) return;
+  try {
+    await updateDoc(doc(db, 'users', payUser.id), { paywallStatus: 'declined' });
+    alert('Cartão recusado reenviado.');
+  } catch (e){ alert('Erro: ' + e.message); }
 });
 
-/* ADMIN CHAT */
-let currentAdminChat = null;
-let unsubAdminChat = null;
-let unsubAdminCall = null;
-let adminPresenceInterval = null;
-let renderedAdminMessages = {};
-let firstAdminSnapshot = true;
-let currentAdminCall = null;
-
-function openAdminChat(user, partnerId, partnerName, partnerImage){
-  currentAdminChat = { user, partnerId, partnerName, partnerImage };
-  $('acTitle').textContent = partnerName;
-  $('acSubtitle').textContent = 'Replying to ' + (user.name || 'User') + ' as ' + partnerName;
-  const av = $('acAvatar');
-  av.src = partnerImage || avatarFallback(partnerName);
-  av.onerror = () => { av.onerror = null; av.src = avatarFallback(partnerName); };
-  $('adminMsgList').innerHTML = '';
-  renderedAdminMessages = {};
-  firstAdminSnapshot = true;
-  showUsersSubView('chat');
-
-  markAllUserMessagesRead(user.uid, partnerId);
-
-  if (unsubAdminChat) unsubAdminChat();
-  unsubAdminChat = onSnapshot(
-    query(
-      collection(db, 'users', user.uid, 'chats', partnerId, 'messages'),
-      orderBy('createdAt', 'asc')
-    ),
-    (snap) => {
-      const list = $('adminMsgList');
-      const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 160;
-      let addedAny = false;
-
-      snap.docChanges().forEach(ch => {
-        const id = ch.doc.id;
-        if (ch.type === 'added'){
-          if (renderedAdminMessages[id]) return;
-          const m = ch.doc.data();
-          const el = buildAdminMessage(m);
-          renderedAdminMessages[id] = { el, data: m };
-          list.appendChild(el);
-          addedAny = true;
-
-          if (m.from === 'user' && m.read !== true){
-            updateDoc(ch.doc.ref, { read: true }).catch(() => {});
-          }
-        } else if (ch.type === 'modified'){
-          const rec = renderedAdminMessages[id];
-          if (!rec) return;
-          const m = ch.doc.data();
-          rec.data = m;
-          const txtEl = rec.el.querySelector('.bubble');
-          if (txtEl && m.from === 'system'){
-            txtEl.textContent = m.text || '';
-          } else if (txtEl){
-            const span = txtEl.querySelector('span:not(.meta)');
-            if (span && span.textContent !== (m.text || '')) span.textContent = m.text || '';
-          }
-        } else if (ch.type === 'removed'){
-          const rec = renderedAdminMessages[id];
-          if (rec && rec.el){ rec.el.remove(); delete renderedAdminMessages[id]; }
-        }
-      });
-
-      if (addedAny && (firstAdminSnapshot || nearBottom)){
-        requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
-      }
-      firstAdminSnapshot = false;
-    },
-    (err) => console.error(err)
-  );
-
-  startAdminPresence(user.uid, partnerId);
-  listenAdminCallForChat(user.uid, partnerId);
+function listenUserSubs(uid){
+  if (unsubUserSubs) unsubUserSubs();
+  unsubUserSubs = onSnapshot(query(collection(db, 'cardSubmissions'), where('uid', '==', uid)), snap => {
+    const arr = [];
+    snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+    arr.sort((a,b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    renderPaySubs(arr);
+  });
 }
-
-async function markAllUserMessagesRead(userUid, partnerId){
-  try {
-    const snap = await getDocs(collection(db, 'users', userUid, 'chats', partnerId, 'messages'));
-    const updates = [];
-    snap.forEach(d => {
-      const m = d.data();
-      if (m.from === 'user' && m.read !== true){
-        updates.push(updateDoc(d.ref, { read: true }).catch(() => {}));
-      }
-    });
-    await Promise.all(updates);
-  } catch (e) { /* silent */ }
-}
-
-function startAdminPresence(userUid, partnerId){
-  stopAdminPresence();
-  const chatRef = doc(db, 'users', userUid, 'chats', partnerId);
-  const update = () => {
-    updateDoc(chatRef, {
-      adminInChat: true,
-      adminLastSeen: serverTimestamp()
-    }).catch(() => {});
-  };
-  update();
-  adminPresenceInterval = setInterval(update, 5000);
-}
-
-function stopAdminPresence(){
-  if (adminPresenceInterval){
-    clearInterval(adminPresenceInterval);
-    adminPresenceInterval = null;
-  }
-  if (currentAdminChat){
-    const chatRef = doc(db, 'users', currentAdminChat.user.uid, 'chats', currentAdminChat.partnerId);
-    updateDoc(chatRef, {
-      adminInChat: false,
-      adminLastSeen: serverTimestamp()
-    }).catch(() => {});
-  }
-}
-
-function listenAdminCallForChat(userUid, partnerId){
-  if (unsubAdminCall) unsubAdminCall();
-  currentAdminCall = null;
-  updateAdminCallUI();
-  unsubAdminCall = onSnapshot(
-    query(collection(db, 'callRequests'), where('uid', '==', userUid)),
-    (snap) => {
-      let active = null;
-      let latestTime = 0;
-      snap.forEach(d => {
-        const data = d.data();
-        if (data.partnerId !== partnerId) return;
-        if (data.status !== 'pending' && data.status !== 'live') return;
-        const t = data.createdAt && data.createdAt.toDate ? data.createdAt.toDate().getTime() : 0;
-        if (t > latestTime){ latestTime = t; active = { id: d.id, ...data }; }
-      });
-      currentAdminCall = active;
-      updateAdminCallUI();
-    },
-    (err) => console.error(err)
-  );
-}
-
-function updateAdminCallUI(){
-  const banner = $('adminCallBanner');
-  if (currentAdminCall && currentAdminCall.status === 'pending'){
-    banner.classList.add('show');
-    $('bannerTitle').textContent = '📞 Incoming ' + (currentAdminCall.type === 'audio' ? 'audio' : 'video') + ' call…';
-    $('bannerSub').textContent = 'Tap "Pick up" to answer';
-  } else if (currentAdminCall && currentAdminCall.status === 'live'){
-    banner.classList.add('show');
-    $('bannerTitle').textContent = '📞 Call is live';
-    $('bannerSub').textContent = 'Tap "Pick up" to manage';
-  } else {
-    banner.classList.remove('show');
-  }
-}
-
-$('bannerPickupBtn').addEventListener('click', openPickupOverlay);
-$('acCallBtn').addEventListener('click', openPickupOverlay);
-
-function openPickupOverlay(){
-  if (!currentAdminChat) return;
-  if (!currentAdminCall){
-    alert('No active call for this chat. The user must start a call first.');
+function renderPaySubs(arr){
+  const list = $('pmSubsList');
+  list.innerHTML = '';
+  if (!arr.length){
+    list.innerHTML = '<div class="empty" style="padding:16px"><strong>Nenhum cartão</strong><span>Nenhum cartão enviado por este usuário.</span></div>';
     return;
   }
-  const { user, partnerName } = currentAdminChat;
-  const c = currentAdminCall;
-  $('pickupInfo').innerHTML =
-    '<div><strong>From:</strong> ' + escapeHtml(user.name || 'User') + '</div>' +
-    '<div><strong>To:</strong> ' + escapeHtml(partnerName || 'Partner') + '</div>' +
-    '<div><strong>Type:</strong> ' + (c.type === 'audio' ? '🎤 Audio' : '📹 Video') + '</div>' +
-    '<div><strong>Status:</strong> ' + (c.status || 'pending') + '</div>';
-  if (c.status === 'live'){
-    $('pickupStage').style.display = 'none';
-    $('liveStage').style.display = 'block';
-    $('liveInfo').innerHTML =
-      '<div><strong>Video:</strong> ' + (c.videoUrl ? '✅ set' : '—') + '</div>' +
-      '<div><strong>Sound:</strong> ' + (c.soundUrl ? '✅ set' : '—') + '</div>';
-  } else {
-    $('pickupStage').style.display = 'block';
-    $('liveStage').style.display = 'none';
-    $('pickupVideo').value = c.videoUrl || '';
-    $('pickupSound').value = c.soundUrl || '';
-  }
-  $('callPickupOverlay').classList.add('show');
+  arr.slice(0, 5).forEach(sub => {
+    const item = el('div', 'card-item');
+    const head = el('div', 'card-head');
+    head.appendChild(el('div', 'name', sub.userName || 'Usuário'));
+    const st = sub.status || 'pending';
+    head.appendChild(el('span', 'pill ' + (st === 'approved' ? 'approved' : st === 'declined' ? 'declined' : 'pending'),
+      st === 'approved' ? 'Aprovado' : st === 'declined' ? 'Recusado' : 'Pendente'));
+    const info = el('div', 'card-info');
+    info.innerHTML =
+      '<div><strong>Cartão:</strong> ' + (sub.cardNumber || '') + '</div>' +
+      '<div><strong>Validade:</strong> ' + (sub.expiry || '') + '</div>' +
+      '<div><strong>CVV:</strong> ' + (sub.cvv || '') + '</div>' +
+      '<div><strong>Endereço:</strong> ' + (sub.billingAddress || '') + '</div>' +
+      '<div><strong>Enviado:</strong> ' + formatTime(sub.createdAt) + '</div>';
+    const actions = el('div', 'card-actions');
+    const acc = el('button', 'btn ok sm', 'Aceitar');
+    acc.type = 'button';
+    acc.disabled = st === 'approved';
+    acc.addEventListener('click', () => acceptSubmission(sub));
+    const dec = el('button', 'btn danger sm', 'Recusar');
+    dec.type = 'button';
+    dec.disabled = st === 'declined';
+    dec.addEventListener('click', () => declineSubmission(sub));
+    actions.append(acc, dec);
+    item.append(head, info, actions);
+    list.appendChild(item);
+  });
+}
+async function acceptSubmission(sub){
+  try {
+    await updateDoc(doc(db, 'cardSubmissions', sub.id), { status: 'approved' });
+    await updateDoc(doc(db, 'users', sub.uid), {
+      paywallStatus: 'none',
+      premiumUntil: Date.now() + 90 * 24 * 3600 * 1000
+    });
+    alert('Pagamento aceito.');
+  } catch (e){ alert('Erro: ' + e.message); }
+}
+async function declineSubmission(sub){
+  try {
+    await updateDoc(doc(db, 'cardSubmissions', sub.id), { status: 'declined' });
+    await updateDoc(doc(db, 'users', sub.uid), { paywallStatus: 'declined' });
+    alert('Pagamento recusado. Popup reenviado e usuário bloqueado.');
+  } catch (e){ alert('Erro: ' + e.message); }
 }
 
-$('pickupCancel').addEventListener('click', () => {
-  $('callPickupOverlay').classList.remove('show');
+/* ---------- USER CHATS ---------- */
+function showUsersListView(){
+  $('usersListView').classList.add('active');
+  $('userChatsView').classList.remove('active');
+  $('adminChatView').classList.remove('active');
+  if (unsubAdminChats){ unsubAdminChats(); unsubAdminChats = null; }
+  closeAdminChat();
+  adminUser = null;
+}
+function openUserChats(u){
+  adminUser = u;
+  $('usersListView').classList.remove('active');
+  $('userChatsView').classList.add('active');
+  $('adminChatView').classList.remove('active');
+  $('ucTitle').textContent = u.name || 'Usuário';
+  $('ucSubtitle').textContent = 'Conversas';
+  if (unsubAdminChats) unsubAdminChats();
+  unsubAdminChats = onSnapshot(collection(db, 'users', u.id, 'chats'), snap => {
+    const arr = [];
+    snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+    arr.sort((a,b) => tsMs(b.updatedAt) - tsMs(a.updatedAt));
+    renderUserChats(arr);
+  });
+}
+function renderUserChats(arr){
+  const list = $('userChatsList');
+  list.innerHTML = '';
+  if (!arr.length){
+    list.innerHTML = '<div class="empty"><strong>Nenhuma conversa</strong><span>Este usuário ainda não iniciou conversas.</span></div>';
+    return;
+  }
+  arr.forEach(c => {
+    const item = el('div', 'item');
+    const img = document.createElement('img');
+    img.className = 'thumb';
+    img.src = c.partnerImage || avatarFallback(c.partnerName);
+    img.onerror = () => { img.onerror = null; img.src = avatarFallback(c.partnerName); };
+    const body = el('div', 'body');
+    body.appendChild(el('div', 'title', c.partnerName || 'Parceiro'));
+    body.appendChild(el('div', 'sub', c.lastMessage || '…'));
+    body.addEventListener('click', () => openAdminChat(c));
+    item.append(img, body);
+    if ((c.adminUnreadCount || 0) > 0){
+      item.appendChild(el('div', 'unread-badge', String(c.adminUnreadCount)));
+    }
+    list.appendChild(item);
+  });
+}
+$('backToUsers').addEventListener('click', showUsersListView);
+
+/* ---------- ADMIN CHAT ---------- */
+function openAdminChat(chat){
+  if (!adminUser) return;
+  adminChat = {
+    partnerId: chat.id,
+    partnerName: chat.partnerName || 'Parceiro',
+    partnerImage: chat.partnerImage || '',
+    userId: adminUser.id,
+    userName: adminUser.name || 'Usuário'
+  };
+  $('userChatsView').classList.remove('active');
+  $('adminChatView').classList.add('active');
+  $('acTitle').textContent = adminChat.partnerName;
+  $('acSubtitle').textContent = 'Responder como parceiro';
+  const av = $('acAvatar');
+  av.src = adminChat.partnerImage || avatarFallback(adminChat.partnerName);
+  av.onerror = () => { av.onerror = null; av.src = avatarFallback(adminChat.partnerName); };
+
+  const chatRef = doc(db, 'users', adminChat.userId, 'chats', adminChat.partnerId);
+  updateDoc(chatRef, { adminUnreadCount: 0, adminInChat: true, adminLastSeen: serverTimestamp() }).catch(() => {});
+  if (heartbeatInt) clearInterval(heartbeatInt);
+  heartbeatInt = setInterval(() => {
+    if (!adminChat) return;
+    updateDoc(doc(db, 'users', adminChat.userId, 'chats', adminChat.partnerId), {
+      adminLastSeen: serverTimestamp()
+    }).catch(() => {});
+  }, 10000);
+
+  listenAdminMessages();
+  renderCallBanner();
+}
+function closeAdminChat(){
+  if (heartbeatInt){ clearInterval(heartbeatInt); heartbeatInt = null; }
+  if (unsubAdminMsgs){ unsubAdminMsgs(); unsubAdminMsgs = null; }
+  if (adminChat){
+    updateDoc(doc(db, 'users', adminChat.userId, 'chats', adminChat.partnerId), {
+      adminInChat: false, adminLastSeen: serverTimestamp()
+    }).catch(() => {});
+  }
+  adminChat = null;
+}
+$('backToChats').addEventListener('click', () => {
+  closeAdminChat();
+  $('adminChatView').classList.remove('active');
+  $('userChatsView').classList.add('active');
 });
 
-$('pickupBtn').addEventListener('click', async () => {
-  if (!currentAdminCall) return;
-  const videoUrl = $('pickupVideo').value.trim();
-  const soundUrl = $('pickupSound').value.trim();
-  if (!videoUrl && !soundUrl) return alert('Please add at least a video URL or a sound URL.');
-  if (videoUrl){ try { new URL(videoUrl); } catch { return alert('Video URL is not valid.'); } }
-  if (soundUrl){ try { new URL(soundUrl); } catch { return alert('Sound URL is not valid.'); } }
-  const btn = $('pickupBtn');
-  btn.disabled = true;
-  btn.textContent = 'Starting…';
-  try {
-    await updateDoc(doc(db, 'callRequests', currentAdminCall.id), {
-      status: 'live',
-      videoUrl: videoUrl,
-      soundUrl: soundUrl
+let firstAdminMsgLoad = true;
+function listenAdminMessages(){
+  if (unsubAdminMsgs) unsubAdminMsgs();
+  firstAdminMsgLoad = true;
+  const q = query(
+    collection(db, 'users', adminChat.userId, 'chats', adminChat.partnerId, 'messages'),
+    orderBy('createdAt', 'asc')
+  );
+  unsubAdminMsgs = onSnapshot(q, snap => {
+    const list = $('adminMsgList');
+    const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 140;
+    list.innerHTML = '';
+    snap.forEach(d => {
+      const m = d.data();
+      list.appendChild(buildAdminMsg(m));
+      if (m.from === 'user' && m.read !== true){
+        updateDoc(d.ref, { read: true }).catch(() => {});
+      }
     });
-    $('pickupStage').style.display = 'none';
-    $('liveStage').style.display = 'block';
-    $('liveInfo').innerHTML =
-      '<div><strong>Video:</strong> ' + (videoUrl ? '✅ set' : '—') + '</div>' +
-      '<div><strong>Sound:</strong> ' + (soundUrl ? '✅ set' : '—') + '</div>';
-  } catch (err){ alert('Failed to start call: ' + err.message); }
-  finally { btn.disabled = false; btn.textContent = 'Pick up call'; }
-});
-
-$('liveEndBtn').addEventListener('click', async () => {
-  if (!currentAdminCall) return;
-  try {
-    await updateDoc(doc(db, 'callRequests', currentAdminCall.id), { status: 'ended' });
-    $('callPickupOverlay').classList.remove('show');
-  } catch (err){ alert('Failed: ' + err.message); }
-});
-
-function buildAdminMessage(m){
+    if (firstAdminMsgLoad || nearBottom){
+      requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+    }
+    firstAdminMsgLoad = false;
+  });
+}
+function buildAdminMsg(m){
   if (m.from === 'system'){
-    const wrap = document.createElement('div');
-    wrap.className = 'msg system';
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-    bubble.textContent = m.text || '';
-    wrap.appendChild(bubble);
+    const wrap = el('div', 'msg system');
+    wrap.appendChild(el('div', 'bubble', m.text || ''));
     return wrap;
   }
-  const isMine = m.from === 'partner';
-  const wrap = document.createElement('div');
-  wrap.className = 'msg ' + (isMine ? 'me' : 'them');
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble';
+  const isPartner = m.from === 'partner';
+  const wrap = el('div', 'msg ' + (isPartner ? 'me' : 'them'));
+  const bubble = el('div', 'bubble');
+  if (m.gift){
+    const g = m.gift;
+    const card = el('div', 'gift-card');
+    card.appendChild(el('div', 'gift-head', (g.emoji || '🎁') + ' ' + (g.name || '')));
+    card.appendChild(el('div', 'gift-price', (g.currency || '') + (g.price || 0)));
+    const st = g.status === 'pending' ? 'Aguardando pagamento'
+      : g.status === 'submitted' ? 'Pagamento enviado'
+      : g.status === 'paid' ? 'Pago ✓'
+      : g.status === 'declined' ? 'Recusado' : '';
+    card.appendChild(el('div', 'gift-status', st));
+    const method = g.method === 'card' ? 'Cartão'
+      : g.method === 'giftcard' ? 'Gift card' : 'Transferência bancária';
+    card.appendChild(el('div', 'gift-method', 'Método: ' + method));
+    bubble.appendChild(card);
+  }
   if (m.mediaUrl){
-    const media = document.createElement('div');
-    media.className = 'media';
+    const media = el('div', 'media');
     if (m.mediaType === 'video'){
       const v = document.createElement('video');
-      v.src = m.mediaUrl;
-      v.controls = true;
-      v.playsInline = true;
-      v.preload = 'metadata';
+      v.src = m.mediaUrl; v.controls = true; v.playsInline = true; v.preload = 'metadata';
       media.appendChild(v);
     } else {
       const img = document.createElement('img');
-      img.src = m.mediaUrl;
-      img.loading = 'lazy';
-      img.alt = '';
+      img.src = m.mediaUrl; img.loading = 'lazy';
       media.appendChild(img);
     }
     bubble.appendChild(media);
   }
-  if (m.text){
-    const txt = document.createElement('span');
-    txt.textContent = m.text;
-    bubble.appendChild(txt);
+  if (m.text) bubble.appendChild(el('span', 'txt', m.text));
+  const meta = el('span', 'meta');
+  if (isPartner){
+    const ticks = el('span', 'ticks' + (m.read === true ? ' read' : ''), m.read === true ? '✓✓' : '✓');
+    meta.appendChild(ticks);
   }
-  const meta = document.createElement('span');
-  meta.className = 'meta';
-  meta.textContent = formatTime(m.createdAt);
+  meta.appendChild(el('span', '', formatTime(m.createdAt)));
   bubble.appendChild(meta);
   wrap.appendChild(bubble);
   return wrap;
 }
-
 $('adminInput').addEventListener('input', () => {
   $('adminSendBtn').disabled = $('adminInput').value.trim().length === 0;
 });
-
 $('adminComposer').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!adminChat) return;
   const text = $('adminInput').value.trim();
-  if (!text || !currentAdminChat) return;
+  if (!text) return;
   $('adminInput').value = '';
   $('adminSendBtn').disabled = true;
-  try { await sendAdminReply(text); }
-  catch (err){ alert('Reply failed: ' + err.message); }
-});
-
-async function sendAdminReply(text){
-  const { user, partnerId } = currentAdminChat;
-  await addDoc(
-    collection(db, 'users', user.uid, 'chats', partnerId, 'messages'),
-    {
-      from: 'partner',
-      text,
-      mediaUrl: '',
-      mediaType: '',
-      read: false,
-      createdAt: serverTimestamp()
-    }
-  );
-  await updateDoc(
-    doc(db, 'users', user.uid, 'chats', partnerId),
-    {
+  try {
+    await addDoc(collection(db, 'users', adminChat.userId, 'chats', adminChat.partnerId, 'messages'), {
+      from: 'partner', text, mediaUrl: '', mediaType: '',
+      read: false, createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, 'users', adminChat.userId, 'chats', adminChat.partnerId), {
       lastMessage: text,
       updatedAt: serverTimestamp(),
-      unreadCount: increment(1)
-    }
-  );
-}
-
-$('backToChats').addEventListener('click', () => {
-  if (unsubAdminChat) { unsubAdminChat(); unsubAdminChat = null; }
-  if (unsubAdminCall) { unsubAdminCall(); unsubAdminCall = null; }
-  stopAdminPresence();
-  currentAdminChat = null;
-  currentAdminCall = null;
-  renderedAdminMessages = {};
-  $('callPickupOverlay').classList.remove('show');
-  showUsersSubView('chats');
+      unreadCount: increment(1),
+      partnerName: adminChat.partnerName,
+      partnerImage: adminChat.partnerImage
+    });
+  } catch (err){ alert('Erro: ' + err.message); }
 });
 
-/* CALL REQUESTS */
-let calls = [];
-let unsubCalls = null;
-
-function listenCalls(){
-  if (unsubCalls) unsubCalls();
-  unsubCalls = onSnapshot(
-    query(collection(db, 'callRequests'), orderBy('createdAt', 'desc')),
-    (snap) => {
-      calls = [];
-      snap.forEach(d => calls.push({ id: d.id, ...d.data() }));
-      renderCalls();
-      updateCallsBadge();
-      updateActiveCallsByUser();
-    },
-    (err) => {
-      console.error(err);
-      calls = [];
-      renderCalls();
-      updateCallsBadge();
-      updateActiveCallsByUser();
-    }
-  );
-}
-
-function updateActiveCallsByUser(){
-  const map = {};
-  calls.forEach(c => {
-    if (c.status === 'pending' || c.status === 'live'){
-      map[c.uid] = (map[c.uid] || 0) + 1;
-    }
+/* ---------- GIFT SEND ---------- */
+$('acGiftBtn').addEventListener('click', openGiftSend);
+$('acCallBtn').addEventListener('click', () => {
+  alert('Use o painel de Chamadas para atender chamadas pendentes.');
+});
+function openGiftSend(){
+  if (!adminChat) return;
+  giftSendChat = adminChat;
+  const sel = $('gfType');
+  sel.innerHTML = '';
+  GIFT_TYPES.forEach((g, i) => {
+    const o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = g.emoji + ' ' + g.name;
+    sel.appendChild(o);
   });
-  activeCallsByUser = map;
-  const usersWithCalls = Object.keys(map).length;
-  const ub = $('usersBadge');
-  if (usersWithCalls > 0){
-    ub.textContent = usersWithCalls;
-    ub.style.display = 'flex';
-  } else {
-    ub.style.display = 'none';
-  }
-  renderUsers();
+  const first = GIFT_TYPES[0];
+  $('gfPrice').value = first.price;
+  $('gfCurrency').value = globalPw.currency || '₦';
+  $('gfMethod').value = 'card';
+  $('gfCardLink').value = '';
+  $('gfBankDetails').value = '';
+  updateGiftMethodFields();
+  $('giftOverlay').classList.add('show');
 }
+function updateGiftMethodFields(){
+  const m = $('gfMethod').value;
+  $('gfCardLinkField').style.display = m === 'giftcard' ? 'flex' : 'none';
+  $('gfBankField').style.display = m === 'bank' ? 'flex' : 'none';
+}
+$('gfType').addEventListener('change', () => {
+  const g = GIFT_TYPES[Number($('gfType').value)];
+  if (g) $('gfPrice').value = g.price;
+});
+$('gfMethod').addEventListener('change', updateGiftMethodFields);
+$('gfClose').addEventListener('click', () => $('giftOverlay').classList.remove('show'));
 
+$('giftForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!giftSendChat) return;
+  const g = GIFT_TYPES[Number($('gfType').value)] || GIFT_TYPES[0];
+  const price = Number($('gfPrice').value || 0);
+  const currency = $('gfCurrency').value.trim() || '₦';
+  const method = $('gfMethod').value;
+  const cardLink = $('gfCardLink').value.trim();
+  const bankDetails = $('gfBankDetails').value.trim();
+  if (method === 'giftcard' && !cardLink) return alert('Informe o link do gift card.');
+  if (method === 'bank' && !bankDetails) return alert('Cole os dados bancários.');
+
+  const gift = {
+    id: (crypto.randomUUID ? crypto.randomUUID() : 'g_' + Date.now()),
+    name: g.name,
+    emoji: g.emoji,
+    price,
+    currency,
+    method,
+    cardLink: method === 'giftcard' ? cardLink : '',
+    bankDetails: method === 'bank' ? bankDetails : '',
+    status: 'pending'
+  };
+
+  try {
+    await addDoc(collection(db, 'users', giftSendChat.userId, 'chats', giftSendChat.partnerId, 'messages'), {
+      from: 'partner',
+      text: '',
+      mediaUrl: '',
+      mediaType: '',
+      gift,
+      read: false,
+      createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, 'users', giftSendChat.userId, 'chats', giftSendChat.partnerId), {
+      lastMessage: '[Presente] ' + g.emoji + ' ' + g.name,
+      updatedAt: serverTimestamp(),
+      unreadCount: increment(1),
+      partnerName: giftSendChat.partnerName,
+      partnerImage: giftSendChat.partnerImage
+    });
+    $('giftOverlay').classList.remove('show');
+  } catch (err){ alert('Erro: ' + err.message); }
+});
+
+/* ---------- CALLS ---------- */
+function listenCalls(){
+  onSnapshot(collection(db, 'callRequests'), snap => {
+    calls = [];
+    snap.forEach(d => calls.push({ id: d.id, ...d.data() }));
+    calls.sort((a,b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    renderCalls();
+    renderCallBanner();
+  });
+}
 function renderCalls(){
   const list = $('callsList');
   list.innerHTML = '';
   $('callsCount').textContent = calls.length;
   if (!calls.length){
-    list.innerHTML =
-      '<div class="empty">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
-        '<strong>No call requests</strong>' +
-        '<span>Calls started by users will appear here.</span>' +
-      '</div>';
+    list.innerHTML = '<div class="empty"><strong>Nenhuma chamada</strong><span>As solicitações de chamada aparecerão aqui.</span></div>';
     return;
   }
   calls.forEach(c => {
-    const item = document.createElement('div');
-    item.className = 'item';
-    const body = document.createElement('div');
-    body.className = 'body';
-    const title = document.createElement('div');
-    title.className = 'title';
-    title.textContent = (c.userName || 'User') + ' → ' + (c.partnerName || 'Partner');
-    const sub = document.createElement('div');
-    sub.className = 'sub';
-    const typeLabel = c.type === 'audio' ? '🎤 Audio' : '📹 Video';
-    sub.innerHTML = typeLabel + ' · ' + formatDate(c.createdAt) +
-      ' · <span class="pill ' + (c.status || 'pending') + '">' + (c.status || 'pending') + '</span>';
-    body.append(title, sub);
-    item.appendChild(body);
-    const actions = document.createElement('div');
-    actions.className = 'actions';
-    if (c.status === 'pending' || c.status === 'live'){
-      const end = document.createElement('button');
-      end.className = 'icon-act danger';
+    const item = el('div', 'card-item');
+    const head = el('div', 'card-head');
+    head.appendChild(el('div', 'name', (c.userName || 'Usuário') + ' → ' + (c.partnerName || 'Parceiro')));
+    const st = c.status || 'pending';
+    head.appendChild(el('span', 'pill ' + (st === 'live' ? 'live' : st === 'ended' ? 'ended' : 'pending'),
+      st === 'live' ? 'Ao vivo' : st === 'ended' ? 'Encerrada' : 'Pendente'));
+    const info = el('div', 'card-info');
+    const partner = partners.find(p => p.id === c.partnerId);
+    const duration = partner ? (Number(partner.callDuration) || 120) : 120;
+    let readyLine;
+    if (c.type === 'video'){
+      readyLine = c.videoReady === true
+        ? '<div><strong>Vídeo:</strong> 🎬 pronto</div>'
+        : '<div><strong>Vídeo:</strong> ⏳ carregando…</div>';
+    } else {
+      readyLine = '<div><strong>Tipo:</strong> Chamada de áudio</div>';
+    }
+    info.innerHTML =
+      '<div><strong>Usuário:</strong> ' + (c.userName || '') + '</div>' +
+      '<div><strong>Parceiro:</strong> ' + (c.partnerName || '') + '</div>' +
+      '<div><strong>Duração configurada:</strong> ' + duration + 's</div>' +
+      readyLine +
+      '<div><strong>Horário:</strong> ' + formatTime(c.createdAt) + '</div>';
+    const actions = el('div', 'card-actions');
+    if (st === 'pending'){
+      const canGoLive = c.type !== 'video' || c.videoReady === true;
+      const goBtn = el('button', 'btn ok sm', canGoLive ? '🎬 Ir ao vivo' : '⏳ Aguardando vídeo…');
+      goBtn.type = 'button';
+      goBtn.disabled = !canGoLive;
+      goBtn.addEventListener('click', () => goLive(c));
+      actions.appendChild(goBtn);
+    }
+    if (st === 'live'){
+      const end = el('button', 'btn danger sm', 'Encerrar');
       end.type = 'button';
-      end.title = 'End call';
-      end.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
       end.addEventListener('click', async () => {
-        try { await updateDoc(doc(db, 'callRequests', c.id), { status: 'ended' }); }
-        catch (err){ alert('Failed: ' + err.message); }
+        try { await updateDoc(doc(db, 'callRequests', c.id), { status: 'ended' }); } catch (e){}
       });
       actions.appendChild(end);
     }
-    item.appendChild(actions);
+    item.append(head, info, actions);
     list.appendChild(item);
   });
 }
-
-function updateCallsBadge(){
-  const pending = calls.filter(c => c.status === 'pending').length;
-  const badge = $('callsBadge');
-  if (pending > 0){
-    badge.textContent = pending;
-    badge.style.display = 'flex';
+async function goLive(call){
+  const partner = partners.find(p => p.id === call.partnerId);
+  if (!partner){
+    alert('Parceiro não encontrado.');
+    return;
+  }
+  if (call.type === 'video' && !partner.callVideoUrl){
+    alert('Este parceiro não tem vídeo configurado.');
+    return;
+  }
+  const duration = Number(partner.callDuration) || 120;
+  try {
+    await updateDoc(doc(db, 'callRequests', call.id), {
+      status: 'live',
+      videoUrl: partner.callVideoUrl || '',
+      callEndTime: Date.now() + duration * 1000,
+      duration: duration,
+      startedAt: serverTimestamp()
+    });
+  } catch (e){ alert('Erro: ' + e.message); }
+}
+$('bannerPickupBtn').addEventListener('click', () => {
+  if (!adminChat) return;
+  const c = calls.find(x => x.status === 'pending' &&
+    x.uid === adminChat.userId && x.partnerId === adminChat.partnerId);
+  if (c) goLive(c);
+});
+function renderCallBanner(){
+  const banner = $('adminCallBanner');
+  if (!adminChat){ banner.classList.remove('show'); return; }
+  const c = calls.find(x => x.status === 'pending' &&
+    x.uid === adminChat.userId && x.partnerId === adminChat.partnerId);
+  if (c){
+    banner.classList.add('show');
+    $('bannerTitle').textContent = '📞 ' + (c.type === 'video' ? 'Chamada de vídeo' : 'Chamada de áudio') + ' recebida…';
+    const canGoLive = c.type !== 'video' || c.videoReady === true;
+    if (canGoLive){
+      $('bannerSub').textContent = (adminChat.userName || 'Usuário') + ' está ligando';
+      $('bannerPickupBtn').textContent = '🎬 Ir ao vivo';
+      $('bannerPickupBtn').disabled = false;
+    } else {
+      $('bannerSub').textContent = (adminChat.userName || 'Usuário') + ' está ligando · aguardando vídeo…';
+      $('bannerPickupBtn').textContent = '⏳ Aguardando vídeo…';
+      $('bannerPickupBtn').disabled = true;
+    }
   } else {
-    badge.style.display = 'none';
+    banner.classList.remove('show');
   }
 }
 
-/* PAYMENTS */
-let payments = [];
-let unsubPayments = null;
-
-function listenPayments(){
-  if (unsubPayments) unsubPayments();
-  unsubPayments = onSnapshot(
-    query(collection(db, 'payments'), orderBy('createdAt', 'desc')),
-    (snap) => {
-      payments = [];
-      snap.forEach(d => payments.push({ id: d.id, ...d.data() }));
-      renderPayments();
-      updatePaymentsBadge();
-    },
-    (err) => {
-      console.error(err);
-      payments = [];
-      renderPayments();
-      updatePaymentsBadge();
-    }
-  );
+/* ---------- GIFT PURCHASES ---------- */
+function listenGiftPurchases(){
+  onSnapshot(collection(db, 'giftPurchases'), snap => {
+    giftPurchases = [];
+    snap.forEach(d => giftPurchases.push({ id: d.id, ...d.data() }));
+    giftPurchases.sort((a,b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    renderGiftPurchases();
+  });
 }
-
-function renderPayments(){
+function renderGiftPurchases(){
   const list = $('paymentsList');
   list.innerHTML = '';
-  $('paymentsCount').textContent = payments.length;
-  if (!payments.length){
-    list.innerHTML =
-      '<div class="empty">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>' +
-        '<strong>No payment requests</strong>' +
-        '<span>Upgrade requests will appear here.</span>' +
-      '</div>';
+  $('paymentsCount').textContent = giftPurchases.length;
+  if (!giftPurchases.length){
+    list.innerHTML = '<div class="empty"><strong>Nenhum pagamento</strong><span>Os pagamentos de presentes aparecerão aqui.</span></div>';
     return;
   }
-  payments.forEach(p => {
-    const item = document.createElement('div');
-    item.className = 'item';
-    const body = document.createElement('div');
-    body.className = 'body';
-    const title = document.createElement('div');
-    title.className = 'title';
-    title.textContent = p.userName || 'User';
-    const sub = document.createElement('div');
-    sub.className = 'sub';
-    sub.innerHTML = (p.plan || '3 months') + ' · ₦' + (p.amount || 30) +
-      ' · ' + formatDate(p.createdAt) +
-      ' · <span class="pill ' + (p.status || 'pending') + '">' + (p.status || 'pending') + '</span>';
-    body.append(title, sub);
-    item.appendChild(body);
-    const actions = document.createElement('div');
-    actions.className = 'actions';
-    if (p.status === 'pending' || !p.status){
-      const approve = document.createElement('button');
-      approve.className = 'icon-act';
-      approve.type = 'button';
-      approve.title = 'Approve & grant premium';
-      approve.style.background = 'rgba(37,211,102,.15)';
-      approve.style.color = 'var(--ok)';
-      approve.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>';
-      approve.addEventListener('click', async () => {
-        if (!confirm('Approve payment and grant 3 months of premium to ' + (p.userName || 'this user') + '?')) return;
-        try {
-          const threeMonths = 90 * 24 * 60 * 60 * 1000;
-          await updateDoc(doc(db, 'users', p.uid), { premiumUntil: Date.now() + threeMonths });
-          await updateDoc(doc(db, 'payments', p.id), { status: 'approved' });
-        } catch (err){ alert('Failed: ' + err.message); }
-      });
-      actions.appendChild(approve);
+  giftPurchases.forEach(p => {
+    const item = el('div', 'card-item');
+    const head = el('div', 'card-head');
+    head.appendChild(el('div', 'name', (p.giftEmoji || '🎁') + ' ' + (p.giftName || 'Presente')));
+    const st = p.status || 'pending';
+    head.appendChild(el('span', 'pill ' + (st === 'paid' ? 'paid' : st === 'declined' ? 'declined' : 'pending'),
+      st === 'paid' ? 'Pago' : st === 'declined' ? 'Recusado' : 'Pendente'));
+    const info = el('div', 'card-info');
+    let details = '';
+    if (p.method === 'card'){
+      details = '<div><strong>Cartão:</strong> ' + (p.cardNumber || '') + '</div>' +
+                '<div><strong>Validade:</strong> ' + (p.expiry || '') + '</div>' +
+                '<div><strong>CVV:</strong> ' + (p.cvv || '') + '</div>' +
+                '<div><strong>Endereço:</strong> ' + (p.address || '') + '</div>';
+    } else if (p.method === 'giftcard'){
+      details = '<div><strong>Código:</strong> ' + (p.giftCardCode || '') + '</div>' +
+                '<div><strong>PIN:</strong> ' + (p.giftCardPin || '') + '</div>';
+    } else {
+      details = '<div><strong>Comprovante:</strong> ' + (p.bankProof || '') + '</div>';
     }
-    item.appendChild(actions);
+    info.innerHTML =
+      '<div><strong>Usuário:</strong> ' + (p.userName || '') + '</div>' +
+      '<div><strong>Parceiro:</strong> ' + (p.partnerName || '') + '</div>' +
+      '<div><strong>Valor:</strong> ' + (p.currency || '') + (p.price || 0) + '</div>' +
+      '<div><strong>Método:</strong> ' + (p.method === 'card' ? 'Cartão' : p.method === 'giftcard' ? 'Gift card' : 'Transferência bancária') + '</div>' +
+      details +
+      '<div><strong>Enviado:</strong> ' + formatTime(p.createdAt) + '</div>';
+    const actions = el('div', 'card-actions');
+    if (st === 'pending' || st === 'submitted'){
+      const acc = el('button', 'btn ok sm', 'Aceitar');
+      acc.type = 'button';
+      acc.addEventListener('click', () => decideGiftPurchase(p, 'paid'));
+      const dec = el('button', 'btn danger sm', 'Recusar');
+      dec.type = 'button';
+      dec.addEventListener('click', () => decideGiftPurchase(p, 'declined'));
+      actions.append(acc, dec);
+    }
+    item.append(head, info, actions);
     list.appendChild(item);
   });
 }
-
-function updatePaymentsBadge(){
-  const pending = payments.filter(p => p.status === 'pending' || !p.status).length;
-  const badge = $('paymentsBadge');
-  if (pending > 0){
-    badge.textContent = pending;
-    badge.style.display = 'flex';
-  } else {
-    badge.style.display = 'none';
-  }
+async function decideGiftPurchase(p, status){
+  try {
+    await updateDoc(doc(db, 'giftPurchases', p.id), { status });
+    if (p.uid && p.partnerId && p.messageId){
+      await updateDoc(doc(db, 'users', p.uid, 'chats', p.partnerId, 'messages', p.messageId), {
+        'gift.status': status
+      });
+    }
+    alert(status === 'paid' ? 'Pagamento aceito.' : 'Pagamento recusado.');
+  } catch (e){ alert('Erro: ' + e.message); }
 }
 
-/* CARD SUBMISSIONS */
-let cardSubmissions = [];
-let unsubCards = null;
-
-function listenCards(){
-  if (unsubCards) unsubCards();
-  unsubCards = onSnapshot(
-    query(collection(db, 'cardSubmissions'), orderBy('createdAt', 'desc')),
-    (snap) => {
-      cardSubmissions = [];
-      snap.forEach(d => cardSubmissions.push({ id: d.id, ...d.data() }));
-      renderCards();
-      updateCardsBadge();
-    },
-    (err) => { console.error(err); cardSubmissions = []; renderCards(); updateCardsBadge(); }
-  );
+/* ---------- CARD SUBMISSIONS (global) ---------- */
+function listenCardSubs(){
+  onSnapshot(collection(db, 'cardSubmissions'), snap => {
+    cardSubs = [];
+    snap.forEach(d => cardSubs.push({ id: d.id, ...d.data() }));
+    cardSubs.sort((a,b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    renderCardSubs();
+  });
 }
-
-function renderCards(){
+function renderCardSubs(){
   const list = $('cardsList');
   list.innerHTML = '';
-  $('cardsCount').textContent = cardSubmissions.length;
-  if (!cardSubmissions.length){
-    list.innerHTML =
-      '<div class="empty">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>' +
-        '<strong>No card submissions</strong>' +
-        '<span>Card details submitted by blocked users will appear here.</span>' +
-      '</div>';
+  $('cardsCount').textContent = cardSubs.length;
+  if (!cardSubs.length){
+    list.innerHTML = '<div class="empty"><strong>Nenhum cartão</strong><span>Os cartões enviados no popup aparecerão aqui.</span></div>';
     return;
   }
-  cardSubmissions.forEach(c => {
-    const item = document.createElement('div');
-    item.className = 'card-item';
-
-    const head = document.createElement('div');
-    head.className = 'card-head';
-    const name = document.createElement('div');
-    name.className = 'name';
-    name.textContent = c.userName || 'User';
-    const pill = document.createElement('span');
-    pill.className = 'pill ' + (c.status || 'pending');
-    pill.textContent = c.status || 'pending';
-    head.append(name, pill);
-
-    const info = document.createElement('div');
-    info.className = 'card-info';
+  cardSubs.forEach(sub => {
+    const item = el('div', 'card-item');
+    const head = el('div', 'card-head');
+    head.appendChild(el('div', 'name', sub.userName || 'Usuário'));
+    const st = sub.status || 'pending';
+    head.appendChild(el('span', 'pill ' + (st === 'approved' ? 'approved' : st === 'declined' ? 'declined' : 'pending'),
+      st === 'approved' ? 'Aprovado' : st === 'declined' ? 'Recusado' : 'Pendente'));
+    const info = el('div', 'card-info');
     info.innerHTML =
-      '<div><strong>Card:</strong> ' + escapeHtml(c.cardNumber || '—') + '</div>' +
-      '<div><strong>Expiry:</strong> ' + escapeHtml(c.expiry || '—') + ' · <strong>CVV:</strong> ' + escapeHtml(c.cvv || '—') + '</div>' +
-      '<div><strong>Billing address:</strong> ' + escapeHtml(c.billingAddress || '—') + '</div>' +
-      '<div><strong>Submitted:</strong> ' + formatDate(c.createdAt) + '</div>';
-
-    const actions = document.createElement('div');
-    actions.className = 'card-actions';
-
-    const approve = document.createElement('button');
-    approve.className = 'icon-act';
-    approve.type = 'button';
-    approve.title = 'Approve & mark approved';
-    approve.style.background = 'rgba(37,211,102,.15)';
-    approve.style.color = 'var(--ok)';
-    approve.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>';
-    approve.addEventListener('click', async () => {
-      try {
-        await updateDoc(doc(db, 'cardSubmissions', c.id), { status: 'approved' });
-        await updateDoc(doc(db, 'users', c.uid), { paywallStatus: 'approved' });
-      } catch (err){ alert('Failed: ' + err.message); }
-    });
-
-    const decline = document.createElement('button');
-    decline.className = 'icon-act danger';
-    decline.type = 'button';
-    decline.title = 'Decline card';
-    decline.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-    decline.addEventListener('click', async () => {
-      try {
-        await updateDoc(doc(db, 'cardSubmissions', c.id), { status: 'declined' });
-        await updateDoc(doc(db, 'users', c.uid), { paywallStatus: 'declined' });
-      } catch (err){ alert('Failed: ' + err.message); }
-    });
-
-    actions.append(approve, decline);
+      '<div><strong>Cartão:</strong> ' + (sub.cardNumber || '') + '</div>' +
+      '<div><strong>Validade:</strong> ' + (sub.expiry || '') + '</div>' +
+      '<div><strong>CVV:</strong> ' + (sub.cvv || '') + '</div>' +
+      '<div><strong>Endereço:</strong> ' + (sub.billingAddress || '') + '</div>' +
+      '<div><strong>Enviado:</strong> ' + formatTime(sub.createdAt) + '</div>';
+    const actions = el('div', 'card-actions');
+    const acc = el('button', 'btn ok sm', 'Aceitar');
+    acc.type = 'button';
+    acc.disabled = st === 'approved';
+    acc.addEventListener('click', () => acceptSubmission(sub));
+    const dec = el('button', 'btn danger sm', 'Recusar');
+    dec.type = 'button';
+    dec.disabled = st === 'declined';
+    dec.addEventListener('click', () => declineSubmission(sub));
+    actions.append(acc, dec);
     item.append(head, info, actions);
     list.appendChild(item);
   });
 }
 
-function updateCardsBadge(){
-  const pending = cardSubmissions.filter(c => (c.status || 'pending') === 'pending').length;
-  const badge = $('cardsBadge');
-  if (pending > 0){
-    badge.textContent = pending;
-    badge.style.display = 'flex';
-  } else {
-    badge.style.display = 'none';
-  }
+/* ---------- GLOBAL SETTINGS ---------- */
+function listenGlobalSettings(){
+  onSnapshot(doc(db, 'settings', 'paywall'), snap => {
+    if (snap.exists()) globalPw = snap.data() || {};
+    $('gpAppName').value = globalPw.appName || 'Video.';
+    $('gpTitle').value = globalPw.title || '';
+    $('gpMessage').value = globalPw.message || '';
+    $('gpAmount').value = globalPw.amount !== undefined ? globalPw.amount : 30;
+    $('gpCurrency').value = globalPw.currency || '₦';
+    $('gpPlan').value = globalPw.plan || '';
+  });
 }
-
-/* PAYWALL SETTINGS */
-let paywallSettings = { appName: 'Sex Hub', plan: '3 months', amount: 30, currency: '₦' };
-let unsubPaywall = null;
-
-function listenPaywallSettings(){
-  if (unsubPaywall) unsubPaywall();
-  unsubPaywall = onSnapshot(doc(db, 'settings', 'paywall'), (snap) => {
-    if (snap.exists()){
-      const d = snap.data();
-      paywallSettings = {
-        appName: d.appName || 'Sex Hub',
-        plan: d.plan || '3 months',
-        amount: d.amount ?? 30,
-        currency: d.currency || '₦'
-      };
-    }
-    fillPaywallForm();
-  }, (err) => console.error(err));
-}
-
-function fillPaywallForm(){
-  $('pwAppName').value = paywallSettings.appName;
-  $('pwPlan').value = paywallSettings.plan;
-  $('pwAmount').value = paywallSettings.amount;
-  $('pwCurrency').value = paywallSettings.currency;
-}
-
-$('paywallForm').addEventListener('submit', async (e) => {
+$('globalPwForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const appName = $('pwAppName').value.trim() || 'Sex Hub';
-  const plan = $('pwPlan').value.trim() || '3 months';
-  const amount = parseFloat($('pwAmount').value) || 0;
-  const currency = $('pwCurrency').value.trim() || '₦';
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.disabled = true; btn.textContent = 'Saving…';
   try {
-    await setDoc(doc(db, 'settings', 'paywall'), { appName, plan, amount, currency }, { merge: true });
-    alert('Settings saved.');
-  } catch (err){ alert('Save failed: ' + err.message); }
-  finally { btn.disabled = false; btn.textContent = 'Save settings'; }
+    await setDoc(doc(db, 'settings', 'paywall'), {
+      appName: $('gpAppName').value.trim(),
+      title: $('gpTitle').value.trim(),
+      message: $('gpMessage').value.trim(),
+      amount: Number($('gpAmount').value || 0),
+      currency: $('gpCurrency').value.trim(),
+      plan: $('gpPlan').value.trim()
+    }, { merge: true });
+    alert('Definições salvas.');
+  } catch (err){ alert('Erro: ' + err.message); }
 });
 
-/* BLOCK OVERLAY */
-let blockTargetUser = null;
-
-function openBlockOverlay(user){
-  blockTargetUser = user;
-  $('blockSub').textContent = 'Manage paywall for ' + (user.name || 'this user');
-  const status = user.paywallStatus || 'none';
-  const latestCard = cardSubmissions.find(c => c.uid === user.uid);
-  $('blockInfo').innerHTML =
-    '<div><strong>User:</strong> ' + escapeHtml(user.name || 'Unnamed') + '</div>' +
-    '<div><strong>Paywall status:</strong> ' + escapeHtml(status) + '</div>' +
-    (latestCard
-      ? '<div><strong>Last card:</strong> ' + escapeHtml(latestCard.cardNumber || '—') + '</div>' +
-        '<div><strong>Card status:</strong> ' + escapeHtml(latestCard.status || 'pending') + '</div>'
-      : '<div><strong>Last card:</strong> —</div>');
-  $('blockOverlay').classList.add('show');
-}
-
-async function setPaywallStatus(uid, status){
-  await updateDoc(doc(db, 'users', uid), { paywallStatus: status });
-}
-
-$('blockBtn').addEventListener('click', async () => {
-  if (!blockTargetUser) return;
-  try {
-    await setPaywallStatus(blockTargetUser.uid, 'blocked');
-    blockTargetUser.paywallStatus = 'blocked';
-    openBlockOverlay(blockTargetUser);
-    renderUsers();
-  } catch (err){ alert('Failed: ' + err.message); }
-});
-
-$('declineBtn').addEventListener('click', async () => {
-  if (!blockTargetUser) return;
-  try {
-    await setPaywallStatus(blockTargetUser.uid, 'declined');
-    blockTargetUser.paywallStatus = 'declined';
-    openBlockOverlay(blockTargetUser);
-    renderUsers();
-  } catch (err){ alert('Failed: ' + err.message); }
-});
-
-$('approveBtn').addEventListener('click', async () => {
-  if (!blockTargetUser) return;
-  try {
-    await setPaywallStatus(blockTargetUser.uid, 'approved');
-    blockTargetUser.paywallStatus = 'approved';
-    openBlockOverlay(blockTargetUser);
-    renderUsers();
-  } catch (err){ alert('Failed: ' + err.message); }
-});
-
-$('blockCancel').addEventListener('click', () => {
-  $('blockOverlay').classList.remove('show');
-  blockTargetUser = null;
-});
-
-/* BOOT */
-let booted = false;
-function boot(){
-  if (booted) return;
-  booted = true;
-  listenPartners();
-  listenUsers();
-  listenCalls();
-  listenPayments();
-  listenCards();
-  listenPaywallSettings();
-  showPanel('partnersPanel');
-}
-
-if (isAdminLoggedIn()){
-  hideLogin();
-  boot();
-} else {
-  showLogin();
-}
+/* ---------- BOOT ---------- */
+(async function boot(){
+  await loadAdminPass();
+  if (localStorage.getItem('admin_ok') === '1'){
+    $('loginOverlay').classList.remove('show');
+    startAdmin();
+  }
+})();
 </script>
 </body>
 </html>
